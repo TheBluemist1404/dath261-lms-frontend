@@ -76,6 +76,8 @@ export function NotificationBell() {
 				<>
 					<div
 						aria-hidden="true"
+						data-testid="notification-backdrop"
+						onClick={() => setOpen(false)}
 						className="fixed inset-0 z-30 bg-ink/30 sm:hidden"
 					/>
 					<div

@@ -274,6 +274,16 @@ describe("NotificationBell", () => {
 		).toBeInTheDocument();
 	});
 
+	it("closes the phone-width sheet when the backdrop is tapped", async () => {
+		const { user } = renderApp();
+		await user.click(
+			await screen.findByRole("button", { name: "Notifications, 2 unread" }),
+		);
+		expect(screen.getByRole("dialog")).toBeInTheDocument();
+		await user.click(screen.getByTestId("notification-backdrop"));
+		expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+	});
+
 	it("closes the dropdown with Escape", async () => {
 		const { user } = renderApp();
 		await user.click(
