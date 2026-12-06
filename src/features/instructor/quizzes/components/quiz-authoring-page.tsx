@@ -11,6 +11,7 @@ import { getApiErrorMessage } from "@/lib/http/errors";
 import {
 	createQuiz,
 	getQuiz,
+	releaseQuizResults,
 	replaceQuizQuestions,
 	updateQuizConfig,
 } from "../api/quiz.api";
@@ -26,6 +27,8 @@ import { validateQuestions } from "../validation/quiz-validation";
 import { QuizConfigForm, type QuizConfigValues } from "./quiz-config-form";
 
 import { QuizQuestionList } from "./quiz-question-list";
+
+import { QuizResultsRelease } from "./quiz-results-release";
 
 import { QuizSaveStatus } from "./quiz-save-status";
 
@@ -142,6 +145,18 @@ export function QuizAuthoringPage({
 			setQuestionsDirty(false);
 
 			setSaved(true);
+
+			await queryClient.invalidateQueries({
+				queryKey: ["quiz", courseId, blockId],
+			});
+		},
+	});
+
+	const releaseMutation = useMutation({
+		mutationFn: () => releaseQuizResults(courseId, blockId as string),
+
+		onSuccess: async (updatedQuiz) => {
+			setQuiz(updatedQuiz);
 
 			await queryClient.invalidateQueries({
 				queryKey: ["quiz", courseId, blockId],
@@ -372,6 +387,19 @@ export function QuizAuthoringPage({
 					}
 				/>
 			</section>
+
+			{editing && quiz && (
+				<QuizResultsRelease
+					releasedAt={quiz.resultsReleasedAt}
+					releasing={releaseMutation.isPending}
+					error={
+						releaseMutation.error
+							? getApiErrorMessage(releaseMutation.error)
+							: null
+					}
+					onRelease={() => releaseMutation.mutate()}
+				/>
+			)}
 
 			{!editing && (
 				<section className="sticky bottom-4 rounded-xl border border-border bg-white p-4 shadow-lg sm:p-5">
