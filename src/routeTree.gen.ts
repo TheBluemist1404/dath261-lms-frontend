@@ -22,6 +22,7 @@ import { Route as LayoutNotificationsRouteImport } from './routes/~_layout/~noti
 import { Route as LayoutProfileRouteImport } from './routes/~_layout/~profile'
 import { Route as LayoutWorkspaceRouteImport } from './routes/~_layout/~workspace'
 import { Route as LayoutAdminIndexRouteImport } from './routes/~_layout/~admin/~index'
+import { Route as LayoutAdminAuditLogRouteImport } from './routes/~_layout/~admin/~audit-log'
 import { Route as LayoutAdminCoursesRouteImport } from './routes/~_layout/~admin/~courses'
 import { Route as LayoutAdminUsersRouteImport } from './routes/~_layout/~admin/~users'
 import { Route as LayoutInstructorCoursesRouteImport } from './routes/~_layout/~instructor/~courses'
@@ -107,6 +108,11 @@ const LayoutWorkspaceRoute = LayoutWorkspaceRouteImport.update({
 const LayoutAdminIndexRoute = LayoutAdminIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => LayoutAdminRoute,
+} as any)
+const LayoutAdminAuditLogRoute = LayoutAdminAuditLogRouteImport.update({
+  id: '/audit-log',
+  path: '/audit-log',
   getParentRoute: () => LayoutAdminRoute,
 } as any)
 const LayoutAdminCoursesRoute = LayoutAdminCoursesRouteImport.update({
@@ -247,6 +253,7 @@ export interface FileRoutesByFullPath {
   '/workspace': typeof LayoutWorkspaceRouteWithChildren
   '/admin/': typeof LayoutAdminIndexRoute
   '/workspace/': typeof LayoutWorkspaceIndexRoute
+  '/admin/audit-log': typeof LayoutAdminAuditLogRoute
   '/admin/courses': typeof LayoutAdminCoursesRoute
   '/admin/users': typeof LayoutAdminUsersRoute
   '/instructor/courses': typeof LayoutInstructorCoursesRouteWithChildren
@@ -281,6 +288,7 @@ export interface FileRoutesByTo {
   '/': typeof LayoutIndexRoute
   '/admin': typeof LayoutAdminIndexRoute
   '/workspace': typeof LayoutWorkspaceIndexRoute
+  '/admin/audit-log': typeof LayoutAdminAuditLogRoute
   '/admin/courses': typeof LayoutAdminCoursesRoute
   '/admin/users': typeof LayoutAdminUsersRoute
   '/workspace/archived': typeof LayoutWorkspaceArchivedRoute
@@ -318,6 +326,7 @@ export interface FileRoutesById {
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/admin/': typeof LayoutAdminIndexRoute
   '/_layout/workspace/': typeof LayoutWorkspaceIndexRoute
+  '/_layout/admin/audit-log': typeof LayoutAdminAuditLogRoute
   '/_layout/admin/courses': typeof LayoutAdminCoursesRoute
   '/_layout/admin/users': typeof LayoutAdminUsersRoute
   '/_layout/instructor/courses': typeof LayoutInstructorCoursesRouteWithChildren
@@ -356,6 +365,7 @@ export interface FileRouteTypes {
     | '/workspace'
     | '/admin/'
     | '/workspace/'
+    | '/admin/audit-log'
     | '/admin/courses'
     | '/admin/users'
     | '/instructor/courses'
@@ -390,6 +400,7 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/workspace'
+    | '/admin/audit-log'
     | '/admin/courses'
     | '/admin/users'
     | '/workspace/archived'
@@ -426,6 +437,7 @@ export interface FileRouteTypes {
     | '/_layout/'
     | '/_layout/admin/'
     | '/_layout/workspace/'
+    | '/_layout/admin/audit-log'
     | '/_layout/admin/courses'
     | '/_layout/admin/users'
     | '/_layout/instructor/courses'
@@ -546,6 +558,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof LayoutAdminIndexRouteImport
+      parentRoute: typeof LayoutAdminRoute
+    }
+    '/_layout/admin/audit-log': {
+      id: '/_layout/admin/audit-log'
+      path: '/audit-log'
+      fullPath: '/admin/audit-log'
+      preLoaderRoute: typeof LayoutAdminAuditLogRouteImport
       parentRoute: typeof LayoutAdminRoute
     }
     '/_layout/admin/courses': {
@@ -707,6 +726,7 @@ declare module '@tanstack/react-router' {
 
 interface LayoutAdminRouteChildren {
   LayoutAdminIndexRoute: typeof LayoutAdminIndexRoute
+  LayoutAdminAuditLogRoute: typeof LayoutAdminAuditLogRoute
   LayoutAdminCoursesRoute: typeof LayoutAdminCoursesRoute
   LayoutAdminUsersRoute: typeof LayoutAdminUsersRoute
   LayoutAdminReportsIndexRoute: typeof LayoutAdminReportsIndexRoute
@@ -715,6 +735,7 @@ interface LayoutAdminRouteChildren {
 
 const LayoutAdminRouteChildren: LayoutAdminRouteChildren = {
   LayoutAdminIndexRoute: LayoutAdminIndexRoute,
+  LayoutAdminAuditLogRoute: LayoutAdminAuditLogRoute,
   LayoutAdminCoursesRoute: LayoutAdminCoursesRoute,
   LayoutAdminUsersRoute: LayoutAdminUsersRoute,
   LayoutAdminReportsIndexRoute: LayoutAdminReportsIndexRoute,

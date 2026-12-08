@@ -146,3 +146,57 @@ export interface PlatformStats {
 	averageQuizScore: number | null;
 	generatedAt: string;
 }
+
+// Audit log (GET /admin/audit-logs, BE PR #55).
+
+export type AuditAction =
+	| "ACCOUNT_STATUS_CHANGED"
+	| "COURSE_STATUS_CHANGED"
+	| "COURSE_CREATED"
+	| "COURSE_UPDATED"
+	| "GRADE_RELEASED"
+	| "REPORT_REVIEWED"
+	| "SECURITY_EVENT";
+
+export type AuditEntityType =
+	| "USER"
+	| "COURSE"
+	| "COURSE_BLOCK"
+	| "ENROLLMENT"
+	| "QUIZ_ATTEMPT"
+	| "ASSIGNMENT_SUBMISSION"
+	| "WORKSPACE"
+	| "PAGE"
+	| "REPORT";
+
+export interface AuditActor {
+	id: string;
+	email: string;
+	firstName: string | null;
+	lastName: string | null;
+	role: UserRoleDto;
+}
+
+export interface AuditEntry {
+	id: string;
+	action: AuditAction;
+	entityType: AuditEntityType;
+	entityId: string;
+	/** User name or email, course or block title; null for other types or deleted entities. */
+	entityLabel: string | null;
+	metadata: Record<string, unknown> | null;
+	actor: AuditActor;
+	createdAt: string;
+}
+
+export interface AuditLogFilters {
+	action?: AuditAction;
+	entityType?: AuditEntityType;
+	/** Searches the actor's email, first and last name. */
+	actor?: string;
+	/** ISO date-times, inclusive. */
+	from?: string;
+	to?: string;
+	page?: number;
+	pageSize?: number;
+}

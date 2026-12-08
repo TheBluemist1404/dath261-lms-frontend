@@ -137,5 +137,28 @@ test("a suspended account cannot sign in until an admin restores it", async ({
 	).toBeVisible();
 
 	await signIn(page, studentEmail);
+
+	// The audit log shows both status changes and the refused sign-in.
+	await ap.getByRole("link", { name: "Audit log" }).click();
+	await expect(ap).toHaveURL(/\/admin\/audit-log$/);
+	await ap
+		.getByRole("combobox", { name: "Action" })
+		.selectOption("ACCOUNT_STATUS_CHANGED");
+	const statusRows = ap
+		.getByRole("table", { name: "Audit log entries" })
+		.getByRole("row");
+	await expect(statusRows.nth(1)).toContainText("Suspended → Active");
+	await expect(statusRows.nth(1)).toContainText("Reason: Restored");
+	await expect(statusRows.nth(1)).toContainText(SEED.admin);
+	await expect(statusRows.nth(2)).toContainText("Active → Suspended");
+	await expect(statusRows.nth(2)).toContainText("Reason: E2E account check");
+
+	await ap
+		.getByRole("combobox", { name: "Action" })
+		.selectOption("SECURITY_EVENT");
+	await ap.getByRole("searchbox", { name: "Search actor" }).fill(studentEmail);
+	await expect(statusRows).toHaveCount(2);
+	await expect(statusRows.nth(1)).toContainText("Suspended login attempt");
+
 	await admin.context.close();
 });

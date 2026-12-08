@@ -1,10 +1,12 @@
-import { queryOptions } from "@tanstack/react-query";
+import { keepPreviousData, queryOptions } from "@tanstack/react-query";
+import type { AuditLogFilters } from "../types";
 import {
 	countOpenReports,
 	getPlatformStats,
 	getReport,
 	listAdminCourses,
 	listAdminUsers,
+	listAuditLog,
 	listReports,
 } from "./moderation.api";
 
@@ -45,4 +47,11 @@ export const openReportCountQuery = () =>
 	queryOptions({
 		queryKey: [...adminKey, "open-report-count"],
 		queryFn: ({ signal }) => countOpenReports(signal),
+	});
+
+export const auditLogQuery = (filters: AuditLogFilters) =>
+	queryOptions({
+		queryKey: [...adminKey, "audit-logs", filters],
+		queryFn: ({ signal }) => listAuditLog(filters, signal),
+		placeholderData: keepPreviousData,
 	});
