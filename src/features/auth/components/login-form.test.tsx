@@ -18,15 +18,20 @@ vi.mock("@tanstack/react-router", async (importOriginal) => {
 		Link: ({
 			children,
 			to,
+			search,
 			...props
 		}: {
 			children: React.ReactNode;
 			to: string;
-		}) => (
-			<a href={to} {...props}>
-				{children}
-			</a>
-		),
+			search?: Record<string, string>;
+		}) => {
+			const query = search ? new URLSearchParams(search).toString() : "";
+			return (
+				<a href={query ? `${to}?${query}` : to} {...props}>
+					{children}
+				</a>
+			);
+		},
 	};
 });
 
@@ -51,6 +56,29 @@ describe("LoginForm", () => {
 		expect(successBanner).toHaveTextContent(
 			"Account created successfully. Please log in.",
 		);
+	});
+
+	it("shows a password-updated banner after a reset", () => {
+		render(<LoginForm passwordReset={true} />);
+
+		expect(screen.getByRole("status")).toHaveTextContent(
+			"Password updated. Log in with your new password.",
+		);
+	});
+
+	it("links to forgot password and carries the typed email", async () => {
+		const user = userEvent.setup();
+		render(<LoginForm />);
+
+		expect(
+			screen.getByRole("link", { name: "Forgot password?" }),
+		).toHaveAttribute("href", "/forgot-password");
+
+		await user.type(screen.getByLabelText(/email/i), "lan@example.com");
+
+		expect(
+			screen.getByRole("link", { name: "Forgot password?" }),
+		).toHaveAttribute("href", "/forgot-password?email=lan%40example.com");
 	});
 
 	it("displays invalid credentials error banner on HTTP 401", async () => {

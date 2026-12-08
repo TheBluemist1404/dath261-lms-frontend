@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { authHandlers, resetMockAuth } from "@/mocks/auth.handlers";
 import { server } from "@/test/mocks/server";
-import { loginApi, logoutApi, refreshApi, registerApi } from "./auth.api";
+import {
+	loginApi,
+	logoutApi,
+	refreshApi,
+	registerApi,
+	requestPasswordResetApi,
+	resetPasswordApi,
+} from "./auth.api";
 
 describe("auth API client contracts", () => {
 	beforeEach(() => {
@@ -135,6 +142,46 @@ describe("auth API client contracts", () => {
 	describe("logoutApi", () => {
 		it("successfully posts logout", async () => {
 			await expect(logoutApi()).resolves.toBeUndefined();
+		});
+	});
+	describe("requestPasswordResetApi", () => {
+		it("posts the email and resolves with a neutral message (202)", async () => {
+			const result = await requestPasswordResetApi("anyone@example.com");
+			expect(result.message).toMatch(/if an account exists/i);
+		});
+
+		it("rejects with 429 when rate limited", async () => {
+			await expect(
+				requestPasswordResetApi("rate-limited@example.com"),
+			).rejects.toMatchObject({ response: { status: 429 } });
+		});
+
+		it("rejects with 400 for a malformed email", async () => {
+			await expect(requestPasswordResetApi("nope")).rejects.toMatchObject({
+				response: { status: 400 },
+			});
+		});
+	});
+
+	describe("resetPasswordApi", () => {
+		it("resolves on 204", async () => {
+			await expect(
+				resetPasswordApi({ token: "good-token", password: "new-password-1" }),
+			).resolves.toBeUndefined();
+		});
+
+		it("rejects with the backend message for an invalid token", async () => {
+			await expect(
+				resetPasswordApi({
+					token: "invalid-token",
+					password: "new-password-1",
+				}),
+			).rejects.toMatchObject({
+				response: {
+					status: 400,
+					data: { message: "This reset link is invalid or has expired." },
+				},
+			});
 		});
 	});
 });
