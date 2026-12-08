@@ -1,18 +1,54 @@
-import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { createFileRoute, Outlet, useLocation } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import Header from "@/components/layout/header";
 import Sidebar from "@/components/layout/sidebar";
+import { useAuthStore } from "@/stores/auth.store";
 
 export const Route = createFileRoute("/_layout")({
 	component: RouteComponent,
 });
 
 function RouteComponent() {
+	const signedIn = useAuthStore((state) => Boolean(state.user?.role));
+	const [menuOpen, setMenuOpen] = useState(false);
+	const pathname = useLocation({ select: (location) => location.pathname });
+
+	// Close the phone menu after any navigation.
+	useEffect(() => {
+		if (pathname) setMenuOpen(false);
+	}, [pathname]);
+
+	useEffect(() => {
+		if (!menuOpen) return;
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === "Escape") setMenuOpen(false);
+		};
+		document.addEventListener("keydown", onKeyDown);
+		return () => document.removeEventListener("keydown", onKeyDown);
+	}, [menuOpen]);
+
 	return (
 		<div className="min-h-dvh bg-canvas text-ink">
-			<Header />
-			<div className="flex min-w-0">
-				<Sidebar />
-				<main className="min-w-0 flex-1 px-5 py-8 sm:px-8">
+			<Sidebar />
+			{menuOpen ? (
+				<div
+					className="fixed inset-0 z-40 flex lg:hidden"
+					role="dialog"
+					aria-modal="true"
+					aria-label="Navigation"
+				>
+					<Sidebar variant="drawer" onNavigate={() => setMenuOpen(false)} />
+					<button
+						type="button"
+						aria-label="Close navigation"
+						onClick={() => setMenuOpen(false)}
+						className="flex-1 bg-ink/40"
+					/>
+				</div>
+			) : null}
+			<div className={signedIn ? "lg:pl-[17rem]" : undefined}>
+				<Header onOpenMenu={() => setMenuOpen(true)} />
+				<main className="mx-auto w-full max-w-[1400px] min-w-0 px-4 pt-2 pb-12 sm:px-8">
 					<Outlet />
 				</main>
 			</div>

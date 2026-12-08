@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import {
 	openReportCountQuery,
 	platformStatsQuery,
@@ -29,11 +30,21 @@ function hasNoActivity(stats: PlatformStats) {
 	return stats.courses.total === 0 && stats.enrollments.total === 0;
 }
 
-function StatTile({ value, detail }: { value: string; detail: string }) {
+function StatTile({
+	value,
+	detail,
+	tone,
+}: {
+	value: string;
+	detail: string;
+	tone: string;
+}) {
 	return (
-		<li className={`${cardClass} flex flex-col gap-1 p-4`}>
-			<p className="text-xl font-semibold leading-7 text-ink">{value}</p>
-			<p className="text-xs text-muted">{detail}</p>
+		<li className={`${cardClass} ${tone} flex flex-col gap-1 p-5`}>
+			<p className="font-heading text-4xl font-bold leading-none text-ink">
+				{value}
+			</p>
+			<p className="text-xs font-semibold text-ink">{detail}</p>
 		</li>
 	);
 }
@@ -42,9 +53,9 @@ function ProgressRow({ label, value }: { label: string; value: number }) {
 	const text = percent.format(value);
 	return (
 		<div className="flex flex-col gap-1">
-			<div className="flex justify-between text-[10px] text-muted">
+			<div className="flex justify-between text-xs text-muted">
 				<span>{label}</span>
-				<span className="text-primary">{text}</span>
+				<span className="font-bold text-ink">{text}</span>
 			</div>
 			<div
 				role="progressbar"
@@ -52,9 +63,9 @@ function ProgressRow({ label, value }: { label: string; value: number }) {
 				aria-valuemin={0}
 				aria-valuemax={100}
 				aria-valuenow={Math.round(value * 100)}
-				className="h-1 rounded-full bg-subtle"
+				className="meter h-3"
 			>
-				<div className="h-1 rounded-full bg-primary" style={{ width: text }} />
+				<div className="meter-fill bg-yellow" style={{ width: text }} />
 			</div>
 		</div>
 	);
@@ -62,15 +73,17 @@ function ProgressRow({ label, value }: { label: string; value: number }) {
 
 function OverviewCard({
 	title,
+	tone,
 	children,
 }: {
 	title: string;
+	tone: string;
 	children: ReactNode;
 }) {
 	return (
-		<section className={`${cardClass} flex flex-col gap-3 p-4`}>
-			<h2 className="text-sm">{title}</h2>
-			{children}
+		<section className={`${cardClass} flex flex-col overflow-hidden`}>
+			<h2 className={`panel-bar ${tone}`}>{title}</h2>
+			<div className="flex flex-col gap-3 p-5">{children}</div>
 		</section>
 	);
 }
@@ -91,21 +104,24 @@ function Populated({
 			>
 				<StatTile
 					value={count.format(users.total)}
+					tone="bg-yellow"
 					detail={`Registered users · ${count.format(users.students)} Students / ${count.format(users.lecturers)} Lecturers`}
 				/>
 				<StatTile
 					value={count.format(courses.published)}
+					tone="bg-sky"
 					detail={`Published courses · ${count.format(courses.draft)} Draft / ${count.format(courses.suspended)} Suspended`}
 				/>
 				<StatTile
 					value={count.format(enrollments.active)}
+					tone="bg-mint"
 					detail="Active enrollments across available courses"
 				/>
 			</ul>
 
 			<div className="grid items-start gap-4 min-[900px]:grid-cols-2">
-				<OverviewCard title="Course completion">
-					<p className="text-2xl font-semibold text-primary">
+				<OverviewCard title="Course completion" tone="bg-lilac">
+					<p className="font-heading text-3xl font-bold text-ink">
 						{percent.format(stats.completionRate)}
 					</p>
 					<p className="text-xs text-muted">
@@ -116,8 +132,8 @@ function Populated({
 						value={stats.completionRate}
 					/>
 				</OverviewCard>
-				<OverviewCard title="Released result summary">
-					<p className="text-2xl font-semibold text-ink">
+				<OverviewCard title="Released result summary" tone="bg-mint">
+					<p className="font-heading text-3xl font-bold text-ink">
 						{stats.averageQuizScore === null
 							? "—"
 							: `${score.format(stats.averageQuizScore * 10)} / 10`}
@@ -126,7 +142,7 @@ function Populated({
 				</OverviewCard>
 			</div>
 
-			<OverviewCard title="Moderation queue">
+			<OverviewCard title="Moderation queue" tone="bg-coral">
 				<p className="text-xs text-muted">
 					{count.format(openReports)} open{" "}
 					{openReports === 1 ? "report requires" : "reports require"} review.
@@ -137,19 +153,25 @@ function Populated({
 			<nav aria-label="Admin shortcuts" className="flex flex-wrap gap-3">
 				<Link
 					to="/admin/reports"
-					className="inline-flex min-h-10 min-w-[160px] items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-white hover:bg-primary-hover"
+					className={buttonVariants({ className: "min-w-[160px]" })}
 				>
 					Review reports
 				</Link>
 				<Link
 					to="/admin/users"
-					className="inline-flex min-h-10 min-w-[160px] items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-ink hover:bg-subtle"
+					className={buttonVariants({
+						variant: "secondary",
+						className: "min-w-[160px]",
+					})}
 				>
 					Manage users
 				</Link>
 				<Link
 					to="/admin/courses"
-					className="inline-flex min-h-10 min-w-[160px] items-center justify-center rounded-lg border border-border px-4 text-xs font-semibold text-ink hover:bg-subtle"
+					className={buttonVariants({
+						variant: "secondary",
+						className: "min-w-[160px]",
+					})}
 				>
 					Manage courses
 				</Link>
@@ -190,7 +212,7 @@ function Failure({ onRetry }: { onRetry: () => void }) {
 			<button
 				type="button"
 				onClick={onRetry}
-				className="inline-flex min-h-10 min-w-[160px] items-center justify-center rounded-lg bg-primary px-4 text-xs font-semibold text-white hover:bg-primary-hover"
+				className={buttonVariants({ className: "min-w-[160px]" })}
 			>
 				Retry
 			</button>

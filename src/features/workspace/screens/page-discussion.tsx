@@ -21,8 +21,7 @@ import { WorkspaceNotFound } from "../components/workspace-not-found";
 import { formatRelativeTime } from "../relative-time";
 import type { PageMessage, Workspace } from "../types";
 
-const fieldClass =
-	"mt-2 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-2";
 
 const reportReasons = [
 	"Inappropriate behavior",
@@ -80,7 +79,7 @@ export function PageDiscussion({
 	return (
 		<div className="mx-auto max-w-2xl space-y-6">
 			<header>
-				<h1 className="font-heading text-3xl font-bold tracking-tight">
+				<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Contextual discussion
 				</h1>
 				<p className="mt-3 text-sm text-muted">
@@ -89,8 +88,8 @@ export function PageDiscussion({
 			</header>
 
 			{passage && (
-				<section className="rounded-xl border border-border bg-white p-6">
-					<h2 className="font-heading text-lg font-semibold">
+				<section className="card p-6 overflow-hidden">
+					<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow">
 						Selected passage
 					</h2>
 					<blockquote className="mt-3">“{passage}”</blockquote>
@@ -154,11 +153,11 @@ function Discussion({
 		<>
 			<section
 				aria-labelledby={`${messageId}-heading`}
-				className="space-y-3 rounded-xl border border-border bg-white p-6"
+				className="space-y-3 card p-6 overflow-hidden"
 			>
 				<h2
 					id={`${messageId}-heading`}
-					className="font-heading text-lg font-semibold"
+					className="panel-bar -mx-6 -mt-6 mb-4 bg-lilac"
 				>
 					Discussion
 				</h2>
@@ -218,7 +217,7 @@ function Discussion({
 			</section>
 
 			{workspaceArchived || pageArchived ? (
-				<p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+				<p className="rounded-lg border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 					{workspaceArchived
 						? "This workspace is archived. The discussion is read-only until an Owner restores it."
 						: "This page is archived. The discussion is read-only until the page is restored."}
@@ -369,13 +368,13 @@ function AccessRevoked() {
 	return (
 		<div className="mx-auto max-w-2xl space-y-6">
 			<header>
-				<h1 className="font-heading text-3xl font-bold tracking-tight">
+				<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Contextual discussion
 				</h1>
 				<p className="mt-3 text-sm text-muted">Workspace access ended</p>
 			</header>
-			<div className="rounded-xl border border-border bg-white p-6">
-				<h2 className="font-heading text-lg font-semibold">Access revoked</h2>
+			<div className="card p-6 overflow-hidden">
+				<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-mint">Access revoked</h2>
 				<p className="mt-2 text-sm">
 					The protected page and discussion are no longer available. Return to
 					your accessible workspaces.

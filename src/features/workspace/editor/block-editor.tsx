@@ -75,7 +75,7 @@ const baseOptions = {
 export function BlockEditor(props: BlockEditorProps) {
 	return (
 		<ReferencesContext.Provider value={{ pageId: props.pageId }}>
-			<div className="workspace-block-editor rounded-xl border border-border bg-white py-5 transition-shadow focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 sm:py-6">
+			<div className="workspace-block-editor card py-5 transition-shadow focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15 sm:py-6">
 				{props.shared ? (
 					<SharedEditor {...props} shared={props.shared} />
 				) : (

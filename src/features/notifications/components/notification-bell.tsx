@@ -58,14 +58,14 @@ export function NotificationBell() {
 				aria-expanded={open}
 				aria-controls={panelId}
 				onClick={() => setOpen((value) => !value)}
-				className="relative flex size-11 items-center justify-center rounded-lg text-muted hover:bg-subtle"
+				className="relative flex size-11 items-center justify-center rounded-lg border-2 border-ink bg-white text-ink shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:-translate-y-px"
 			>
 				<Icon name="bell" />
 				{badge ? (
 					<span
 						aria-hidden="true"
 						data-testid="notification-badge"
-						className="absolute top-1 right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-[11px] font-semibold leading-none text-white"
+						className="absolute -top-2 -right-2 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-ink bg-coral px-1 text-[11px] font-bold leading-none text-ink"
 					>
 						{badge}
 					</span>
@@ -84,12 +84,10 @@ export function NotificationBell() {
 						id={panelId}
 						role="dialog"
 						aria-label="Notifications"
-						className="fixed inset-x-0 bottom-0 z-40 flex max-h-[80dvh] flex-col rounded-t-2xl border border-border bg-white shadow-lg sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-full sm:mt-2 sm:max-h-[480px] sm:w-[360px] sm:rounded-xl"
+						className="fixed inset-x-0 bottom-0 z-40 flex max-h-[80dvh] flex-col overflow-hidden rounded-t-2xl border-[2.5px] border-ink bg-white shadow-popover sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-full sm:mt-3 sm:max-h-[480px] sm:w-[360px] sm:rounded-xl"
 					>
-						<div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
-							<h2 className="text-base font-semibold text-ink">
-								Notifications
-							</h2>
+						<div className="panel-bar bg-lilac">
+							<h2 className="text-sm font-bold text-ink">Notifications</h2>
 							{unreadCount > 0 ? (
 								<button
 									type="button"
@@ -115,7 +113,7 @@ export function NotificationBell() {
 								/>
 							)}
 						</div>
-						<div className="border-t border-border px-4 py-3">
+						<div className="border-t-2 border-ink px-4 py-3">
 							<Link
 								to="/notifications"
 								onClick={() => setOpen(false)}

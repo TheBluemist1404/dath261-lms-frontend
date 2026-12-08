@@ -86,7 +86,7 @@ export function CatalogView({ searchParams }: CatalogViewProps) {
 
 	if (isError) {
 		return (
-			<div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 sm:px-6 lg:px-10">
+			<div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
 				<CatalogHero />
 				<CatalogErrorState error={error} onRetry={() => refetch()} />
 			</div>
@@ -96,12 +96,12 @@ export function CatalogView({ searchParams }: CatalogViewProps) {
 	const totalCount = coursePage?.meta.total ?? 0;
 
 	return (
-		<div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-4 py-8 sm:px-6 lg:px-10">
+		<div className="mx-auto flex w-full max-w-6xl flex-col gap-6">
 			<CatalogHero />
 
 			<section
 				aria-label="Course catalog search and filters"
-				className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-4 shadow-xs sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5"
+				className="card flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-5"
 			>
 				<CatalogSearchBar
 					value={searchParams.search}

@@ -219,7 +219,7 @@ export function ReportReviewPage({ reportId }: { reportId: string }) {
 							<br />
 							{formatLongDateTime(report.createdAt)} · Reason: {report.reason}
 						</p>
-						<div className="rounded-lg border border-border p-3">
+						<div className="rounded-lg border-2 border-ink p-3">
 							<h3 className="text-sm">Reported message</h3>
 							<p className="mt-2 text-xs text-muted">
 								“{report.message.content}”
@@ -241,7 +241,7 @@ export function ReportReviewPage({ reportId }: { reportId: string }) {
 							<p className="text-sm">{report.description}</p>
 						)}
 						{report.target.available ? (
-							<div className="rounded-lg border border-border p-3">
+							<div className="rounded-lg border-2 border-ink p-3">
 								<h3 className="text-sm">Scoped target context</h3>
 								<p className="mt-2 text-xs text-muted">
 									Public course title, description, lecturer, publication status

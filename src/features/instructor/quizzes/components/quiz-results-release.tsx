@@ -29,9 +29,12 @@ export function QuizResultsRelease({
 	return (
 		<section
 			aria-labelledby="quiz-results-heading"
-			className="rounded-xl border border-border bg-white p-5 sm:p-6"
+			className="card p-5 sm:p-6 overflow-hidden"
 		>
-			<h2 id="quiz-results-heading" className="font-heading text-xl font-bold">
+			<h2
+				id="quiz-results-heading"
+				className="panel-bar -mx-5 -mt-5 mb-4 sm:-mx-6 sm:-mt-6 bg-yellow"
+			>
 				Results
 			</h2>
 
@@ -49,7 +52,7 @@ export function QuizResultsRelease({
 					</p>
 
 					{confirming ? (
-						<div className="mt-4 flex flex-col gap-3 rounded-lg border border-border bg-canvas p-4 sm:flex-row sm:items-center sm:justify-between">
+						<div className="mt-4 flex flex-col gap-3 rounded-lg border-2 border-ink bg-canvas p-4 sm:flex-row sm:items-center sm:justify-between">
 							<p className="text-sm font-semibold">
 								Release results now? This cannot be undone.
 							</p>

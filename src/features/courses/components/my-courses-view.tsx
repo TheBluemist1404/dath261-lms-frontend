@@ -51,7 +51,9 @@ export function MyCoursesView({
 	return (
 		<main className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
 			<header className="flex flex-col gap-2">
-				<h1 className="font-heading text-3xl font-bold text-ink">My Courses</h1>
+				<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
+					My Courses
+				</h1>
 				<p className="text-sm text-muted">
 					Continue where you left off or review past achievements.
 				</p>
@@ -71,7 +73,7 @@ export function MyCoursesView({
 			) : isError ? (
 				<div
 					role="alert"
-					className="flex flex-col items-center justify-center rounded-2xl border border-error/20 bg-error/5 p-12 text-center text-error"
+					className="flex flex-col items-center justify-center rounded-2xl border-2 border-ink bg-error/5 p-12 text-center text-error"
 				>
 					<Icon name="alertCircle" className="mb-3 size-8 text-error" />
 					<h3 className="font-heading text-lg font-bold text-ink">
@@ -133,7 +135,7 @@ export function MyCoursesView({
 			{meta && meta.totalPages > 1 && (
 				<nav
 					aria-label="Pagination"
-					className="mt-6 flex items-center justify-between border-t border-border pt-4"
+					className="mt-6 flex items-center justify-between border-t-2 border-ink pt-4"
 				>
 					<Button
 						variant="outline"

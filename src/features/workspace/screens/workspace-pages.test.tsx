@@ -124,7 +124,10 @@ describe("Workspace pages", () => {
 	it("renames a page in the header and the tree", async () => {
 		const { user } = renderAt(personalPage("page-revisit"));
 
-		await user.click(await screen.findByRole("button", { name: "Rename" }));
+		await user.click(
+			await screen.findByRole("button", { name: "More page actions" }),
+		);
+		await user.click(screen.getByRole("menuitem", { name: "Rename" }));
 		const dialog = within(screen.getByRole("dialog", { name: "Rename page" }));
 		const input = dialog.getByRole("textbox", { name: "Page title" });
 		await user.clear(input);
@@ -147,7 +150,10 @@ describe("Workspace pages", () => {
 	it("moves a page and never offers its own subtree as a destination", async () => {
 		const { user } = renderAt(personalPage("page-os-notes"));
 
-		await user.click(await screen.findByRole("button", { name: "Move" }));
+		await user.click(
+			await screen.findByRole("button", { name: "More page actions" }),
+		);
+		await user.click(screen.getByRole("menuitem", { name: "Move" }));
 		let dialog = within(screen.getByRole("dialog", { name: "Move this page" }));
 		const options = dialog
 			.getAllByRole("option")
@@ -163,7 +169,10 @@ describe("Workspace pages", () => {
 				},
 			),
 		);
-		await user.click(await screen.findByRole("button", { name: "Move" }));
+		await user.click(
+			await screen.findByRole("button", { name: "More page actions" }),
+		);
+		await user.click(screen.getByRole("menuitem", { name: "Move" }));
 		dialog = within(screen.getByRole("dialog", { name: "Move this page" }));
 		await user.selectOptions(
 			dialog.getByRole("combobox", { name: "Destination page" }),
@@ -236,14 +245,19 @@ describe("Workspace pages", () => {
 		expect(
 			await screen.findByRole("textbox", { name: "Page content" }),
 		).toHaveAttribute("readonly");
-		expect(screen.queryByRole("button", { name: "Rename" })).toBeNull();
+		expect(
+			screen.queryByRole("button", { name: "More page actions" }),
+		).toBeNull();
 		expect(screen.queryByRole("button", { name: "New page" })).toBeNull();
 	});
 
 	it("archives a page with its subpages and restores it from the archive", async () => {
 		const { user } = renderAt(personalPage("page-os-notes"));
 
-		await user.click(await screen.findByRole("button", { name: "Archive" }));
+		await user.click(
+			await screen.findByRole("button", { name: "More page actions" }),
+		);
+		await user.click(screen.getByRole("menuitem", { name: "Archive" }));
 		const dialog = await screen.findByRole("dialog", {
 			name: "Archive this page?",
 		});
@@ -263,7 +277,7 @@ describe("Workspace pages", () => {
 			pageRecord("page-os-notes").archivedAt,
 		);
 		expect(
-			screen.queryByRole("button", { name: "Rename" }),
+			screen.queryByRole("button", { name: "More page actions" }),
 		).not.toBeInTheDocument();
 		expect(
 			screen.getByRole("textbox", { name: "Page content" }),

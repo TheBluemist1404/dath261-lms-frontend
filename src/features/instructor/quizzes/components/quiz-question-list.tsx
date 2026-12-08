@@ -171,14 +171,14 @@ export function QuizQuestionList({
 			{saveError && (
 				<p
 					role="alert"
-					className="rounded-lg border border-error/20 bg-white px-3 py-2 text-sm text-error"
+					className="rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm text-error"
 				>
 					{saveError}
 				</p>
 			)}
 
 			{onSave && (
-				<div className="flex justify-end border-t border-border pt-4">
+				<div className="flex justify-end border-t-2 border-ink pt-4">
 					<Button
 						disabled={saving || questions.length === 0}
 						onClick={() => void saveQuestions()}

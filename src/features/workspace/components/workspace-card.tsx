@@ -12,9 +12,9 @@ export function WorkspaceCard({ workspace }: { workspace: Workspace }) {
 		<Link
 			to="/workspace/$id"
 			params={{ id: workspace.id }}
-			className="flex flex-col items-start gap-2 rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary"
+			className="card card-interactive flex flex-col items-start gap-2 p-6"
 		>
-			<span className="text-muted">
+			<span className="flex size-11 items-center justify-center rounded-lg border-2 border-ink bg-mint text-ink">
 				<Icon name="workspace" />
 			</span>
 			<h3 className="w-full font-heading text-xl font-semibold leading-7 [overflow-wrap:anywhere]">
@@ -23,7 +23,7 @@ export function WorkspaceCard({ workspace }: { workspace: Workspace }) {
 			<p className="text-sm leading-[22px] text-muted">
 				{pageCountLabel(workspace.pageCount)}
 			</p>
-			<p className="text-sm font-semibold leading-5 text-primary">
+			<p className="rounded-full border-2 border-ink bg-primary-subtle px-2.5 py-0.5 text-xs font-bold leading-5 text-ink">
 				{collaboratorLabel(workspace)} · {roleLabels[workspace.currentUserRole]}
 			</p>
 		</Link>

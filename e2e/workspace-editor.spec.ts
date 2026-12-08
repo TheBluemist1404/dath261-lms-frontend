@@ -54,7 +54,8 @@ test("places a course reference in the text from the slash menu", async ({
 
 test("archives a page and restores it", async ({ page }) => {
 	await page.goto(personalPage("page-os-notes"));
-	await page.getByRole("button", { name: "Archive", exact: true }).click();
+	await page.getByRole("button", { name: "More page actions" }).click();
+	await page.getByRole("menuitem", { name: "Archive" }).click();
 	await page
 		.getByRole("dialog", { name: "Archive this page?" })
 		.getByRole("button", { name: "Archive page" })

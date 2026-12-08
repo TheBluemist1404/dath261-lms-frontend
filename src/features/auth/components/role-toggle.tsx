@@ -59,7 +59,7 @@ export function RoleToggle({
 				role="tablist"
 				aria-label="Account role"
 				onKeyDown={handleKeyDown}
-				className="flex h-11 w-full items-center rounded-lg bg-subtle p-1"
+				className="flex h-12 w-full items-center rounded-xl border-2 border-ink bg-surface p-1 shadow-hard"
 			>
 				<button
 					ref={studentTabRef}
@@ -71,10 +71,10 @@ export function RoleToggle({
 					tabIndex={normalizedValue === "STUDENT" ? 0 : -1}
 					disabled={disabled}
 					onClick={() => onChange("STUDENT")}
-					className={`flex h-full flex-1 items-center justify-center rounded-md px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+					className={`flex h-full flex-1 items-center justify-center rounded-lg px-3 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
 						normalizedValue === "STUDENT"
-							? "bg-primary-subtle text-primary shadow-xs"
-							: "bg-transparent text-muted hover:text-ink"
+							? "bg-yellow text-ink outline-2 outline-ink"
+							: "bg-transparent text-ink hover:bg-yellow/40"
 					}`}
 				>
 					Student
@@ -89,10 +89,10 @@ export function RoleToggle({
 					tabIndex={normalizedValue === "LECTURER" ? 0 : -1}
 					disabled={disabled}
 					onClick={() => onChange("LECTURER")}
-					className={`flex h-full flex-1 items-center justify-center rounded-md px-3 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+					className={`flex h-full flex-1 items-center justify-center rounded-lg px-3 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
 						normalizedValue === "LECTURER"
-							? "bg-primary-subtle text-primary shadow-xs"
-							: "bg-transparent text-muted hover:text-ink"
+							? "bg-yellow text-ink outline-2 outline-ink"
+							: "bg-transparent text-ink hover:bg-yellow/40"
 					}`}
 				>
 					Lecturer

@@ -21,7 +21,7 @@ export function ArchivedWorkspacesPage() {
 				>
 					&larr; All workspaces
 				</Link>
-				<h1 className="mt-3 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Archived workspaces
 				</h1>
 				<p className="mt-3 text-base leading-7 text-muted">
@@ -58,7 +58,7 @@ function ArchivedWorkspaceCard({ workspace }: { workspace: Workspace }) {
 	const { canArchive: canRestore } = getWorkspaceCapabilities(workspace);
 
 	return (
-		<li className="flex flex-col items-start gap-2 rounded-xl border border-border bg-white p-6">
+		<li className="flex flex-col items-start gap-2 card p-6">
 			<span className="text-muted">
 				<Icon name="workspace" />
 			</span>

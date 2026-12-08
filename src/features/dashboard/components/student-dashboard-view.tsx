@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/ui/icon";
+import { PageHeader } from "@/components/ui/page-header";
+import { Panel, panelActionClass } from "@/components/ui/panel";
 import { useMyCourses } from "@/features/courses/api/enrollment.queries";
 import { MyCourseCard } from "@/features/courses/components/my-course-card";
 import { recentPagesQuery } from "@/features/workspace/api/workspace.queries";
@@ -59,15 +61,16 @@ export function StudentDashboardView() {
 	}
 
 	return (
-		<div className="mx-auto w-full max-w-6xl min-w-0 space-y-6">
-			<header className="space-y-2">
-				<h1 className="font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-					{greeting}
-				</h1>
-				<p className="text-base text-muted">
-					A little progress, a clearer understanding.
-				</p>
-			</header>
+		<div className="mx-auto w-full max-w-6xl min-w-0 space-y-8">
+			<PageHeader
+				eyebrow={new Intl.DateTimeFormat("en", {
+					weekday: "long",
+					month: "long",
+					day: "numeric",
+				}).format(new Date())}
+				title={greeting}
+				description="A little progress, a clearer understanding."
+			/>
 
 			{renderContent()}
 		</div>
@@ -111,7 +114,7 @@ function LoadedDashboardContent({
 					<div className="flex flex-wrap items-center justify-between gap-3">
 						<h2
 							id="your-courses-heading"
-							className="font-heading text-xl font-semibold text-ink"
+							className="inline-flex items-center rounded-lg border-2 border-ink bg-sky px-3 py-1 font-heading text-lg font-bold text-ink shadow-hard"
 						>
 							Your courses
 						</h2>
@@ -131,7 +134,7 @@ function LoadedDashboardContent({
 							))}
 						</div>
 					) : (
-						<div className="rounded-xl border border-border bg-white p-6 text-sm text-muted">
+						<div className="card p-6 text-sm text-muted">
 							Your active courses are currently unavailable. You can review{" "}
 							<Link
 								to="/my-courses"
@@ -158,7 +161,7 @@ function UnavailableNotice({ count }: { count: number }) {
 			: `${count} courses are unavailable`;
 
 	return (
-		<div className="flex flex-col gap-3 rounded-xl border border-warning/25 bg-warning-subtle p-4 text-warning sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+		<div className="flex flex-col gap-3 card bg-primary-subtle p-4 text-ink sm:flex-row sm:items-center sm:justify-between sm:gap-4">
 			<div className="flex min-w-0 items-start gap-3 sm:flex-1">
 				<Icon
 					name="alertTriangle"
@@ -187,25 +190,17 @@ function RecentPagesCard({ className }: { className?: string }) {
 	const recentPages = useQuery(recentPagesQuery(RECENT_PAGE_LIMIT));
 
 	return (
-		<section
-			aria-labelledby="recent-pages-heading"
-			className={`min-w-0 rounded-xl border border-border bg-white p-5 sm:p-6 ${className ?? ""}`}
-		>
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h2
-					id="recent-pages-heading"
-					className="font-heading text-xl font-semibold text-ink"
-				>
-					Recent pages
-				</h2>
-				<Link
-					to="/workspace"
-					className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
-				>
+		<Panel
+			title="Recent pages"
+			titleId="recent-pages-heading"
+			tone="lilac"
+			className={className}
+			action={
+				<Link to="/workspace" className={panelActionClass}>
 					Open workspace
 				</Link>
-			</div>
-
+			}
+		>
 			<div className="mt-4">
 				{recentPages.isPending ? (
 					<LoadingState label="Loading recent pages…" />
@@ -220,7 +215,7 @@ function RecentPagesCard({ className }: { className?: string }) {
 						Pages you edit in your workspaces will appear here.
 					</p>
 				) : (
-					<ul className="divide-y divide-border">
+					<ul className="divide-y-2 divide-dashed divide-hairline">
 						{recentPages.data.map((hit) => (
 							<li key={hit.page.id}>
 								<Link
@@ -250,6 +245,6 @@ function RecentPagesCard({ className }: { className?: string }) {
 					</ul>
 				)}
 			</div>
-		</section>
+		</Panel>
 	);
 }

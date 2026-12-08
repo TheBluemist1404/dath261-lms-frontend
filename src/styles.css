@@ -1,24 +1,173 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
+/*
+ * Nodus "neubrutalist" design system: cream dotted canvas, white boxes with
+ * thick ink outlines and hard offset shadows, bright flat fills (yellow,
+ * lilac, mint, coral, sky), Space Grotesk for UI and Inter for long reading.
+ */
 @theme {
-	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-	--color-canvas: #f7f8f5;
-	--color-subtle: #eef2ef;
-	--color-primary: #0f766e;
-	--color-primary-hover: #115e59;
-	--color-primary-subtle: #e7f3ef;
-	--color-ink: #182522;
-	--color-muted: #556560;
-	--color-border: #dde5df;
-	--color-error: #b42318;
-	--color-error-subtle: #fef3f2;
-	--color-success: #027a48;
-	--color-success-subtle: #ecfdf3;
-	--color-warning: #b54708;
-	--color-warning-subtle: #fffaeb;
+	--font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-heading:
+		"Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-reading: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+	/* Surfaces */
+	--color-canvas: #fff7e6;
+	--color-subtle: #f6eedc;
+	--color-surface: #ffffff;
+	--color-border: #121212;
+	--color-border-strong: #121212;
+	--color-hairline: #e7dcc3;
+
+	/* Brand: ink for primary actions, yellow for "you are here" */
+	--color-primary: #121212;
+	--color-primary-hover: #2b2b2b;
+	--color-primary-subtle: #fff0b3;
+	--color-primary-soft: #ffd23f;
+
+	/* Flat fills */
+	--color-yellow: #ffd23f;
+	--color-lilac: #c3b5ff;
+	--color-mint: #7be0b4;
+	--color-coral: #ff8a65;
+	--color-sky: #8fd3ff;
+	--color-accent: #c2410c;
+	--color-accent-subtle: #ffe3d8;
+
+	/* Sidebar */
+	--color-rail: #ffffff;
+	--color-rail-hover: #fff4cc;
+	--color-rail-active: #ffd23f;
+	--color-rail-text: #2b2b2b;
+	--color-rail-strong: #121212;
+	--color-rail-active-text: #121212;
+	--color-rail-accent: #121212;
+	--color-rail-card: #c3b5ff;
+	--color-rail-border: #121212;
+	--color-brand-mark: #ffd23f;
+
+	/* Text */
+	--color-ink: #121212;
+	--color-muted: #4f4a42;
+
+	/* Status */
+	--color-error: #c8251b;
+	--color-error-subtle: #ffe1dc;
+	--color-success: #0b7a4b;
+	--color-success-subtle: #d4f7e6;
+	--color-warning: #a14a05;
+	--color-warning-subtle: #ffefc7;
+	--color-info: #3b38b8;
+	--color-info-subtle: #e6e1ff;
+
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 0.875rem;
+
+	--shadow-card: 5px 5px 0 var(--color-ink);
+	--shadow-raised: 7px 7px 0 var(--color-ink);
+	--shadow-hard: 3px 3px 0 var(--color-ink);
+	--shadow-popover: 6px 6px 0 var(--color-ink);
+}
+
+:root {
+	/* Course cover fills (used from inline styles) */
+	--color-cover-1: #7be0b4;
+	--color-cover-2: #8fd3ff;
+	--color-cover-3: #c3b5ff;
+	--color-cover-4: #ff8a65;
+	--color-cover-5: #ffd23f;
+}
+
+/* A white box with an ink outline and a hard shadow. */
+@utility card {
+	border-radius: var(--radius-2xl);
+	border: 2.5px solid var(--color-ink);
+	background-color: var(--color-surface);
+	box-shadow: var(--shadow-card);
+}
+
+/* A whole-card link: lifts on hover, presses on click. */
+@utility card-interactive {
+	transition:
+		transform 120ms ease,
+		box-shadow 120ms ease;
+	&:hover {
+		transform: translate(-2px, -2px);
+		box-shadow: var(--shadow-raised);
+	}
+	&:active {
+		transform: translate(3px, 3px);
+		box-shadow: 2px 2px 0 var(--color-ink);
+	}
+}
+
+/* The coloured title strip at the top of a panel. */
+@utility panel-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
+	border-bottom: 2.5px solid var(--color-ink);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+/* Text inputs, selects and textareas. */
+@utility field {
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	border-radius: var(--radius-lg);
+	border: 2px solid var(--color-ink);
+	background-color: var(--color-surface);
+	padding: 0.5rem 0.875rem;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	color: var(--color-ink);
+	transition:
+		box-shadow 120ms ease,
+		transform 120ms ease;
+	&::placeholder {
+		color: color-mix(in oklab, var(--color-muted) 70%, transparent);
+	}
+	&:focus {
+		outline: none;
+		box-shadow: var(--shadow-hard);
+		transform: translate(-1px, -1px);
+	}
+	&:disabled {
+		cursor: not-allowed;
+		background-color: var(--color-subtle);
+		color: var(--color-muted);
+	}
+	&[aria-invalid="true"] {
+		border-color: var(--color-error);
+		box-shadow: 3px 3px 0 var(--color-error);
+	}
+}
+
+/* Small uppercase label above a title. */
+@utility eyebrow {
+	font-size: var(--text-xs);
+	line-height: 1rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-ink);
+}
+
+/* Long-form reading text (lessons, workspace pages). */
+@utility reading {
+	font-family: var(--font-reading);
 }
 
 * {
@@ -34,13 +183,56 @@ body,
 body {
 	margin: 0;
 	font-family: var(--font-sans);
+	background-color: var(--color-canvas);
+	background-image: radial-gradient(
+		rgb(18 18 18 / 0.09) 1.2px,
+		transparent 1.2px
+	);
+	background-size: 22px 22px;
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-:where(a, button, summary):focus-visible {
-	outline: 2px solid var(--color-primary);
+.font-heading {
+	letter-spacing: -0.03em;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--color-coral);
 	outline-offset: 2px;
 }
 
 button:not(:disabled) {
 	cursor: pointer;
+}
+
+::selection {
+	background-color: var(--color-yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every utility's transition */
+		transition-duration: 0ms !important;
+	}
+}
+
+/* Progress meter: an ink-outlined track with a flat fill. */
+@utility meter {
+	height: 0.875rem;
+	width: 100%;
+	overflow: hidden;
+	border: 2px solid var(--color-ink);
+	border-radius: 9999px;
+	background: var(--color-surface);
+}
+
+@utility meter-fill {
+	height: 100%;
+	border-right: 2px solid var(--color-ink);
+	background: var(--color-mint);
+	transition: width 200ms ease;
 }

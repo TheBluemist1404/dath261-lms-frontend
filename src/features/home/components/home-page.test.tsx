@@ -121,9 +121,11 @@ describe("landing page", () => {
 		).not.toBeInTheDocument();
 		const links = within(section).getAllByRole("link");
 		expect(links).toHaveLength(4);
-		for (const link of links) {
-			expect(link).toHaveAttribute("href", "/catalog");
-		}
+		const hrefs = links.map((link) => link.getAttribute("href"));
+		expect(hrefs.filter((href) => href === "/catalog")).toHaveLength(1);
+		expect(hrefs.filter((href) => href?.startsWith("/courses/"))).toHaveLength(
+			3,
+		);
 	});
 
 	it("serves the course catalog to guests with active navigation", async () => {

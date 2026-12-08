@@ -37,8 +37,7 @@ function toFormData(course?: Course | null): CourseFormData {
 	};
 }
 
-const fieldClass =
-	"mt-1 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-1";
 const labelClass = "block text-sm font-semibold text-ink";
 const errorClass = "mt-1 text-sm text-error";
 
@@ -221,7 +220,7 @@ export default function CourseForm({
 					type="button"
 					disabled={busy}
 					onClick={onCancel}
-					className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold text-ink hover:bg-subtle"
+					className="inline-flex min-h-11 items-center rounded-lg border-2 border-ink px-4 text-sm font-semibold text-ink hover:bg-subtle"
 				>
 					Cancel
 				</button>

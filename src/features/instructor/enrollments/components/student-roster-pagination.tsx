@@ -16,10 +16,10 @@ export function StudentRosterPagination({
 	onNext,
 }: StudentRosterPaginationProps) {
 	return (
-		<div className="flex items-center justify-between border-t border-border px-4 py-3 text-sm">
+		<div className="flex items-center justify-between border-t-2 border-ink px-4 py-3 text-sm">
 			<button
 				type="button"
-				className="min-h-9 rounded-lg border border-border px-3 font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+				className="min-h-9 rounded-lg border-2 border-ink px-3 font-semibold disabled:cursor-not-allowed disabled:opacity-40"
 				disabled={!hasPreviousPage}
 				onClick={onPrevious}
 			>
@@ -32,7 +32,7 @@ export function StudentRosterPagination({
 
 			<button
 				type="button"
-				className="min-h-9 rounded-lg border border-border px-3 font-semibold disabled:cursor-not-allowed disabled:opacity-40"
+				className="min-h-9 rounded-lg border-2 border-ink px-3 font-semibold disabled:cursor-not-allowed disabled:opacity-40"
 				disabled={!hasNextPage}
 				onClick={onNext}
 			>

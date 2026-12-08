@@ -15,10 +15,7 @@ export function ErrorState({
 	onRetry: () => void;
 }) {
 	return (
-		<div
-			role="alert"
-			className="flex flex-col items-start gap-3 rounded-xl border border-border bg-white p-6"
-		>
+		<div role="alert" className="flex flex-col items-start gap-3 card p-6">
 			<h2 className="font-heading text-base font-semibold">{title}</h2>
 			<p className="text-sm text-muted">{getApiErrorMessage(error)}</p>
 			<Button variant="secondary" onClick={onRetry}>

@@ -42,14 +42,14 @@ export function Testimonials() {
 			<ul className="mt-6 grid gap-4 md:grid-cols-3">
 				{testimonials.map((item) => (
 					<li key={item.name}>
-						<figure className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-white p-6">
+						<figure className="flex h-full flex-col justify-between gap-6 card p-6">
 							<blockquote className="text-base leading-7 text-ink">
 								“{item.quote}”
 							</blockquote>
 							<figcaption className="flex items-center gap-3">
 								<span
 									aria-hidden="true"
-									className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-sm font-semibold text-primary"
+									className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-mint text-sm font-bold text-ink"
 								>
 									{initials(item.name)}
 								</span>

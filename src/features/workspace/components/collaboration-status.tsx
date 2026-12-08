@@ -47,20 +47,20 @@ export function PresenceIndicator({
 		: "Last seen collaborators";
 
 	return (
-		<div className="flex w-fit items-center gap-3 rounded-lg border border-border bg-white px-4 py-2">
+		<div className="flex w-fit items-center gap-3 rounded-lg border-2 border-ink bg-white px-4 py-2">
 			<ul className="flex -space-x-2" aria-label={label}>
 				{shown.slice(0, 4).map((member) => (
 					<li
 						key={member.userId}
 						title={fullName(member)}
-						className="flex size-8 items-center justify-center rounded-full border-2 border-white bg-primary-subtle text-xs font-semibold text-primary"
+						className="flex size-8 items-center justify-center rounded-full border-2 border-ink bg-yellow text-xs font-bold text-ink"
 					>
 						<span aria-hidden="true">{initials(member)}</span>
 						<span className="sr-only">{fullName(member)}</span>
 					</li>
 				))}
 				{shown.length > 4 && (
-					<li className="flex size-8 items-center justify-center rounded-full border-2 border-white bg-subtle text-xs font-semibold text-muted">
+					<li className="flex size-8 items-center justify-center rounded-full border-2 border-ink bg-surface text-xs font-bold text-ink">
 						+{shown.length - 4}
 					</li>
 				)}
@@ -96,7 +96,7 @@ export function ConnectionBanner({
 
 	return (
 		<div aria-live="polite" className="space-y-3">
-			<div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+			<div className="rounded-lg border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 				<p className="font-semibold">
 					{copy.title} · {copy.detail}
 				</p>
@@ -115,7 +115,7 @@ export function ConnectionBanner({
 export function AccessEnded() {
 	return (
 		<div className="space-y-4">
-			<div className="rounded-xl border border-border bg-white p-6">
+			<div className="card p-6">
 				<span className="text-muted">
 					<Icon name="lock" />
 				</span>

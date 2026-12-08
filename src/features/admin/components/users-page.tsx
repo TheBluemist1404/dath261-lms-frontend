@@ -1,5 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { getApiErrorMessage } from "@/lib/http/errors";
 import { updateUserStatus } from "../api/moderation.api";
 import { adminKey, adminUserListQuery } from "../api/moderation.queries";
@@ -80,18 +82,20 @@ export function UsersPage() {
 			title="Users"
 			description="Manage account availability without changing registered account roles."
 		>
-			<SearchField
-				label="Find user"
-				placeholder="Search name or email"
-				value={search}
-				onChange={setSearch}
-			/>
-			<AdminTabs
-				label="Filter users"
-				tabs={tabs}
-				value={filter}
-				onChange={setFilter}
-			/>
+			<div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+				<SearchField
+					label="Find user"
+					placeholder="Search name or email"
+					value={search}
+					onChange={setSearch}
+				/>
+				<AdminTabs
+					label="Filter users"
+					tabs={tabs}
+					value={filter}
+					onChange={setFilter}
+				/>
+			</div>
 
 			{usersQuery.isPending ? (
 				<LoadingState label="Loading users…" />
@@ -104,21 +108,21 @@ export function UsersPage() {
 					onRetry={() => void usersQuery.refetch()}
 				/>
 			) : (
-				<>
+				<div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
 					<div className={`${cardClass} overflow-x-auto`}>
-						<table className="w-full min-w-[720px] border-collapse text-left text-xs">
-							<thead className="bg-subtle font-semibold">
+						<table className="w-full min-w-[640px] border-collapse text-left text-sm">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
-									<th scope="col" className="px-4 py-3.5">
+									<th scope="col" className="px-4 py-3">
 										User
 									</th>
-									<th scope="col" className="px-4 py-3.5">
+									<th scope="col" className="px-4 py-3">
 										Account role
 									</th>
-									<th scope="col" className="px-4 py-3.5">
+									<th scope="col" className="px-4 py-3">
 										Status
 									</th>
-									<th scope="col" className="px-4 py-3.5">
+									<th scope="col" className="px-4 py-3">
 										Registered
 									</th>
 								</tr>
@@ -128,26 +132,55 @@ export function UsersPage() {
 									<tr
 										key={user.id}
 										className={
-											user.id === selected?.id ? "bg-canvas" : undefined
+											user.id === selected?.id
+												? "bg-primary-subtle/50"
+												: "hover:bg-yellow/30"
 										}
 									>
-										<td className="px-4 py-3.5">
+										<td className="px-4 py-3">
 											<button
 												type="button"
 												aria-pressed={user.id === selected?.id}
+												aria-label={`${fullName(user)} · ${user.email}`}
 												onClick={() => setSelectedId(user.id)}
-												className="text-left hover:underline"
+												className="flex items-center gap-3 rounded-md text-left"
 											>
-												{fullName(user)} · {user.email}
+												<Avatar name={fullName(user)} size="sm" />
+												<span className="min-w-0">
+													<span className="block font-semibold text-ink">
+														{fullName(user)}
+													</span>
+													<span className="block text-xs text-muted">
+														{user.email}
+													</span>
+												</span>
 											</button>
 										</td>
-										<td className="px-4 py-3.5 text-muted">
-											{roleLabels[user.role]}
+										<td className="px-4 py-3">
+											<Badge
+												tone={
+													user.role === "ADMIN"
+														? "info"
+														: user.role === "LECTURER"
+															? "accent"
+															: "neutral"
+												}
+											>
+												{roleLabels[user.role]}
+											</Badge>
 										</td>
-										<td className="px-4 py-3.5 text-muted">
-											{user.status === "SUSPENDED" ? "Suspended" : "Active"}
+										<td className="px-4 py-3">
+											{user.status === "SUSPENDED" ? (
+												<Badge tone="error" dot>
+													Suspended
+												</Badge>
+											) : (
+												<Badge tone="success" dot>
+													Active
+												</Badge>
+											)}
 										</td>
-										<td className="px-4 py-3.5 text-muted">
+										<td className="px-4 py-3 text-muted tabular-nums">
 											{formatDate(user.createdAt)}
 										</td>
 									</tr>
@@ -159,9 +192,10 @@ export function UsersPage() {
 					{selected && copy && (
 						<section
 							aria-label="Account summary"
-							className={`${cardClass} flex max-w-3xl flex-col items-start gap-3 p-4`}
+							className={`${cardClass} flex flex-col items-start gap-3 p-5 xl:sticky xl:top-24`}
 						>
-							<h2 className="text-sm font-semibold">
+							<Avatar name={fullName(selected)} size="lg" />
+							<h2 className="font-heading text-lg font-bold">
 								{fullName(selected)} · Account summary
 							</h2>
 							<p className="text-xs text-muted">
@@ -191,7 +225,7 @@ export function UsersPage() {
 							</ActionButton>
 						</section>
 					)}
-				</>
+				</div>
 			)}
 
 			{selected && copy && (

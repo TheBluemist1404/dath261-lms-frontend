@@ -58,7 +58,7 @@ export function CourseDetailView({ courseId }: CourseDetailViewProps) {
 		);
 		return (
 			<main className="mx-auto max-w-2xl px-4 py-16 text-center">
-				<div className="rounded-2xl border border-error/20 bg-error/5 p-6">
+				<div className="rounded-2xl border-2 border-ink bg-error/5 p-6">
 					<div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-error/10 text-error">
 						<Icon name="alertCircle" className="size-6" />
 					</div>
@@ -95,10 +95,7 @@ export function CourseDetailView({ courseId }: CourseDetailViewProps) {
 					<CourseObjectives description={course.description} />
 					<CoursePrerequisites prerequisites={course.prerequisites} />
 					{outlineQuery.isLoading ? (
-						<section
-							aria-label="Loading syllabus"
-							className="rounded-2xl border border-border bg-white p-6"
-						>
+						<section aria-label="Loading syllabus" className="card p-6">
 							<div className="flex animate-pulse flex-col gap-4">
 								<div className="h-6 w-48 rounded bg-border" />
 								<div className="h-12 w-full rounded-xl bg-subtle" />
@@ -108,7 +105,7 @@ export function CourseDetailView({ courseId }: CourseDetailViewProps) {
 					) : outlineQuery.isError ? (
 						<section
 							aria-label="Syllabus loading error"
-							className="rounded-2xl border border-error/20 bg-error/5 p-6 text-center"
+							className="rounded-2xl border-2 border-ink bg-error/5 p-6 text-center"
 						>
 							<p className="text-sm text-error">
 								Failed to load course syllabus.

@@ -40,7 +40,7 @@ export function CatalogSearchBar({
 				value={localValue}
 				onChange={(e) => setLocalValue(e.target.value)}
 				placeholder="Search by title, topic, or keywords..."
-				className="h-11 w-full rounded-xl border border-border bg-white pl-10 pr-10 text-sm text-ink placeholder:text-muted/60 transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+				className="field pl-10 pr-10"
 			/>
 			{localValue ? (
 				<button

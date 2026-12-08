@@ -109,7 +109,7 @@ function MarkdownPreview({ markdown }: { markdown: string }) {
 	}
 
 	return (
-		<div className="rounded-lg border border-border bg-white p-4">
+		<div className="rounded-lg border-2 border-ink bg-white p-4">
 			<p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
 				Preview
 			</p>
@@ -313,7 +313,7 @@ export function CourseBlockForm({
 		<form
 			noValidate
 			onSubmit={submit}
-			className="flex flex-col gap-4 rounded-lg border border-border bg-canvas p-4"
+			className="flex flex-col gap-4 rounded-lg border-2 border-ink bg-canvas p-4"
 		>
 			<div>
 				<label htmlFor="block-title" className="block text-sm font-semibold">
@@ -321,7 +321,7 @@ export function CourseBlockForm({
 				</label>
 				<input
 					id="block-title"
-					className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+					className="field mt-1"
 					value={title}
 					onChange={(event) => setTitle(event.target.value)}
 					required
@@ -337,7 +337,7 @@ export function CourseBlockForm({
 
 				<select
 					id="block-type"
-					className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+					className="field mt-1"
 					value={type}
 					onChange={(event) => setType(event.target.value as CourseBlockType)}
 					disabled={busy || Boolean(initialBlock)}
@@ -376,7 +376,7 @@ export function CourseBlockForm({
 						<textarea
 							id="block-text"
 							rows={10}
-							className="mt-1 w-full rounded-lg border border-border bg-white px-3 py-2 font-mono text-sm"
+							className="field mt-1 font-mono"
 							value={text}
 							onChange={(event) => setText(event.target.value)}
 							disabled={busy}
@@ -398,7 +398,7 @@ export function CourseBlockForm({
 						<input
 							id="video-url"
 							type="url"
-							className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+							className="field mt-1"
 							value={videoUrl}
 							onChange={(event) => setVideoUrl(event.target.value)}
 							disabled={busy}
@@ -419,7 +419,7 @@ export function CourseBlockForm({
 							type="number"
 							min="0"
 							step="1"
-							className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+							className="field mt-1"
 							value={durationSeconds}
 							onChange={(event) => setDurationSeconds(event.target.value)}
 							disabled={busy}
@@ -439,7 +439,7 @@ export function CourseBlockForm({
 						<input
 							id="file-url"
 							type="url"
-							className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+							className="field mt-1"
 							value={fileUrl}
 							onChange={(event) => setFileUrl(event.target.value)}
 							disabled={busy}
@@ -458,7 +458,7 @@ export function CourseBlockForm({
 
 						<input
 							id="file-name"
-							className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+							className="field mt-1"
 							value={fileName}
 							onChange={(event) => setFileName(event.target.value)}
 							disabled={busy}
@@ -476,7 +476,7 @@ export function CourseBlockForm({
 							type="number"
 							min="0"
 							step="1"
-							className="mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3"
+							className="field mt-1"
 							value={sizeBytes}
 							onChange={(event) => setSizeBytes(event.target.value)}
 							disabled={busy}
@@ -487,7 +487,7 @@ export function CourseBlockForm({
 			)}
 
 			{type === "MODULE" && (
-				<p className="rounded-lg border border-border bg-white p-3 text-sm text-muted">
+				<p className="rounded-lg border-2 border-ink bg-white p-3 text-sm text-muted">
 					Modules do not have a content payload. Add lessons or resources inside
 					this module separately.
 				</p>
@@ -512,7 +512,7 @@ export function CourseBlockForm({
 					type="button"
 					onClick={onCancel}
 					disabled={busy}
-					className="min-h-10 rounded-lg border border-border px-4 text-sm font-semibold"
+					className="min-h-10 rounded-lg border-2 border-ink px-4 text-sm font-semibold"
 				>
 					Cancel
 				</button>

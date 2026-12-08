@@ -16,9 +16,9 @@ const filters: Array<{ label: string; value: StatusFilter }> = [
 	{ label: "Draft", value: "DRAFT" },
 	{ label: "Published", value: "PUBLISHED" },
 ];
-const panelClass = "rounded-xl border border-border bg-white";
+const panelClass = "card";
 const buttonClass =
-	"inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-semibold text-ink hover:bg-subtle";
+	"inline-flex min-h-10 items-center justify-center rounded-lg border-2 border-ink px-3 text-sm font-semibold text-ink hover:bg-subtle";
 
 function updatedLabel(value?: string) {
 	if (!value) return "—";
@@ -107,8 +107,10 @@ export default function CourseManagementPage() {
 		<main className="flex flex-col gap-6 text-ink">
 			<header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 				<div>
-					<p className="text-sm font-semibold text-primary">INSTRUCTOR</p>
-					<h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">
+					<p className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
+						Instructor
+					</p>
+					<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 						Course management
 					</h1>
 					<p className="mt-2 text-sm text-muted">
@@ -147,7 +149,7 @@ export default function CourseManagementPage() {
 			)}
 
 			<section className={`${panelClass} overflow-hidden`}>
-				<div className="flex flex-col gap-4 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+				<div className="flex flex-col gap-4 border-b-2 border-ink p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
 					<div
 						className="flex flex-wrap gap-1"
 						role="tablist"
@@ -160,7 +162,7 @@ export default function CourseManagementPage() {
 								role="tab"
 								aria-selected={filter === item.value}
 								onClick={() => setFilter(item.value)}
-								className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${filter === item.value ? "bg-primary-subtle text-primary" : "text-muted hover:bg-subtle hover:text-ink"}`}
+								className={`min-h-10 rounded-lg px-3 text-sm font-semibold ${filter === item.value ? "bg-yellow text-ink" : "text-muted hover:bg-subtle hover:text-ink"}`}
 							>
 								{item.label}
 							</button>
@@ -174,7 +176,7 @@ export default function CourseManagementPage() {
 							value={search}
 							onChange={(e) => setSearch(e.target.value)}
 							placeholder="Search courses…"
-							className="min-h-11 w-full rounded-lg border border-border px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+							className="field"
 						/>
 					</label>
 				</div>
@@ -209,9 +211,9 @@ export default function CourseManagementPage() {
 					</div>
 				) : (
 					<>
-						<div className="overflow-x-auto">
+						<div className="relative overflow-x-auto">
 							<table className="w-full min-w-[720px] border-collapse text-left">
-								<thead className="bg-subtle text-xs font-semibold uppercase tracking-wide text-muted">
+								<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 									<tr>
 										<th scope="col" className="px-5 py-3">
 											Course
@@ -234,7 +236,7 @@ export default function CourseManagementPage() {
 									{filtered.map((course) => (
 										<tr
 											key={course.id}
-											className="align-middle hover:bg-canvas/60"
+											className="align-middle hover:bg-yellow/30/60"
 										>
 											<td className="px-5 py-4">
 												<Link
@@ -252,7 +254,7 @@ export default function CourseManagementPage() {
 											</td>
 											<td className="px-4 py-4">
 												<span
-													className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${course.status === "PUBLISHED" ? "bg-primary-subtle text-primary" : "bg-subtle text-muted"}`}
+													className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${course.status === "PUBLISHED" ? "bg-yellow text-ink" : "bg-subtle text-muted"}`}
 												>
 													{course.status === "PUBLISHED"
 														? "Published"
@@ -291,14 +293,14 @@ export default function CourseManagementPage() {
 								</tbody>
 							</table>
 						</div>
-						<div className="border-t border-border px-5 py-3 text-sm text-muted">
+						<div className="border-t-2 border-ink px-5 py-3 text-sm text-muted">
 							Showing {filtered.length} of {courses.length} courses
 						</div>
 					</>
 				)}
 				{statusMutation.isError && (
 					<p
-						className="border-t border-border p-4 text-sm text-error"
+						className="border-t-2 border-ink p-4 text-sm text-error"
 						role="alert"
 					>
 						{statusMutation.error.message ||

@@ -276,7 +276,7 @@ export function CourseLearnView({
 
 		if (status === 403 || status === 404) {
 			return (
-				<section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-border bg-white p-8 text-center">
+				<section className="mx-auto flex max-w-xl flex-col items-center gap-4 card p-8 text-center">
 					<div className="flex size-12 items-center justify-center rounded-xl bg-warning-subtle text-warning">
 						<Icon name="lock" className="size-6" />
 					</div>
@@ -310,7 +310,7 @@ export function CourseLearnView({
 		return (
 			<section
 				role="alert"
-				className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-error/20 bg-error-subtle p-8 text-center text-error"
+				className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border-2 border-ink bg-error-subtle p-8 text-center text-error"
 			>
 				<Icon name="alertCircle" className="size-8" />
 				<h1 className="font-heading text-xl font-bold">
@@ -345,7 +345,7 @@ export function CourseLearnView({
 	function renderProgressPanel() {
 		if (progressQuery.isLoading) {
 			return (
-				<output className="block rounded-xl border border-border bg-subtle px-4 py-3 text-xs text-muted">
+				<output className="block rounded-xl border-2 border-ink bg-subtle px-4 py-3 text-xs text-muted">
 					Loading course progress...
 				</output>
 			);
@@ -355,7 +355,7 @@ export function CourseLearnView({
 			return (
 				<div
 					role="alert"
-					className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-error/20 bg-error-subtle px-4 py-3 text-xs text-error"
+					className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-error-subtle px-4 py-3 text-xs text-error"
 				>
 					<span>
 						{getApiErrorMessage(
@@ -379,7 +379,7 @@ export function CourseLearnView({
 		return (
 			<section
 				aria-label="Course progress"
-				className="grid grid-cols-1 gap-4 rounded-xl border border-border bg-canvas p-4 sm:grid-cols-2"
+				className="grid grid-cols-1 gap-4 rounded-xl border-2 border-ink bg-primary-subtle p-4 sm:grid-cols-2"
 			>
 				<div className="flex flex-col gap-2">
 					<div className="flex items-center justify-between gap-2 text-xs">
@@ -389,14 +389,14 @@ export function CourseLearnView({
 							{progress.totalItems} items)
 						</span>
 					</div>
-					<div className="h-2 w-full overflow-hidden rounded-full bg-subtle">
+					<div className="meter">
 						<div
 							role="progressbar"
 							aria-label="Learning progress"
 							aria-valuenow={progress.learningProgressPercentage}
 							aria-valuemin={0}
 							aria-valuemax={100}
-							className="h-full bg-primary transition-all"
+							className="meter-fill bg-yellow"
 							style={{
 								width: `${Math.min(100, Math.max(0, progress.learningProgressPercentage))}%`,
 							}}
@@ -412,14 +412,14 @@ export function CourseLearnView({
 							{progress.totalQuizzes} quizzes)
 						</span>
 					</div>
-					<div className="h-2 w-full overflow-hidden rounded-full bg-subtle">
+					<div className="meter">
 						<div
 							role="progressbar"
 							aria-label="Quiz completion"
 							aria-valuenow={progress.quizCompletionPercentage}
 							aria-valuemin={0}
 							aria-valuemax={100}
-							className="h-full bg-success transition-all"
+							className="meter-fill"
 							style={{
 								width: `${Math.min(100, Math.max(0, progress.quizCompletionPercentage))}%`,
 							}}
@@ -440,10 +440,10 @@ export function CourseLearnView({
 					type="button"
 					onClick={() => handleSelectBlock(block.id)}
 					aria-current={isActive ? "step" : undefined}
-					className={`flex w-full items-start justify-between gap-2 rounded-xl border px-3 py-2.5 text-left text-sm transition-colors ${
+					className={`flex w-full items-start justify-between gap-2 rounded-xl border-2 px-3 py-2.5 text-left text-sm transition-colors ${
 						isActive
-							? "border-primary bg-primary-subtle text-ink"
-							: "border-transparent bg-white text-ink hover:bg-subtle"
+							? "border-ink bg-yellow font-bold text-ink shadow-hard"
+							: "border-transparent bg-white text-ink hover:border-ink"
 					}`}
 				>
 					<div className="flex min-w-0 items-start gap-2.5">
@@ -455,11 +455,11 @@ export function CourseLearnView({
 					</div>
 					<div className="flex shrink-0 items-center gap-1.5">
 						{isCompleted ? (
-							<span className="rounded-full bg-success-subtle px-2 py-0.5 text-xs font-semibold text-success">
+							<span className="rounded-full border-2 border-ink bg-mint px-2 py-0.5 text-xs font-bold text-ink">
 								Completed
 							</span>
 						) : null}
-						<span className="rounded bg-subtle px-1.5 py-0.5 text-xs uppercase text-muted">
+						<span className="rounded-md border-2 border-ink bg-surface px-1.5 py-0.5 text-[10px] font-bold uppercase text-ink">
 							{block.type}
 						</span>
 					</div>
@@ -547,7 +547,7 @@ export function CourseLearnView({
 					readNumberField(block.content, "fileSize");
 
 				return (
-					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-canvas p-4 text-sm">
+					<div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-canvas p-4 text-sm">
 						<div className="flex items-center gap-2.5">
 							<Icon name="file" className="size-5 text-primary" />
 							<span className="font-medium text-ink">
@@ -616,7 +616,7 @@ export function CourseLearnView({
 			completion.isPending && completion.variables?.blockId === block.id;
 
 		return (
-			<div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+			<div className="mt-6 flex flex-wrap items-center gap-3 border-t-2 border-ink pt-4">
 				{isCompleted ? (
 					<span className="inline-flex items-center gap-1.5 text-sm font-semibold text-success">
 						<Icon name="checkCircle" className="size-4" />
@@ -647,7 +647,7 @@ export function CourseLearnView({
 
 	return (
 		<section className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-			<header className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-6">
+			<header className="card flex flex-col gap-4 bg-surface p-6">
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					<h1 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
 						{course.title}
@@ -675,7 +675,7 @@ export function CourseLearnView({
 			</header>
 
 			{!activeBlock ? (
-				<section className="rounded-2xl border border-border bg-white p-8 text-center">
+				<section className="card p-8 text-center">
 					<h2 className="font-heading text-lg font-bold text-ink">
 						No learning content yet
 					</h2>
@@ -688,13 +688,11 @@ export function CourseLearnView({
 					<aside aria-label="Course outline" className="lg:col-span-4">
 						<nav
 							aria-label="Course syllabus"
-							className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-4"
+							className="card flex flex-col overflow-hidden"
 						>
-							<h2 className="px-2 font-heading text-base font-bold text-ink">
-								Course Outline
-							</h2>
+							<h2 className="panel-bar bg-sky">Course Outline</h2>
 
-							<div className="flex flex-col gap-4">
+							<div className="flex flex-col gap-4 p-4">
 								{outline.map((node) => {
 									switch (node.kind) {
 										case "module": {
@@ -704,7 +702,7 @@ export function CourseLearnView({
 											return (
 												<div
 													key={node.block.id}
-													className="flex flex-col gap-2 rounded-xl border border-border bg-subtle p-3"
+													className="flex flex-col gap-2 rounded-xl border-2 border-dashed border-ink bg-canvas p-3"
 												>
 													<h3 className="px-1 font-heading text-xs font-bold uppercase tracking-wider text-muted">
 														{node.block.title}
@@ -754,8 +752,8 @@ export function CourseLearnView({
 								blockTitle={activeBlock.title}
 							/>
 						) : (
-							<article className="rounded-2xl border border-border bg-white p-6">
-								<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
+							<article className="card p-6">
+								<div className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-lilac px-3 py-1 text-xs font-bold uppercase tracking-wider text-ink">
 									<Icon
 										name={getBlockIcon(activeBlock.type)}
 										className="size-4"
@@ -770,7 +768,7 @@ export function CourseLearnView({
 							</article>
 						)}
 
-						<div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4">
+						<div className="flex items-center justify-between gap-3 card p-4">
 							<Button
 								variant="outline"
 								size="sm"

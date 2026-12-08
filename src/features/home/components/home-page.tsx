@@ -1,8 +1,12 @@
 import { Link } from "@tanstack/react-router";
+import { buttonVariants } from "@/components/ui/button";
+import { CourseCover } from "@/components/ui/course-cover";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { Contact } from "./contact";
 import { CoursePreview } from "./course-preview";
 import { Testimonials } from "./testimonials";
+
+const featureTones = ["bg-sky", "bg-mint", "bg-lilac"];
 
 const features: { icon: IconName; title: string; body: string }[] = [
 	{
@@ -22,40 +26,41 @@ const features: { icon: IconName; title: string; body: string }[] = [
 	},
 ];
 
-const ctaBase =
-	"inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-semibold transition-colors";
-
 export function HomePage() {
 	return (
-		<div className="mx-auto flex w-full max-w-[1050px] flex-col gap-12">
+		<div className="mx-auto flex w-full max-w-6xl flex-col gap-16">
 			<section
 				aria-labelledby="landing-title"
-				className="grid items-center gap-8 rounded-2xl bg-primary-subtle px-6 py-10 sm:px-10 md:grid-cols-[1fr_auto]"
+				className="card relative grid items-center gap-10 overflow-hidden bg-yellow px-6 py-12 shadow-raised sm:px-12 sm:py-16 md:grid-cols-[1.1fr_1fr]"
 			>
-				<div>
-					<p className="text-xs font-semibold uppercase tracking-wider text-primary">
+				<div
+					aria-hidden="true"
+					className="pointer-events-none absolute inset-0 opacity-60 [background-image:radial-gradient(var(--color-ink)_1.2px,transparent_1.2px)] [background-size:22px_22px] [mask-image:linear-gradient(to_left,black,transparent_70%)]"
+				/>
+				<div className="relative">
+					<p className="inline-flex rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs font-bold tracking-wider uppercase">
 						Learn · Connect · Make it yours
 					</p>
 					<h1
 						id="landing-title"
-						className="mt-3 max-w-xl font-heading text-4xl leading-tight font-bold tracking-tight sm:text-5xl"
+						className="mt-4 max-w-xl font-heading text-4xl leading-[1.05] font-bold sm:text-6xl"
 					>
 						Build knowledge that stays with you.
 					</h1>
-					<p className="mt-4 max-w-xl text-base leading-7 text-muted">
+					<p className="mt-5 max-w-lg text-base leading-7 text-ink sm:text-lg">
 						Discover a course. Connect it to your notes. Build understanding
 						together.
 					</p>
 					<div className="mt-8 flex flex-wrap gap-3">
 						<Link
 							to="/register"
-							className={`${ctaBase} bg-primary text-white hover:bg-primary-hover`}
+							className={buttonVariants({ variant: "primary", size: "lg" })}
 						>
 							Get started
 						</Link>
 						<Link
 							to="/login"
-							className={`${ctaBase} bg-white text-ink hover:bg-subtle`}
+							className={buttonVariants({ variant: "secondary", size: "lg" })}
 						>
 							Log in
 						</Link>
@@ -69,17 +74,23 @@ export function HomePage() {
 					Everything for a course, in one place
 				</h2>
 				<ul className="mt-6 grid gap-4 md:grid-cols-3">
-					{features.map((feature) => (
-						<li key={feature.title} className="rounded-2xl bg-white p-6">
-							<span className="flex size-11 items-center justify-center rounded-xl bg-primary-subtle text-primary">
-								<Icon name={feature.icon} />
-							</span>
-							<h3 className="mt-4 font-heading text-lg font-bold">
-								{feature.title}
-							</h3>
-							<p className="mt-2 text-sm leading-6 text-muted">
-								{feature.body}
-							</p>
+					{features.map((feature, index) => (
+						<li key={feature.title} className="card overflow-hidden">
+							<div
+								className={`flex h-24 items-center border-b-[2.5px] border-ink px-6 ${featureTones[index % featureTones.length]}`}
+							>
+								<span className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-surface text-ink shadow-hard">
+									<Icon name={feature.icon} />
+								</span>
+							</div>
+							<div className="p-6">
+								<h3 className="font-heading text-lg font-bold">
+									{feature.title}
+								</h3>
+								<p className="mt-2 text-sm leading-6 text-muted">
+									{feature.body}
+								</p>
+							</div>
 						</li>
 					))}
 				</ul>
@@ -88,7 +99,7 @@ export function HomePage() {
 			<CoursePreview />
 			<Testimonials />
 			<Contact />
-			<footer className="flex flex-col gap-1 border-t border-border pt-6 pb-2 text-sm text-muted sm:flex-row sm:justify-between">
+			<footer className="flex flex-col gap-1 border-t-2 border-ink pt-6 pb-2 text-sm text-muted sm:flex-row sm:justify-between">
 				<span>
 					Nodus · Guided learning. Personal knowledge. Built together.
 				</span>
@@ -100,51 +111,36 @@ export function HomePage() {
 
 function HeroIllustration() {
 	return (
-		<svg
-			aria-hidden="true"
-			focusable="false"
-			viewBox="0 0 240 150"
-			className="hidden h-auto w-60 sm:block"
-		>
-			<rect x="10" y="30" width="105" height="90" rx="6" fill="white" />
-			<rect x="22" y="42" width="81" height="30" rx="4" fill="#ece8f7" />
-			<path d="M57 50v14l12-7z" fill="#5b4b8a" />
-			<rect x="22" y="82" width="70" height="4" rx="2" fill="#556560" />
-			<rect x="22" y="92" width="81" height="3" rx="1.5" fill="#dde5df" />
-			<rect x="22" y="100" width="60" height="3" rx="1.5" fill="#dde5df" />
-			<path
-				d="M118 75h22"
-				stroke="#0f766e"
-				strokeWidth="2.5"
-				strokeDasharray="5 4"
-			/>
-			<rect x="140" y="45" width="92" height="88" rx="6" fill="white" />
-			<rect x="152" y="58" width="52" height="4" rx="2" fill="#182522" />
-			<rect x="152" y="68" width="68" height="3" rx="1.5" fill="#dde5df" />
-			<rect x="152" y="76" width="50" height="3" rx="1.5" fill="#dde5df" />
-			<rect x="150" y="90" width="72" height="30" rx="4" fill="#e7f3ef" />
-			<rect
-				x="158"
-				y="98"
-				width="8"
-				height="14"
-				rx="1.5"
-				fill="none"
-				stroke="#0f766e"
-				strokeWidth="1.5"
-			/>
-			<rect x="172" y="101" width="40" height="2.5" rx="1.25" fill="#0f766e" />
-			<rect x="172" y="107" width="30" height="2.5" rx="1.25" fill="#0f766e" />
-			<rect x="88" y="10" width="70" height="24" rx="5" fill="#0f766e" />
-			<path
-				d="M98 22l4 4 7-8"
-				fill="none"
-				stroke="white"
-				strokeWidth="2"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-			/>
-			<rect x="116" y="21" width="32" height="2.5" rx="1.25" fill="white" />
-		</svg>
+		<div aria-hidden="true" className="relative hidden h-72 md:block">
+			<div className="card absolute top-4 left-0 w-60 rotate-[-3deg] p-3 shadow-raised">
+				<CourseCover
+					seed="hero-algorithms"
+					label="AL"
+					className="aspect-[16/9]"
+				/>
+				<p className="mt-3 px-1 font-heading text-sm font-bold">
+					Graph search lecture
+				</p>
+				<div className="meter mx-1 mt-2 w-auto">
+					<div className="meter-fill w-2/3" />
+				</div>
+			</div>
+			<div className="card absolute top-20 right-0 w-64 rotate-[2deg] p-4 shadow-raised">
+				<p className="eyebrow text-muted">My notes</p>
+				<p className="mt-2 font-heading text-base font-bold">Exam prep</p>
+				<div className="mt-3 space-y-1.5">
+					<div className="h-2 w-full rounded-full bg-hairline" />
+					<div className="h-2 w-5/6 rounded-full bg-hairline" />
+					<div className="h-2 w-2/3 rounded-full bg-hairline" />
+				</div>
+				<div className="mt-4 flex items-center gap-2 rounded-lg border-2 border-ink bg-lilac px-2.5 py-2 text-xs font-bold text-ink">
+					<Icon name="play" className="size-3.5" />
+					Linked to lesson · 1:35
+				</div>
+			</div>
+			<div className="absolute bottom-0 left-16 flex items-center gap-2 rounded-full border-2 border-ink bg-mint px-3 py-1.5 text-xs font-bold shadow-hard">
+				<span className="size-2 rounded-full bg-ink" />2 people editing
+			</div>
+		</div>
 	);
 }

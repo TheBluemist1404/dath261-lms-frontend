@@ -1,5 +1,7 @@
 import alertCircle from "@/assets/icons/alert-circle.svg";
 import alertTriangle from "@/assets/icons/alert-triangle.svg";
+import arrowLeft from "@/assets/icons/arrow-left.svg";
+import arrowRight from "@/assets/icons/arrow-right.svg";
 import bell from "@/assets/icons/bell.svg";
 import book from "@/assets/icons/book-open.svg";
 import calendar from "@/assets/icons/calendar-days.svg";
@@ -13,14 +15,28 @@ import file from "@/assets/icons/file-text.svg";
 import courses from "@/assets/icons/graduation-cap.svg";
 import dashboard from "@/assets/icons/layout-dashboard.svg";
 import lock from "@/assets/icons/lock.svg";
+import logOut from "@/assets/icons/log-out.svg";
+import menu from "@/assets/icons/menu.svg";
+import moreHorizontal from "@/assets/icons/more-horizontal.svg";
 import workspace from "@/assets/icons/notebook-pen.svg";
 import play from "@/assets/icons/play.svg";
+import plus from "@/assets/icons/plus.svg";
 import search from "@/assets/icons/search.svg";
+import settings from "@/assets/icons/settings.svg";
 import reports from "@/assets/icons/shield-check.svg";
+import sparkles from "@/assets/icons/sparkles.svg";
 import users from "@/assets/icons/users.svg";
 import xMark from "@/assets/icons/x-mark.svg";
 
 const icons = {
+	arrowLeft,
+	arrowRight,
+	logOut,
+	menu,
+	moreHorizontal,
+	plus,
+	settings,
+	sparkles,
 	alertCircle,
 	alertTriangle,
 	bell,

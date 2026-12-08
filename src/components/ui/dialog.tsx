@@ -34,10 +34,10 @@ export function Dialog({
 			aria-labelledby={titleId}
 			aria-describedby={description ? descriptionId : undefined}
 			onClose={onClose}
-			className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl border border-border bg-white p-6 text-ink shadow-xl backdrop:bg-ink/40"
+			className="m-auto w-[calc(100%-2rem)] max-w-lg card p-6 text-ink shadow-[8px_8px_0_var(--color-ink)] backdrop:bg-ink/40"
 		>
 			<div className="space-y-5">
-				<h2 id={titleId} className="font-heading text-2xl font-semibold">
+				<h2 id={titleId} className="font-heading text-2xl font-bold">
 					{title}
 				</h2>
 				{description && (

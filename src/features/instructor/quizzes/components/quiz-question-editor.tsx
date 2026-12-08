@@ -20,8 +20,7 @@ const questionTypes: { value: QuestionType; label: string }[] = [
 	{ value: "FILL_IN_BLANK", label: "Fill in the blank" },
 ];
 
-const inputClassName =
-	"mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const inputClassName = "field mt-1";
 
 function createOptions(): QuizOptionInput[] {
 	return [
@@ -90,7 +89,7 @@ export function QuizQuestionEditor({
 	}
 
 	return (
-		<fieldset className="space-y-4 rounded-lg border border-border bg-canvas p-4">
+		<fieldset className="space-y-4 rounded-lg border-2 border-ink bg-canvas p-4">
 			<legend className="px-1 text-sm font-semibold">Quiz question</legend>
 
 			<div>
@@ -319,7 +318,7 @@ export function QuizQuestionEditor({
 				</ul>
 			)}
 
-			<div className="flex justify-end border-t border-border pt-3">
+			<div className="flex justify-end border-t-2 border-ink pt-3">
 				<Button variant="danger" onClick={onRemove}>
 					Remove question
 				</Button>

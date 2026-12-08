@@ -201,7 +201,7 @@ export function QuizQuestionCard({
 									text: event.target.value,
 								})
 							}
-							className="w-full rounded-xl border border-border bg-white px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60"
+							className="w-full card px-4 py-2.5 text-sm text-ink placeholder:text-muted focus:border-primary focus:outline-none disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60"
 						/>
 					</div>
 				);
@@ -215,10 +215,7 @@ export function QuizQuestionCard({
 	}
 
 	return (
-		<article
-			aria-labelledby={promptId}
-			className="rounded-2xl border border-border bg-white p-5 sm:p-6"
-		>
+		<article aria-labelledby={promptId} className="card p-5 sm:p-6">
 			<div className="flex flex-wrap items-center justify-between gap-2">
 				<div className="flex items-center gap-2">
 					<span className="text-xs font-semibold uppercase tracking-wider text-muted">
@@ -228,7 +225,7 @@ export function QuizQuestionCard({
 						{formatQuestionTypeLabel(question.type)}
 					</span>
 				</div>
-				<span className="rounded-full bg-primary-subtle px-2.5 py-0.5 text-xs font-semibold text-primary">
+				<span className="rounded-full border-2 border-ink bg-yellow px-2.5 py-0.5 text-xs font-bold text-ink">
 					{question.points} pts
 				</span>
 			</div>

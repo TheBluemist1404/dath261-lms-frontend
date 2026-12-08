@@ -267,7 +267,7 @@ export function QuizAuthoringPage({
 
 	if (editing && quizQuery.isPending) {
 		return (
-			<div className="rounded-xl border border-border bg-white p-8 text-center">
+			<div className="card p-8 text-center">
 				<p className="font-semibold">Loading quiz…</p>
 
 				<p className="mt-1 text-sm text-muted">
@@ -279,10 +279,7 @@ export function QuizAuthoringPage({
 
 	if (editing && quizQuery.isError) {
 		return (
-			<div
-				role="alert"
-				className="rounded-xl border border-border bg-white p-6"
-			>
+			<div role="alert" className="card p-6">
 				<h1 className="font-heading text-xl font-bold">Unable to load quiz</h1>
 
 				<p className="mt-2 text-sm text-error">
@@ -333,11 +330,11 @@ export function QuizAuthoringPage({
 					← Back to course
 				</Link>
 
-				<p className="mt-4 text-sm font-semibold uppercase tracking-wide text-primary">
+				<p className="eyebrow mt-4 inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
 					{editing ? "Quiz authoring" : "New quiz"}
 				</p>
 
-				<h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					{initialConfig?.title || "Create quiz"}
 				</h1>
 
@@ -354,7 +351,7 @@ export function QuizAuthoringPage({
 				isSuccess={saved}
 			/>
 
-			<section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+			<section className="card p-5 sm:p-6">
 				<div className="mb-5">
 					<h2 className="font-heading text-xl font-bold">Quiz settings</h2>
 
@@ -374,7 +371,7 @@ export function QuizAuthoringPage({
 				/>
 			</section>
 
-			<section className="rounded-xl border border-border bg-white p-5 sm:p-6">
+			<section className="card p-5 sm:p-6">
 				<QuizQuestionList
 					questions={questions}
 					onChange={changeQuestions}
@@ -402,7 +399,7 @@ export function QuizAuthoringPage({
 			)}
 
 			{!editing && (
-				<section className="sticky bottom-4 rounded-xl border border-border bg-white p-4 shadow-lg sm:p-5">
+				<section className="sticky bottom-4 card p-4 shadow-lg sm:p-5">
 					<div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 						<div>
 							<p className="font-semibold">Ready to create?</p>

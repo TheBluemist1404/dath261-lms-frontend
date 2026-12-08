@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { twMerge } from "tailwind-merge";
 import { Icon } from "@/components/ui/icon";
+import { Panel } from "@/components/ui/panel";
 import { useMyDeadlines } from "@/features/courses/api/deadline.queries";
 import {
 	ErrorState,
@@ -27,21 +27,13 @@ export function UpcomingDeadlinesCard({
 	const deadlines = data ? sortDeadlinesSoonestFirst(data) : [];
 
 	return (
-		<section
-			aria-labelledby="coming-up-heading"
-			className={twMerge(
-				"min-w-0 rounded-xl border border-border bg-white p-5 sm:p-6",
-				className,
-			)}
+		<Panel
+			title="Coming up"
+			titleId="coming-up-heading"
+			tone="coral"
+			className={className}
 		>
-			<h2
-				id="coming-up-heading"
-				className="font-heading text-xl font-semibold text-ink"
-			>
-				Coming up
-			</h2>
-
-			<div className="mt-4">
+			<div>
 				{isPending ? (
 					<LoadingState label="Loading upcoming deadlines…" />
 				) : isError ? (
@@ -55,7 +47,7 @@ export function UpcomingDeadlinesCard({
 						No deadlines due in the next 14 days.
 					</p>
 				) : (
-					<ul className="divide-y divide-border">
+					<ul className="divide-y-2 divide-dashed divide-hairline">
 						{deadlines.map((item) => {
 							const urgency = formatDeadlineUrgency(item.deadline);
 							const formattedDate = formatDeadlineDateTime(item.deadline);
@@ -69,7 +61,7 @@ export function UpcomingDeadlinesCard({
 										search={{ blockId: item.blockId }}
 										className="group flex min-h-11 items-start gap-3 py-3.5 transition-colors first:pt-0 last:pb-0 hover:text-primary"
 									>
-										<span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary">
+										<span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-coral text-ink">
 											<Icon name="calendar" className="size-4" />
 										</span>
 
@@ -89,12 +81,12 @@ export function UpcomingDeadlinesCard({
 													Attempts: {item.attemptsUsed}/{item.maxAttempts}
 												</span>
 												{item.allowLate && (
-													<span className="inline-flex items-center rounded-full bg-primary-subtle px-2 py-0.5 text-[11px] font-medium text-primary">
+													<span className="inline-flex items-center rounded-full border-2 border-ink bg-mint px-2 py-0.5 text-[11px] font-bold text-ink">
 														Late allowed
 													</span>
 												)}
 												{noAttemptsLeft && (
-													<span className="inline-flex items-center rounded-full bg-warning-subtle px-2 py-0.5 text-[11px] font-medium text-warning">
+													<span className="inline-flex items-center rounded-full border-2 border-ink bg-coral px-2 py-0.5 text-[11px] font-bold text-ink">
 														No attempts left
 													</span>
 												)}
@@ -112,6 +104,6 @@ export function UpcomingDeadlinesCard({
 					</ul>
 				)}
 			</div>
-		</section>
+		</Panel>
 	);
 }

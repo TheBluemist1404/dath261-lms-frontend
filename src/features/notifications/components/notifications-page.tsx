@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { segmentClass, segmentListClass } from "@/components/ui/tabs";
 import {
 	NOTIFICATIONS_PAGE_LIMIT,
 	notificationListQuery,
@@ -46,7 +47,7 @@ export function NotificationsPage({
 	return (
 		<section className="mx-auto flex w-full max-w-3xl flex-col gap-6 text-ink">
 			<header>
-				<h1 className="font-heading text-[32px] font-semibold leading-[42px]">
+				<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Notifications
 				</h1>
 				<p className="mt-3 text-sm text-muted">
@@ -55,7 +56,7 @@ export function NotificationsPage({
 			</header>
 
 			<div
-				className="grid grid-cols-2 gap-1"
+				className={segmentListClass}
 				role="tablist"
 				aria-label="Notification filter"
 			>
@@ -66,7 +67,7 @@ export function NotificationsPage({
 						role="tab"
 						aria-selected={tab === item.value}
 						onClick={() => onChange({ tab: item.value, page: 1 })}
-						className={`min-h-10 rounded-lg px-3 text-left text-sm font-semibold ${tab === item.value ? "bg-primary-subtle text-primary" : "text-ink hover:bg-subtle"}`}
+						className={segmentClass(tab === item.value)}
 					>
 						{item.label}
 					</button>
@@ -87,7 +88,7 @@ export function NotificationsPage({
 							type="button"
 							onClick={() => markAll.mutate()}
 							disabled={markAll.isPending || (meta?.unreadCount ?? 0) === 0}
-							className="min-h-9 rounded-lg px-2 text-sm font-semibold text-primary hover:bg-primary-subtle disabled:opacity-60"
+							className={buttonVariants({ variant: "secondary", size: "sm" })}
 						>
 							Mark all as read
 						</button>

@@ -54,7 +54,7 @@ function WorkspaceSettings({ workspace }: { workspace: Workspace }) {
 				>
 					&larr; {workspace.name}
 				</Link>
-				<h1 className="mt-3 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Workspace settings
 				</h1>
 				<p className="mt-3 text-sm text-muted">
@@ -65,7 +65,7 @@ function WorkspaceSettings({ workspace }: { workspace: Workspace }) {
 				</p>
 			</header>
 
-			<section className="space-y-6 rounded-xl border border-border bg-white p-6">
+			<section className="card space-y-6 overflow-hidden p-6">
 				<RenameForm
 					key={workspace.id}
 					workspace={workspace}
@@ -99,7 +99,9 @@ function RenameForm({
 
 	return (
 		<form onSubmit={submit} className="space-y-3">
-			<h2 className="font-heading text-xl font-semibold">Workspace details</h2>
+			<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow">
+				Workspace details
+			</h2>
 			<div>
 				<label
 					htmlFor="workspace-settings-name"
@@ -113,7 +115,7 @@ function RenameForm({
 					maxLength={100}
 					readOnly={!editable}
 					onChange={(event) => setName(event.target.value)}
-					className="mt-2 min-h-11 w-full rounded-lg border border-border px-3 py-2 read-only:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+					className="field mt-2 read-only:bg-subtle"
 				/>
 			</div>
 			<p className="text-sm text-muted">
@@ -148,8 +150,8 @@ function ArchiveSection({ workspace }: { workspace: Workspace }) {
 	const archive = useArchiveWorkspace(workspace.id);
 
 	return (
-		<div className="space-y-3 border-t border-border pt-6">
-			<h2 className="font-heading text-xl font-semibold">Archive workspace</h2>
+		<div className="-mx-6 -mb-6 space-y-3 border-t-[2.5px] border-ink bg-coral/25 p-6">
+			<h2 className="font-heading text-xl font-bold">Archive workspace</h2>
 			<p className="text-sm text-muted">
 				Only Owners can archive or restore. This preserves content and
 				membership history.
@@ -203,7 +205,7 @@ function ArchivedNotice({
 
 	return (
 		<div className="space-y-4">
-			<div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+			<div className="rounded-lg border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 				<p className="font-semibold">Workspace archived</p>
 				<p className="mt-1">
 					Content and memberships are retained. Editing is unavailable until

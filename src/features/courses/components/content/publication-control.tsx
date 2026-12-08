@@ -1,3 +1,5 @@
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
 import type { CourseStatus } from "../../types/course.types";
 
 interface PublicationControlProps {
@@ -13,7 +15,7 @@ export function PublicationControl({
 }: PublicationControlProps) {
 	const nextStatus = status === "PUBLISHED" ? "DRAFT" : "PUBLISHED";
 	return (
-		<div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-white p-4">
+		<div className="card flex flex-wrap items-center gap-3 p-4 sm:p-5">
 			<div className="mr-auto">
 				<p className="text-sm font-semibold">Course publication</p>
 				<p className="mt-1 text-sm text-muted">
@@ -22,16 +24,16 @@ export function PublicationControl({
 						: "This course is currently a draft."}
 				</p>
 			</div>
-			<span
-				className={`rounded-full px-3 py-1 text-xs font-semibold ${status === "PUBLISHED" ? "bg-primary-subtle text-primary" : "bg-subtle text-muted"}`}
-			>
+			<Badge tone={status === "PUBLISHED" ? "success" : "neutral"} dot>
 				{status === "PUBLISHED" ? "Published" : "Draft"}
-			</span>
+			</Badge>
 			<button
 				type="button"
 				disabled={busy}
 				onClick={() => onChange(nextStatus)}
-				className="min-h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-white disabled:opacity-60"
+				className={buttonVariants({
+					variant: status === "PUBLISHED" ? "secondary" : "primary",
+				})}
 			>
 				{busy
 					? "Saving…"

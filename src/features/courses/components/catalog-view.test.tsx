@@ -36,9 +36,7 @@ describe("CatalogView", () => {
 			expect(screen.getByText("Explore courses")).toBeInTheDocument();
 		});
 		expect(
-			screen.getByText(
-				/Discover curated courses taught by university lecturers/i,
-			),
+			screen.getByText(/Courses taught by university lecturers/i),
 		).toBeInTheDocument();
 
 		await waitFor(() => {

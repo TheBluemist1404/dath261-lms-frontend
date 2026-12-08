@@ -5,7 +5,7 @@ import { Icon } from "@/components/ui/icon";
 export function DashboardEmptyState() {
 	return (
 		<div className="min-w-0 space-y-6">
-			<section className="min-w-0 rounded-xl border border-border bg-white p-6">
+			<section className="min-w-0 card p-6">
 				<Icon name="book" className="size-8 text-ink" />
 				<h2 className="mt-4 font-heading text-xl font-bold text-ink">
 					Your learning journey starts here.
@@ -26,7 +26,7 @@ export function DashboardEmptyState() {
 
 			<Link
 				to="/workspace"
-				className="block w-full min-w-0 rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary"
+				className="block w-full min-w-0 card p-6 transition-colors hover:border-primary"
 			>
 				<div className="flex items-start justify-between gap-4">
 					<div className="min-w-0 space-y-1.5">

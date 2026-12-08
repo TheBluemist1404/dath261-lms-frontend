@@ -66,8 +66,7 @@ const scoringModes: {
 	},
 ];
 
-const fieldClassName =
-	"mt-1 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClassName = "field mt-1";
 
 const labelClassName = "block text-sm font-semibold";
 
@@ -367,7 +366,7 @@ export function QuizConfigForm({
 				</div>
 			</div>
 
-			<label className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-canvas px-3 text-sm font-semibold">
+			<label className="flex min-h-11 items-center gap-3 rounded-lg border-2 border-ink bg-canvas px-3 text-sm font-semibold">
 				<input
 					type="checkbox"
 					checked={form.allowLate}
@@ -380,7 +379,7 @@ export function QuizConfigForm({
 			{saveError && (
 				<p
 					role="alert"
-					className="rounded-lg border border-error/20 bg-white px-3 py-2 text-sm text-error"
+					className="rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm text-error"
 				>
 					{saveError}
 				</p>

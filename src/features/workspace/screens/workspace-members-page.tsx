@@ -21,8 +21,7 @@ import type {
 } from "../types";
 import { roleLabels } from "../workspace-labels";
 
-const fieldClass =
-	"mt-2 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-2";
 
 const roleDescriptions: Record<WorkspaceMemberRole, string> = {
 	OWNER: "Immutable",
@@ -104,13 +103,13 @@ function WorkspaceMembers({
 				>
 					&larr; {workspace.name}
 				</Link>
-				<h1 className="mt-3 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Members
 				</h1>
 				<p className="mt-3 text-sm text-muted">
 					{workspace.name} · Workspace membership governs access.
 				</p>
-				<p className="mt-3 inline-flex rounded-full bg-primary-subtle px-3 py-1 text-xs font-semibold text-primary">
+				<p className="mt-3 inline-flex rounded-full border-2 border-ink bg-yellow px-3 py-1 text-xs font-bold text-ink">
 					Your role: {roleLabels[workspace.currentUserRole]}
 				</p>
 			</header>
@@ -122,7 +121,7 @@ function WorkspaceMembers({
 				</p>
 			)}
 			{workspace.archivedAt && (
-				<div className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+				<div className="rounded-lg border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 					<p className="font-semibold">Workspace archived</p>
 					<p className="mt-1">
 						Membership is retained but cannot change until an Owner restores the
@@ -131,8 +130,8 @@ function WorkspaceMembers({
 				</div>
 			)}
 
-			<section className="space-y-4 rounded-xl border border-border bg-white p-6">
-				<h2 className="font-heading text-xl font-semibold">
+			<section className="space-y-4 card p-6 overflow-hidden">
+				<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow">
 					Workspace members
 				</h2>
 				<ul className="divide-y divide-border" aria-label="Workspace members">
@@ -177,7 +176,7 @@ function WorkspaceMembers({
 					<output className="block text-sm text-primary">{notice}</output>
 				)}
 				{canManageMembers && (
-					<div className="space-y-3 border-t border-border pt-4">
+					<div className="space-y-3 border-t-2 border-ink pt-4">
 						<Button
 							onClick={() => {
 								setNotice(null);

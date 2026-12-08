@@ -81,7 +81,7 @@ describe("StudentDashboardView", () => {
 		).toBeInTheDocument();
 		expect(
 			within(continueSection).getAllByText("Introduction to Computer Science"),
-		).toHaveLength(2);
+		).toHaveLength(1);
 		expect(await within(continueSection).findByText("60%")).toBeInTheDocument();
 		const progressbar = within(continueSection).getByRole("progressbar", {
 			name: "Learning progress for Introduction to Computer Science",

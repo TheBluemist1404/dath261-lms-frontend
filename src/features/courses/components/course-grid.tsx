@@ -21,7 +21,7 @@ export function CourseGrid({
 				{SKELETON_SLOTS.map((slotKey) => (
 					<div
 						key={slotKey}
-						className="flex h-[260px] animate-pulse flex-col justify-between rounded-2xl border border-border bg-subtle p-5"
+						className="flex h-[260px] animate-pulse flex-col justify-between rounded-2xl border-2 border-ink bg-subtle p-5"
 					>
 						<div className="flex flex-col gap-3">
 							<div className="h-5 w-24 rounded-full bg-border" />
@@ -29,7 +29,7 @@ export function CourseGrid({
 							<div className="h-4 w-full rounded bg-border" />
 							<div className="h-4 w-2/3 rounded bg-border" />
 						</div>
-						<div className="flex items-center justify-between border-t border-border pt-4">
+						<div className="flex items-center justify-between border-t-2 border-ink pt-4">
 							<div className="h-4 w-28 rounded bg-border" />
 							<div className="h-4 w-16 rounded bg-border" />
 						</div>

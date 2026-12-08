@@ -27,7 +27,7 @@ export function CourseHero({ course, totalBlocks = 0 }: CourseHeroProps) {
 	const lecturerInitials = getInitials(lecturerName) || "FM";
 
 	return (
-		<section className="flex flex-col gap-5 border-b border-border pb-8">
+		<section className="flex flex-col gap-5 border-b-2 border-ink pb-8">
 			<nav
 				aria-label="Breadcrumb"
 				className="flex items-center gap-2 text-sm text-muted"
@@ -43,21 +43,21 @@ export function CourseHero({ course, totalBlocks = 0 }: CourseHeroProps) {
 
 			<div className="flex flex-wrap items-center gap-2">
 				{isClosed ? (
-					<span className="rounded-full bg-subtle px-3 py-1 text-xs font-semibold text-muted">
+					<span className="rounded-full border-2 border-ink bg-surface px-3 py-1 text-xs font-bold text-ink">
 						Enrollment Closed
 					</span>
 				) : isUpcoming ? (
-					<span className="rounded-full bg-warning/15 px-3 py-1 text-xs font-semibold text-warning">
+					<span className="rounded-full border-2 border-ink bg-yellow px-3 py-1 text-xs font-bold text-ink">
 						Upcoming
 					</span>
 				) : (
-					<span className="rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-success">
+					<span className="rounded-full border-2 border-ink bg-mint px-3 py-1 text-xs font-bold text-ink">
 						Enrollment Open
 					</span>
 				)}
 			</div>
 
-			<h1 className="font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+			<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 				{course.title}
 			</h1>
 

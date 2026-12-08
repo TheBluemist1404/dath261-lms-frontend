@@ -8,11 +8,11 @@ export function CourseObjectives({ description }: CourseObjectivesProps) {
 	return (
 		<section
 			aria-labelledby="course-objectives-heading"
-			className="rounded-2xl border border-border bg-white p-6"
+			className="card p-6 overflow-hidden"
 		>
 			<h2
 				id="course-objectives-heading"
-				className="font-heading text-lg font-bold text-ink"
+				className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow"
 			>
 				About this course
 			</h2>

@@ -65,7 +65,7 @@ export function QuizAttemptResults({
 		switch (reviewState.kind) {
 			case "withheld":
 				return (
-					<output className="flex items-start gap-3 rounded-xl border border-border bg-subtle p-4 text-sm text-muted">
+					<output className="flex items-start gap-3 rounded-xl border-2 border-ink bg-subtle p-4 text-sm text-muted">
 						<Icon name="lock" className="mt-0.5 size-4 shrink-0 text-primary" />
 						<p>
 							Detailed per-question results and correct answers will be visible
@@ -93,10 +93,7 @@ export function QuizAttemptResults({
 							if (!result) return null;
 
 							return (
-								<article
-									key={question.id}
-									className="rounded-xl border border-border bg-white p-4"
-								>
+								<article key={question.id} className="card p-4">
 									<div className="flex flex-wrap items-center justify-between gap-2">
 										<span className="text-xs font-semibold uppercase tracking-wider text-muted">
 											Question {index + 1}
@@ -158,23 +155,23 @@ export function QuizAttemptResults({
 	return (
 		<section
 			aria-label="Quiz attempt results"
-			className="flex flex-col gap-5 rounded-2xl border border-border bg-white p-5 sm:p-6"
+			className="flex flex-col gap-5 card p-5 sm:p-6"
 		>
 			{justSubmittedAttemptId === selectedAttempt.id ? (
-				<output className="flex items-center gap-2 rounded-xl border border-success/20 bg-success-subtle px-4 py-3 text-sm font-medium text-success">
+				<output className="flex items-center gap-2 rounded-xl border-2 border-ink bg-success-subtle px-4 py-3 text-sm font-medium text-success">
 					<Icon name="checkCircle" className="size-4 shrink-0" />
 					<span>Attempt #{selectedAttempt.attemptNumber} submitted.</span>
 				</output>
 			) : null}
 
-			<div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
+			<div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-ink pb-4">
 				<div className="flex flex-col gap-1">
 					<div className="flex flex-wrap items-center gap-2">
 						<h3 className="font-heading text-lg font-bold text-ink">
 							Attempt #{selectedAttempt.attemptNumber} of {maxAttempts}
 						</h3>
 						{selectedAttempt.isLate ? (
-							<span className="rounded-full bg-warning-subtle px-2.5 py-0.5 text-xs font-semibold text-warning">
+							<span className="rounded-full border-2 border-ink bg-coral px-2.5 py-0.5 text-xs font-bold text-ink">
 								Late
 							</span>
 						) : null}
@@ -194,7 +191,7 @@ export function QuizAttemptResults({
 
 			{renderBreakdown()}
 
-			<div className="flex flex-col gap-3 border-t border-border pt-4">
+			<div className="flex flex-col gap-3 border-t-2 border-ink pt-4">
 				<h4 className="font-heading text-sm font-semibold text-ink">
 					Attempt History
 				</h4>
@@ -215,7 +212,7 @@ export function QuizAttemptResults({
 										Attempt #{attempt.attemptNumber}
 									</span>
 									{attempt.isLate ? (
-										<span className="rounded-full bg-warning-subtle px-2 py-0.5 text-xs font-semibold text-warning">
+										<span className="rounded-full border-2 border-ink bg-coral px-2 py-0.5 text-xs font-bold text-ink">
 											Late
 										</span>
 									) : null}
