@@ -87,7 +87,7 @@ export function CourseActionSidebar({ course }: CourseActionSidebarProps) {
 	return (
 		<aside
 			aria-label="Course actions"
-			className="sticky top-24 flex flex-col gap-6 rounded-2xl border border-border bg-white p-6 shadow-sm"
+			className="sticky top-24 flex flex-col gap-6 card p-6 shadow-sm"
 		>
 			<div className="flex flex-col gap-2">
 				<span className="text-xs font-bold uppercase tracking-wider text-muted">

@@ -93,10 +93,7 @@ export function QuizAttemptResults({
 							if (!result) return null;
 
 							return (
-								<article
-									key={question.id}
-									className="rounded-xl border border-border bg-white p-4"
-								>
+								<article key={question.id} className="card p-4">
 									<div className="flex flex-wrap items-center justify-between gap-2">
 										<span className="text-xs font-semibold uppercase tracking-wider text-muted">
 											Question {index + 1}
@@ -158,7 +155,7 @@ export function QuizAttemptResults({
 	return (
 		<section
 			aria-label="Quiz attempt results"
-			className="flex flex-col gap-5 rounded-2xl border border-border bg-white p-5 sm:p-6"
+			className="flex flex-col gap-5 card p-5 sm:p-6"
 		>
 			{justSubmittedAttemptId === selectedAttempt.id ? (
 				<output className="flex items-center gap-2 rounded-xl border border-success/20 bg-success-subtle px-4 py-3 text-sm font-medium text-success">

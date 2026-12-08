@@ -66,8 +66,7 @@ const scoringModes: {
 	},
 ];
 
-const fieldClassName =
-	"mt-1 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClassName = "field mt-1";
 
 const labelClassName = "block text-sm font-semibold";
 

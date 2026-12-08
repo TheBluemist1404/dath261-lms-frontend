@@ -7,7 +7,7 @@ export function Contact() {
 		<section
 			id="contact"
 			aria-labelledby="contact-title"
-			className="scroll-mt-28 rounded-2xl bg-white p-6 sm:p-10 lg:scroll-mt-20"
+			className="scroll-mt-28 card p-6 sm:p-10 lg:scroll-mt-20"
 		>
 			<h2 id="contact-title" className="font-heading text-2xl font-bold">
 				Get in touch

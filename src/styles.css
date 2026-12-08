@@ -1,24 +1,240 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/wght.css";
 @import "@fontsource-variable/manrope/wght.css";
+@import "@fontsource-variable/newsreader/wght.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 
 @theme {
 	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
 	--font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
-	--color-canvas: #f7f8f5;
-	--color-subtle: #eef2ef;
+
+	/* Surfaces */
+	--color-canvas: #f4f6f5;
+	--color-subtle: #eef2f0;
+	--color-surface: #ffffff;
+	--color-border: #e2e8e5;
+	--color-border-strong: #cdd6d2;
+
+	/* Brand */
 	--color-primary: #0f766e;
-	--color-primary-hover: #115e59;
-	--color-primary-subtle: #e7f3ef;
-	--color-ink: #182522;
-	--color-muted: #556560;
-	--color-border: #dde5df;
+	--color-primary-hover: #0b5f58;
+	--color-primary-subtle: #e6f4f1;
+	--color-primary-soft: #cbe9e3;
+	--color-accent: #b45309;
+	--color-accent-subtle: #fff4e5;
+
+	/* Sidebar (dark brand rail) */
+	--color-rail: #0d2b28;
+	--color-rail-hover: #143a36;
+	--color-rail-active: #1b4a45;
+	--color-rail-text: #a9c4bf;
+	--color-rail-strong: #ffffff;
+	--color-rail-active-text: #ffffff;
+	--color-rail-accent: #5eead4;
+	--color-rail-card: rgb(255 255 255 / 0.06);
+	--color-rail-border: transparent;
+	--color-brand-mark: #14b8a6;
+
+	/* Text */
+	--color-ink: #14211e;
+	--color-muted: #566661;
+
+	/* Status */
 	--color-error: #b42318;
 	--color-error-subtle: #fef3f2;
 	--color-success: #027a48;
 	--color-success-subtle: #ecfdf3;
 	--color-warning: #b54708;
 	--color-warning-subtle: #fffaeb;
+	--color-info: #3e4fc9;
+	--color-info-subtle: #eef0ff;
+
+	--shadow-card: 0 1px 2px rgb(20 33 30 / 0.04), 0 1px 3px rgb(20 33 30 / 0.05);
+	--shadow-raised:
+		0 2px 4px rgb(20 33 30 / 0.04), 0 8px 24px -6px rgb(20 33 30 / 0.12);
+	--shadow-popover:
+		0 4px 8px rgb(20 33 30 / 0.06), 0 16px 40px -8px rgb(20 33 30 / 0.22);
+}
+
+/* A white panel on the canvas. Use for every card, section and list box. */
+@utility card {
+	border-radius: var(--radius-2xl);
+	border: 1px solid var(--color-border);
+	background-color: var(--color-surface);
+	box-shadow: var(--shadow-card);
+}
+
+/* A card that responds to hover, for whole-card links. */
+@utility card-interactive {
+	transition:
+		box-shadow 150ms ease,
+		border-color 150ms ease,
+		transform 150ms ease;
+	&:hover {
+		border-color: var(--color-border-strong);
+		box-shadow: var(--shadow-raised);
+	}
+}
+
+/* Text inputs, selects and textareas. */
+@utility field {
+	display: block;
+	width: 100%;
+	min-height: 2.75rem;
+	border-radius: var(--radius-lg);
+	border: 1px solid var(--color-border-strong);
+	background-color: var(--color-surface);
+	padding: 0.5rem 0.875rem;
+	font-size: var(--text-sm);
+	line-height: var(--text-sm--line-height);
+	color: var(--color-ink);
+	transition:
+		border-color 150ms ease,
+		box-shadow 150ms ease;
+	&::placeholder {
+		color: color-mix(in oklab, var(--color-muted) 75%, transparent);
+	}
+	&:hover:not(:disabled) {
+		border-color: color-mix(
+			in oklab,
+			var(--color-primary) 35%,
+			var(--color-border-strong)
+		);
+	}
+	&:focus {
+		outline: none;
+		border-color: var(--color-primary);
+		box-shadow: 0 0 0 3px
+			color-mix(in oklab, var(--color-primary) 18%, transparent);
+	}
+	&:disabled {
+		cursor: not-allowed;
+		background-color: var(--color-subtle);
+		color: var(--color-muted);
+	}
+	&[aria-invalid="true"] {
+		border-color: var(--color-error);
+	}
+}
+
+/* Small uppercase label above a page title. */
+@utility eyebrow {
+	font-size: var(--text-xs);
+	line-height: 1rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-primary);
+}
+
+:root {
+	/* Course cover tiles: background and pattern pairs (used from inline styles) */
+	--color-cover-1: #d5efe9;
+	--color-cover-1-ink: #0f766e;
+	--color-cover-2: #fde9cf;
+	--color-cover-2-ink: #b45309;
+	--color-cover-3: #e0e4fb;
+	--color-cover-3-ink: #3e4fc9;
+	--color-cover-4: #f3e1ea;
+	--color-cover-4-ink: #a3245e;
+}
+
+/*
+ * Design preview: three visual options on one layout. The picked one becomes
+ * the default tokens above and this block is removed.
+ */
+:root[data-theme="paper"] {
+	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-heading: "Newsreader Variable", ui-serif, Georgia, serif;
+	--color-canvas: #faf9f6;
+	--color-subtle: #f1efea;
+	--color-surface: #ffffff;
+	--color-border: #e7e4dc;
+	--color-border-strong: #d6d2c8;
+	--color-primary: #1c1917;
+	--color-primary-hover: #3a3532;
+	--color-primary-subtle: #efede7;
+	--color-primary-soft: #dcd8cf;
+	--color-accent: #0f766e;
+	--color-accent-subtle: #e6f4f1;
+	--color-ink: #1c1917;
+	--color-muted: #625c55;
+	--color-rail: #f4f2ed;
+	--color-rail-hover: #ebe8e1;
+	--color-rail-active: #ffffff;
+	--color-rail-text: #625c55;
+	--color-rail-strong: #1c1917;
+	--color-rail-active-text: #1c1917;
+	--color-rail-accent: #0f766e;
+	--color-rail-card: #ffffff;
+	--color-rail-border: #e7e4dc;
+	--color-brand-mark: #1c1917;
+	--color-cover-1: #e4ede8;
+	--color-cover-1-ink: #2f6b5a;
+	--color-cover-2: #f1e7d8;
+	--color-cover-2-ink: #8a5a1c;
+	--color-cover-3: #e3e5ec;
+	--color-cover-3-ink: #444b66;
+	--color-cover-4: #eee3e1;
+	--color-cover-4-ink: #8a3b33;
+	--radius-lg: 0.375rem;
+	--radius-xl: 0.5rem;
+	--radius-2xl: 0.625rem;
+	--shadow-card: none;
+	--shadow-raised: 0 1px 0 rgb(28 25 23 / 0.06);
+}
+
+:root[data-theme="bright"] {
+	--font-sans:
+		"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-heading:
+		"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+	--color-canvas: #f5f5fb;
+	--color-subtle: #eeeef8;
+	--color-surface: #ffffff;
+	--color-border: #e4e4f0;
+	--color-border-strong: #cfcfe3;
+	--color-primary: #4f46e5;
+	--color-primary-hover: #4338ca;
+	--color-primary-subtle: #eef0ff;
+	--color-primary-soft: #d9dbff;
+	--color-accent: #c2410c;
+	--color-accent-subtle: #fff1e8;
+	--color-ink: #191936;
+	--color-muted: #5a5a78;
+	--color-rail: #ffffff;
+	--color-rail-hover: #f3f3fb;
+	--color-rail-active: #4f46e5;
+	--color-rail-text: #5a5a78;
+	--color-rail-strong: #191936;
+	--color-rail-active-text: #ffffff;
+	--color-rail-accent: #ffffff;
+	--color-rail-card: #f5f5fb;
+	--color-rail-border: #e4e4f0;
+	--color-brand-mark: #4f46e5;
+	--color-cover-1: #6366f1;
+	--color-cover-1-ink: #c7d2fe;
+	--color-cover-2: #f59e0b;
+	--color-cover-2-ink: #fde68a;
+	--color-cover-3: #ec4899;
+	--color-cover-3-ink: #fbcfe8;
+	--color-cover-4: #10b981;
+	--color-cover-4-ink: #a7f3d0;
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.875rem;
+	--radius-2xl: 1.25rem;
+	--shadow-card:
+		0 1px 2px rgb(25 25 54 / 0.04), 0 4px 12px -4px rgb(25 25 54 / 0.08);
+	--shadow-raised: 0 12px 28px -8px rgb(79 70 229 / 0.25);
+}
+
+:root[data-theme="bright"] .font-heading {
+	letter-spacing: -0.03em;
+}
+
+:root[data-theme="paper"] .font-heading {
+	letter-spacing: -0.01em;
+	font-weight: 600;
 }
 
 * {
@@ -34,13 +250,25 @@ body,
 body {
 	margin: 0;
 	font-family: var(--font-sans);
+	background-color: var(--color-canvas);
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
-:where(a, button, summary):focus-visible {
+.font-heading {
+	letter-spacing: -0.02em;
+}
+
+:where(a, button, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--color-primary);
 	outline-offset: 2px;
 }
 
 button:not(:disabled) {
 	cursor: pointer;
+}
+
+::selection {
+	background-color: var(--color-primary-soft);
 }

@@ -1,10 +1,13 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { PageHeader } from "@/components/ui/page-header";
+import { segmentClass, segmentListClass } from "@/components/ui/tabs";
 
 // Shared building blocks for the admin screens (Figma AD-02 to AD-05):
 // main content gap 24, cards with radius 12 and a 1px border.
 
-export const cardClass = "rounded-xl border border-border bg-white";
+export const cardClass = "card";
 
 export function AdminPage({
 	title,
@@ -16,13 +19,12 @@ export function AdminPage({
 	children: ReactNode;
 }) {
 	return (
-		<section className="flex flex-col gap-6 text-ink min-[1200px]:px-[88px]">
-			<header>
-				<h1 className="font-heading text-[32px] font-semibold leading-[42px]">
-					{title}
-				</h1>
-				<p className="mt-3 text-sm text-muted">{description}</p>
-			</header>
+		<section className="mx-auto flex w-full max-w-6xl flex-col gap-6 text-ink">
+			<PageHeader
+				eyebrow="Administration"
+				title={title}
+				description={description}
+			/>
 			{children}
 		</section>
 	);
@@ -40,7 +42,7 @@ export function AdminTabs<T extends string>({
 	onChange: (value: T) => void;
 }) {
 	return (
-		<div className="flex flex-wrap gap-1" role="tablist" aria-label={label}>
+		<div className={segmentListClass} role="tablist" aria-label={label}>
 			{tabs.map((tab) => (
 				<button
 					key={tab.value}
@@ -48,7 +50,7 @@ export function AdminTabs<T extends string>({
 					role="tab"
 					aria-selected={value === tab.value}
 					onClick={() => onChange(tab.value)}
-					className={`min-h-10 min-w-[136px] rounded-lg px-3 text-left text-sm font-semibold ${value === tab.value ? "bg-primary-subtle text-primary" : "text-ink hover:bg-subtle"}`}
+					className={segmentClass(value === tab.value, "px-4")}
 				>
 					{tab.label}
 				</button>
@@ -69,14 +71,14 @@ export function SearchField({
 	onChange: (value: string) => void;
 }) {
 	return (
-		<label className="flex w-full max-w-[400px] flex-col gap-2">
-			<span className="text-xs font-semibold">{label}</span>
+		<label className="flex w-full max-w-[400px] flex-col gap-1.5">
+			<span className="text-sm font-semibold">{label}</span>
 			<input
 				type="search"
 				value={value}
 				onChange={(event) => onChange(event.target.value)}
 				placeholder={placeholder}
-				className="min-h-11 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+				className="field"
 			/>
 		</label>
 	);
@@ -115,7 +117,7 @@ export function ErrorState({
 			<button
 				type="button"
 				onClick={onRetry}
-				className="mt-3 inline-flex min-h-10 items-center rounded-lg border border-border px-3 text-sm font-semibold hover:bg-subtle"
+				className={buttonVariants({ variant: "secondary", className: "mt-3" })}
 			>
 				Retry
 			</button>
@@ -134,12 +136,12 @@ export function Notice({
 	children: ReactNode;
 }) {
 	const tones = {
-		warning: "bg-amber-100 text-amber-900",
-		info: "bg-blue-100 text-blue-800",
-		success: "bg-green-100 text-green-900",
+		warning: "border-warning/20 bg-warning-subtle text-warning",
+		info: "border-info/20 bg-info-subtle text-info",
+		success: "border-success/20 bg-success-subtle text-success",
 	} as const;
 	return (
-		<output className={`block rounded-lg px-3 py-2.5 ${tones[tone]}`}>
+		<output className={`block rounded-xl border px-3.5 py-3 ${tones[tone]}`}>
 			<p className="text-xs font-semibold">{title}</p>
 			<p className="mt-1 text-xs">{children}</p>
 		</output>
@@ -153,15 +155,15 @@ export function ActionButton({
 }: ButtonHTMLAttributes<HTMLButtonElement> & {
 	tone: "primary" | "danger" | "outline";
 }) {
-	const tones = {
-		primary: "bg-primary text-white hover:bg-primary-hover",
-		danger: "bg-error text-white hover:opacity-90",
-		outline: "border border-border bg-white text-primary hover:bg-subtle",
+	const variants = {
+		primary: "primary",
+		danger: "danger",
+		outline: "secondary",
 	} as const;
 	return (
 		<button
 			type="button"
-			className={`inline-flex min-h-10 min-w-[160px] items-center justify-center rounded-lg px-4 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-60 ${tones[tone]} ${className}`}
+			className={buttonVariants({ variant: variants[tone], className })}
 			{...props}
 		/>
 	);

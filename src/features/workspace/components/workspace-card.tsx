@@ -12,7 +12,7 @@ export function WorkspaceCard({ workspace }: { workspace: Workspace }) {
 		<Link
 			to="/workspace/$id"
 			params={{ id: workspace.id }}
-			className="flex flex-col items-start gap-2 rounded-xl border border-border bg-white p-6 transition-colors hover:border-primary"
+			className="flex flex-col items-start gap-2 card p-6 transition-colors hover:border-primary"
 		>
 			<span className="text-muted">
 				<Icon name="workspace" />

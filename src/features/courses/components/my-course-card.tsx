@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { CourseCover, courseInitials } from "@/components/ui/course-cover";
 import {
 	useResumePosition,
 	useStudentProgress,
@@ -32,26 +34,31 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 	const resumeSearch = buildCourseResumeSearch(resumeData);
 
 	return (
-		<article className="flex min-w-0 flex-col justify-between rounded-2xl border border-border bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
-			<div className="flex flex-col gap-3">
+		<article className="card card-interactive flex min-w-0 flex-col justify-between p-3">
+			<CourseCover
+				seed={item.courseId}
+				label={courseInitials(course.title)}
+				className="aspect-[16/6]"
+			/>
+			<div className="flex flex-col gap-3 px-2 pt-4">
 				<div className="flex items-center justify-between gap-2">
 					<span className="truncate text-xs font-semibold uppercase tracking-wider text-muted">
 						Course
 					</span>
 					{state === "IN_PROGRESS" && (
-						<span className="rounded-full bg-primary-subtle px-2.5 py-0.5 text-xs font-semibold text-primary">
+						<Badge tone="primary" dot>
 							In Progress
-						</span>
+						</Badge>
 					)}
 					{state === "UNAVAILABLE" && (
-						<span className="rounded-full bg-warning-subtle px-2.5 py-0.5 text-xs font-semibold text-warning">
+						<Badge tone="warning" dot>
 							Unavailable
-						</span>
+						</Badge>
 					)}
 					{state === "COMPLETED" && (
-						<span className="rounded-full bg-success-subtle px-2.5 py-0.5 text-xs font-semibold text-success">
+						<Badge tone="success" dot>
 							Completed
-						</span>
+						</Badge>
 					)}
 				</div>
 
@@ -74,7 +81,7 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 						) : (
 							<span>Progress</span>
 						)}
-						<span className="font-semibold text-ink">
+						<span className="font-semibold text-ink tabular-nums">
 							{progressPercentage}%
 						</span>
 					</div>
@@ -100,7 +107,7 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 				)}
 			</div>
 
-			<div className="mt-5 flex items-center gap-2 border-t border-border pt-4">
+			<div className="mx-2 mt-5 mb-2 flex items-center gap-2 border-t border-border pt-4">
 				{state === "IN_PROGRESS" && (
 					<>
 						<Link

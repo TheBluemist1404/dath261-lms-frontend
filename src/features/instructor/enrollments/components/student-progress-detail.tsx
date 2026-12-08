@@ -34,7 +34,7 @@ export function StudentProgressDetail({
 
 	if (query.isPending) {
 		return (
-			<section className="rounded-xl border border-border bg-white p-8 text-center">
+			<section className="card p-8 text-center">
 				<p className="text-sm text-muted">Loading student progress…</p>
 			</section>
 		);
@@ -42,10 +42,7 @@ export function StudentProgressDetail({
 
 	if (query.isError) {
 		return (
-			<section
-				className="rounded-xl border border-border bg-white p-6"
-				role="alert"
-			>
+			<section className="card p-6" role="alert">
 				<p className="text-sm text-error">
 					Unable to load student progress: {query.error.message}
 				</p>
@@ -120,7 +117,7 @@ export function StudentProgressDetail({
 				/>
 			</section>
 
-			<section className="rounded-xl border border-border bg-white p-5">
+			<section className="card p-5">
 				<h2 className="font-heading text-xl font-bold">Learning blocks</h2>
 				<p className="mt-1 text-sm text-muted">
 					Completion status for every tracked block in the course.
@@ -163,7 +160,7 @@ export function StudentProgressDetail({
 				</div>
 			</section>
 
-			<section className="rounded-xl border border-border bg-white p-5">
+			<section className="card p-5">
 				<h2 className="font-heading text-xl font-bold">Quiz attempts</h2>
 				<div className="mt-4 overflow-x-auto">
 					{data.quizAttempts.length === 0 ? (
@@ -201,7 +198,7 @@ export function StudentProgressDetail({
 				</div>
 			</section>
 
-			<section className="rounded-xl border border-border bg-white p-5">
+			<section className="card p-5">
 				<h2 className="font-heading text-xl font-bold">
 					Assignment submissions
 				</h2>
@@ -250,7 +247,7 @@ export function StudentProgressDetail({
 
 function MetricCard({ label, value }: { label: string; value: string }) {
 	return (
-		<div className="rounded-xl border border-border bg-white p-4">
+		<div className="card p-4">
 			<p className="text-xs font-semibold uppercase tracking-wide text-muted">
 				{label}
 			</p>

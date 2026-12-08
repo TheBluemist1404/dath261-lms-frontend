@@ -69,7 +69,7 @@ export function StudentQuizPlayer({
 		return (
 			<output
 				aria-label="Loading quiz"
-				className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-6"
+				className="flex flex-col gap-4 card p-6"
 			>
 				<div className="h-6 w-56 animate-pulse rounded bg-border" />
 				<div className="h-4 w-80 animate-pulse rounded bg-subtle" />
@@ -87,7 +87,7 @@ export function StudentQuizPlayer({
 
 		if (status === 403 && /not available/i.test(message)) {
 			return (
-				<section className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-6">
+				<section className="flex flex-col items-start gap-4 card p-6">
 					<div className="flex items-center gap-3">
 						<div className="flex size-10 items-center justify-center rounded-xl bg-warning-subtle text-warning">
 							<Icon name="lock" className="size-5" />
@@ -108,7 +108,7 @@ export function StudentQuizPlayer({
 
 		if (status === 403) {
 			return (
-				<section className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-6">
+				<section className="flex flex-col items-start gap-4 card p-6">
 					<div className="flex items-center gap-3">
 						<div className="flex size-10 items-center justify-center rounded-xl bg-error-subtle text-error">
 							<Icon name="lock" className="size-5" />
@@ -127,7 +127,7 @@ export function StudentQuizPlayer({
 
 		if (status === 404) {
 			return (
-				<section className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-white p-6">
+				<section className="flex flex-col items-start gap-4 card p-6">
 					<div className="flex items-center gap-3">
 						<div className="flex size-10 items-center justify-center rounded-xl bg-subtle text-muted">
 							<Icon name="alertCircle" className="size-5" />
@@ -232,7 +232,7 @@ export function StudentQuizPlayer({
 	function renderQuizBody() {
 		if (attemptsQuery.isLoading) {
 			return (
-				<output className="block rounded-2xl border border-border bg-white p-6 text-sm text-muted">
+				<output className="block card p-6 text-sm text-muted">
 					Loading attempt history...
 				</output>
 			);
@@ -379,7 +379,7 @@ export function StudentQuizPlayer({
 											</div>
 										) : null}
 
-										<div className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-6">
+										<div className="flex flex-col gap-4 card p-6">
 											<p className="text-sm text-muted">
 												Answer all {sortedQuestions.length}{" "}
 												{sortedQuestions.length === 1
@@ -445,7 +445,7 @@ export function StudentQuizPlayer({
 										/>
 									))}
 
-									<div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-white p-5">
+									<div className="flex flex-wrap items-center justify-between gap-4 card p-5">
 										<span className="text-sm font-medium text-muted">
 											{answeredCount} of {sortedQuestions.length} questions
 											answered
@@ -539,7 +539,7 @@ export function StudentQuizPlayer({
 			aria-label={quiz.title || blockTitle || "Quiz player"}
 			className="flex flex-col gap-5"
 		>
-			<header className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-6">
+			<header className="flex flex-col gap-4 card p-6">
 				<div className="flex flex-wrap items-start justify-between gap-4">
 					<div className="flex flex-col gap-1">
 						<span className="text-xs font-semibold uppercase tracking-wider text-primary">

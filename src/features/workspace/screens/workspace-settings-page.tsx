@@ -65,7 +65,7 @@ function WorkspaceSettings({ workspace }: { workspace: Workspace }) {
 				</p>
 			</header>
 
-			<section className="space-y-6 rounded-xl border border-border bg-white p-6">
+			<section className="space-y-6 card p-6">
 				<RenameForm
 					key={workspace.id}
 					workspace={workspace}
@@ -113,7 +113,7 @@ function RenameForm({
 					maxLength={100}
 					readOnly={!editable}
 					onChange={(event) => setName(event.target.value)}
-					className="mt-2 min-h-11 w-full rounded-lg border border-border px-3 py-2 read-only:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+					className="field mt-2 read-only:bg-subtle"
 				/>
 			</div>
 			<p className="text-sm text-muted">

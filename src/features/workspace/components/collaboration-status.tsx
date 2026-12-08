@@ -115,7 +115,7 @@ export function ConnectionBanner({
 export function AccessEnded() {
 	return (
 		<div className="space-y-4">
-			<div className="rounded-xl border border-border bg-white p-6">
+			<div className="card p-6">
 				<span className="text-muted">
 					<Icon name="lock" />
 				</span>

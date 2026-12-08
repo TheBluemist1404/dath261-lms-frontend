@@ -86,7 +86,7 @@ export function StudentRoster({ courseId }: { courseId: string }) {
 				</p>
 			</div>
 
-			<section className="overflow-hidden rounded-xl border border-border bg-white">
+			<section className="overflow-hidden card">
 				<StudentRosterFilters
 					search={search}
 					status={status}

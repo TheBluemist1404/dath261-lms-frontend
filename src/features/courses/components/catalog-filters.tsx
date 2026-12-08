@@ -39,7 +39,7 @@ export function CatalogFilters({
 					id="catalog-sort-filter"
 					value={sortKey}
 					onChange={handleSortChange}
-					className="h-11 rounded-xl border border-border bg-white px-3.5 pr-8 text-sm font-medium text-ink transition-colors focus-visible:outline-2 focus-visible:outline-primary"
+					className="field w-auto pr-8 font-medium"
 				>
 					<option value="createdAt:desc">Newest first</option>
 					<option value="title:asc">Title A-Z</option>
@@ -47,12 +47,12 @@ export function CatalogFilters({
 				</select>
 			</div>
 
-			<label className="flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-border bg-white px-3.5 text-sm font-medium text-ink transition-colors hover:bg-subtle">
+			<label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink transition-colors hover:bg-subtle">
 				<input
 					type="checkbox"
 					checked={enrollmentOpen}
 					onChange={(e) => onEnrollmentOpenChange(e.target.checked)}
-					className="size-4 rounded border-border text-primary accent-primary focus-visible:outline-2 focus-visible:outline-primary"
+					className="size-4 rounded border-border text-primary accent-primary"
 				/>
 				<span>Only open enrollment</span>
 			</label>

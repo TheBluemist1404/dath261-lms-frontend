@@ -12,6 +12,15 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#0f766e" />
     <title>Nodus — Your personal LMS</title>
+    <script>
+      // Design preview only: ?theme=teal|paper|bright picks a visual option.
+      (function () {
+        var q = new URLSearchParams(location.search).get("theme");
+        if (q) localStorage.setItem("nodus-theme-preview", q);
+        var t = localStorage.getItem("nodus-theme-preview");
+        if (t) document.documentElement.dataset.theme = t;
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

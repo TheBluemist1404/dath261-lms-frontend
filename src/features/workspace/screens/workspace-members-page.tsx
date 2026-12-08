@@ -21,8 +21,7 @@ import type {
 } from "../types";
 import { roleLabels } from "../workspace-labels";
 
-const fieldClass =
-	"mt-2 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-2";
 
 const roleDescriptions: Record<WorkspaceMemberRole, string> = {
 	OWNER: "Immutable",
@@ -131,7 +130,7 @@ function WorkspaceMembers({
 				</div>
 			)}
 
-			<section className="space-y-4 rounded-xl border border-border bg-white p-6">
+			<section className="space-y-4 card p-6">
 				<h2 className="font-heading text-xl font-semibold">
 					Workspace members
 				</h2>

@@ -12,8 +12,7 @@ import { buildPageTree, flattenPageTree, getDescendantIds } from "../page-tree";
 import type { PageSummary } from "../types";
 
 const rootValue = "";
-const fieldClass =
-	"mt-2 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-2";
 
 interface DialogBaseProps {
 	open: boolean;

@@ -97,10 +97,7 @@ export function CourseSyllabusAccordion({
 
 	if (modules.length === 0) {
 		return (
-			<section
-				aria-labelledby="course-syllabus-heading"
-				className="rounded-2xl border border-border bg-white p-6"
-			>
+			<section aria-labelledby="course-syllabus-heading" className="card p-6">
 				<h2
 					id="course-syllabus-heading"
 					className="font-heading text-lg font-bold text-ink"
@@ -116,10 +113,7 @@ export function CourseSyllabusAccordion({
 	}
 
 	return (
-		<section
-			aria-labelledby="course-syllabus-heading"
-			className="rounded-2xl border border-border bg-white p-6"
-		>
+		<section aria-labelledby="course-syllabus-heading" className="card p-6">
 			<div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
 				<div className="flex flex-col gap-1">
 					<h2

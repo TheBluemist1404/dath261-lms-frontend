@@ -21,8 +21,7 @@ import { WorkspaceNotFound } from "../components/workspace-not-found";
 import { formatRelativeTime } from "../relative-time";
 import type { PageMessage, Workspace } from "../types";
 
-const fieldClass =
-	"mt-2 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const fieldClass = "field mt-2";
 
 const reportReasons = [
 	"Inappropriate behavior",
@@ -89,7 +88,7 @@ export function PageDiscussion({
 			</header>
 
 			{passage && (
-				<section className="rounded-xl border border-border bg-white p-6">
+				<section className="card p-6">
 					<h2 className="font-heading text-lg font-semibold">
 						Selected passage
 					</h2>
@@ -154,7 +153,7 @@ function Discussion({
 		<>
 			<section
 				aria-labelledby={`${messageId}-heading`}
-				className="space-y-3 rounded-xl border border-border bg-white p-6"
+				className="space-y-3 card p-6"
 			>
 				<h2
 					id={`${messageId}-heading`}
@@ -374,7 +373,7 @@ function AccessRevoked() {
 				</h1>
 				<p className="mt-3 text-sm text-muted">Workspace access ended</p>
 			</header>
-			<div className="rounded-xl border border-border bg-white p-6">
+			<div className="card p-6">
 				<h2 className="font-heading text-lg font-semibold">Access revoked</h2>
 				<p className="mt-2 text-sm">
 					The protected page and discussion are no longer available. Return to

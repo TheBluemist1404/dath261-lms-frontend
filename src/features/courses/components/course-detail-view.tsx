@@ -95,10 +95,7 @@ export function CourseDetailView({ courseId }: CourseDetailViewProps) {
 					<CourseObjectives description={course.description} />
 					<CoursePrerequisites prerequisites={course.prerequisites} />
 					{outlineQuery.isLoading ? (
-						<section
-							aria-label="Loading syllabus"
-							className="rounded-2xl border border-border bg-white p-6"
-						>
+						<section aria-label="Loading syllabus" className="card p-6">
 							<div className="flex animate-pulse flex-col gap-4">
 								<div className="h-6 w-48 rounded bg-border" />
 								<div className="h-12 w-full rounded-xl bg-subtle" />

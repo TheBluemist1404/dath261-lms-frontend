@@ -12,8 +12,7 @@ import type {
 	ReferencedBlock,
 } from "../types";
 
-const fieldClass =
-	"mt-2 min-h-11 w-full rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary aria-invalid:border-error";
+const fieldClass = "field mt-2";
 
 const typeLabels: Record<ReferenceBlockType, { tab: string; plural: string }> =
 	{

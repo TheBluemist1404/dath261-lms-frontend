@@ -29,10 +29,7 @@ export function UpcomingDeadlinesCard({
 	return (
 		<section
 			aria-labelledby="coming-up-heading"
-			className={twMerge(
-				"min-w-0 rounded-xl border border-border bg-white p-5 sm:p-6",
-				className,
-			)}
+			className={twMerge("min-w-0 card p-5 sm:p-6", className)}
 		>
 			<h2
 				id="coming-up-heading"

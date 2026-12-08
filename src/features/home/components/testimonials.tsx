@@ -42,7 +42,7 @@ export function Testimonials() {
 			<ul className="mt-6 grid gap-4 md:grid-cols-3">
 				{testimonials.map((item) => (
 					<li key={item.name}>
-						<figure className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-white p-6">
+						<figure className="flex h-full flex-col justify-between gap-6 card p-6">
 							<blockquote className="text-base leading-7 text-ink">
 								“{item.quote}”
 							</blockquote>

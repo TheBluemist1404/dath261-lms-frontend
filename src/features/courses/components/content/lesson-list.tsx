@@ -1,5 +1,57 @@
 import { Link } from "@tanstack/react-router";
-import type { CourseBlock } from "../../types/course-block.types";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Icon, type IconName } from "@/components/ui/icon";
+import type {
+	CourseBlock,
+	CourseBlockType,
+} from "../../types/course-block.types";
+
+const typeIcons: Partial<Record<CourseBlockType, IconName>> = {
+	MODULE: "book",
+	TEXT: "file",
+	FILE: "file",
+	VIDEO: "play",
+	QUIZ: "checkCircle",
+};
+
+const typeLabels: Partial<Record<CourseBlockType, string>> = {
+	MODULE: "Module",
+	TEXT: "Text",
+	FILE: "File",
+	VIDEO: "Video",
+	QUIZ: "Quiz",
+};
+
+/** One readable line about a block's content, instead of its raw JSON. */
+function contentSummary(block: CourseBlock): string | null {
+	const content = block.content ?? {};
+	const text = typeof content.text === "string" ? content.text : null;
+	if (text) {
+		const firstLine = text
+			.split("\n")
+			.map((line) => line.replace(/^#+\s*/, "").trim())
+			.find(Boolean);
+		return firstLine ?? null;
+	}
+	if (typeof content.fileName === "string") return content.fileName;
+	if (typeof content.durationSeconds === "number") {
+		const minutes = Math.floor(content.durationSeconds / 60);
+		const seconds = String(content.durationSeconds % 60).padStart(2, "0");
+		return `Video · ${minutes}:${seconds}`;
+	}
+	if (typeof content.url === "string") return content.url;
+	return null;
+}
+
+function TypeChip({ type }: { type: CourseBlockType }) {
+	return (
+		<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary">
+			<Icon name={typeIcons[type] ?? "file"} className="size-4" />
+		</span>
+	);
+}
 
 interface CourseBlockListProps {
 	blocks: CourseBlock[];
@@ -34,149 +86,159 @@ export function CourseBlockList({
 
 	if (!blocks.length) {
 		return (
-			<div className="rounded-xl border border-dashed border-border p-8 text-center">
-				<p className="font-semibold">No content blocks yet</p>
-
-				<p className="mt-1 text-sm text-muted">
-					Start by adding a module, then add learning content inside it.
-				</p>
-
-				{onCreate && (
-					<button
-						type="button"
-						onClick={onCreate}
-						className="mt-4 min-h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-white"
-					>
-						Add module
-					</button>
-				)}
-			</div>
+			<EmptyState
+				icon="book"
+				title="No content blocks yet"
+				description="Start by adding a module, then add learning content inside it."
+				action={
+					onCreate && (
+						<button
+							type="button"
+							onClick={onCreate}
+							className={buttonVariants()}
+						>
+							Add module
+						</button>
+					)
+				}
+			/>
 		);
 	}
 
 	const ordered = [...blocks].sort((a, b) => a.position - b.position);
 
-	return (
-		<div className="flex flex-col gap-3">
-			{ordered.map((block) => (
-				<article
-					key={block.id}
-					className="rounded-xl border border-border bg-white p-4"
-				>
-					<div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-						<div className="min-w-0 flex-1">
-							<div className="flex flex-wrap items-center gap-2">
-								<span className="rounded bg-primary-subtle px-2 py-1 text-xs font-bold text-primary">
-									{block.type}
-								</span>
+	const small = (variant: "primary" | "secondary" | "danger-ghost") =>
+		buttonVariants({ variant, size: "sm" });
 
-								<span className="text-xs text-muted">
-									Position {block.position + 1}
-								</span>
+	return (
+		<div className="flex flex-col gap-4">
+			{ordered.map((block) => {
+				const summary = contentSummary(block);
+				return (
+					<article key={block.id} className="card overflow-hidden">
+						<div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
+							<div className="flex min-w-0 flex-1 items-center gap-3">
+								<TypeChip type={block.type} />
+								<div className="min-w-0">
+									<div className="flex flex-wrap items-center gap-2">
+										<Badge
+											tone={block.type === "MODULE" ? "primary" : "neutral"}
+										>
+											{typeLabels[block.type] ?? block.type}
+										</Badge>
+										<span className="text-xs text-muted">
+											Position {block.position + 1}
+										</span>
+									</div>
+									<h3 className="mt-1 font-heading text-base font-bold">
+										{block.title}
+									</h3>
+									{summary && (
+										<p className="mt-0.5 truncate text-sm text-muted">
+											{summary}
+										</p>
+									)}
+								</div>
 							</div>
 
-							<h3 className="mt-2 font-semibold">{block.title}</h3>
-
-							{block.content && (
-								<pre className="mt-2 max-h-28 overflow-auto whitespace-pre-wrap break-words rounded bg-canvas p-2 text-xs text-muted">
-									{JSON.stringify(block.content, null, 2)}
-								</pre>
-							)}
-						</div>
-
-						<div className="flex flex-wrap gap-2">
-							{block.type === "QUIZ" && (
-								<Link
-									to="/instructor/courses/$courseId/quizzes/$blockId/edit"
-									params={{
-										courseId: block.courseId,
-										blockId: block.id,
-									}}
-									className="inline-flex min-h-9 items-center rounded-lg bg-primary px-3 text-sm font-semibold text-white"
-								>
-									Configure quiz
-								</Link>
-							)}
-
-							<button
-								type="button"
-								onClick={() => onEdit(block)}
-								className="min-h-9 rounded-lg border border-border px-3 text-sm font-semibold"
-							>
-								Edit
-							</button>
-
-							{block.type === "MODULE" && onCreateChild && (
+							<div className="flex flex-wrap gap-2">
+								{block.type === "QUIZ" && (
+									<Link
+										to="/instructor/courses/$courseId/quizzes/$blockId/edit"
+										params={{
+											courseId: block.courseId,
+											blockId: block.id,
+										}}
+										className={small("primary")}
+									>
+										Configure quiz
+									</Link>
+								)}
 								<button
 									type="button"
-									onClick={() => onCreateChild(block)}
-									className="min-h-9 rounded-lg border border-border px-3 text-sm font-semibold"
+									onClick={() => onEdit(block)}
+									className={small("secondary")}
 								>
-									Add child
+									Edit
 								</button>
-							)}
-
-							<button
-								type="button"
-								onClick={() => onDelete(block)}
-								className="min-h-9 rounded-lg border border-error/30 px-3 text-sm font-semibold text-error"
-							>
-								Delete
-							</button>
-						</div>
-					</div>
-
-					{block.type === "MODULE" && block.children?.length ? (
-						<div className="mt-4 flex flex-col gap-2 border-l-2 border-border pl-4">
-							{[...block.children]
-								.sort((a, b) => a.position - b.position)
-								.map((child) => (
-									<div
-										key={child.id}
-										className="flex flex-wrap items-center gap-2 rounded-lg bg-canvas px-3 py-2"
+								{block.type === "MODULE" && onCreateChild && (
+									<button
+										type="button"
+										onClick={() => onCreateChild(block)}
+										className={small("secondary")}
 									>
-										<span className="text-xs font-bold text-primary">
-											{child.type}
-										</span>
-
-										<span className="min-w-0 flex-1 text-sm font-medium">
-											{child.title}
-										</span>
-
-										{child.type === "QUIZ" && (
-											<Link
-												to="/instructor/courses/$courseId/quizzes/$blockId/edit"
-												params={{
-													courseId: child.courseId,
-													blockId: child.id,
-												}}
-												className="text-sm font-semibold text-primary"
-											>
-												Configure
-											</Link>
-										)}
-
-										<button
-											type="button"
-											onClick={() => onEdit(child)}
-											className="text-sm font-semibold text-primary"
-										>
-											Edit
-										</button>
-
-										<button
-											type="button"
-											onClick={() => onDelete(child)}
-											className="text-sm font-semibold text-error"
-										>
-											Delete
-										</button>
-									</div>
-								))}
+										<Icon name="plus" className="size-3.5" />
+										Add child
+									</button>
+								)}
+								<button
+									type="button"
+									onClick={() => onDelete(block)}
+									className={small("danger-ghost")}
+								>
+									Delete
+								</button>
+							</div>
 						</div>
-					) : null}
-				</article>
-			))}
+
+						{block.type === "MODULE" && block.children?.length ? (
+							<ul className="divide-y divide-border border-t border-border bg-canvas/60">
+								{[...block.children]
+									.sort((a, b) => a.position - b.position)
+									.map((child) => (
+										<li
+											key={child.id}
+											className="flex flex-wrap items-center gap-3 px-4 py-2.5 sm:pl-16"
+										>
+											<Icon
+												name={typeIcons[child.type] ?? "file"}
+												className="size-4 text-muted"
+											/>
+											<span className="text-xs font-semibold uppercase tracking-wide text-muted">
+												{typeLabels[child.type] ?? child.type}
+											</span>
+											<span className="min-w-0 flex-1 text-sm font-medium">
+												{child.title}
+											</span>
+											{child.type === "QUIZ" && (
+												<Link
+													to="/instructor/courses/$courseId/quizzes/$blockId/edit"
+													params={{
+														courseId: child.courseId,
+														blockId: child.id,
+													}}
+													className={buttonVariants({
+														variant: "ghost",
+														size: "sm",
+													})}
+												>
+													Configure
+												</Link>
+											)}
+											<button
+												type="button"
+												onClick={() => onEdit(child)}
+												className={buttonVariants({
+													variant: "ghost",
+													size: "sm",
+												})}
+											>
+												Edit
+											</button>
+											<button
+												type="button"
+												onClick={() => onDelete(child)}
+												className={small("danger-ghost")}
+											>
+												Delete
+											</button>
+										</li>
+									))}
+							</ul>
+						) : null}
+					</article>
+				);
+			})}
 		</div>
 	);
 }

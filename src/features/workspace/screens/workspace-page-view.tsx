@@ -1,7 +1,9 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Menu } from "@/components/ui/menu";
 import { getApiErrorStatus } from "@/lib/http/errors";
 import { useAuthStore } from "@/stores/auth.store";
 import {
@@ -76,7 +78,7 @@ function PageLoader({
 	if (page.isPending) return <LoadingState label="Loading page…" />;
 	if (page.isError) {
 		return getApiErrorStatus(page.error) === 404 ? (
-			<div className="rounded-xl border border-border bg-white p-6">
+			<div className="card p-6">
 				<h2 className="font-heading text-xl font-semibold">Page not found</h2>
 				<p className="mt-2 text-sm text-muted">
 					It may have been deleted or moved to another workspace.
@@ -172,8 +174,8 @@ function PageEditor({
 	}
 
 	return (
-		<article className="space-y-5 rounded-xl border border-border bg-white p-6">
-			<div className="flex flex-wrap items-start justify-between gap-3">
+		<article className="card space-y-5 p-5 sm:p-8">
+			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
 				{canEditPage && (
 					<SaveStatusIndicator status={saveStatus} onRetry={autosave.retry} />
 				)}
@@ -194,38 +196,45 @@ function PageEditor({
 			)}
 			<div className="space-y-2">
 				{ancestors.length > 0 && (
-					<p className="text-sm text-muted">
+					<p className="eyebrow text-muted">
 						{ancestors.map((ancestor) => ancestor.title).join(" / ")}
 					</p>
 				)}
 				<div className="flex flex-wrap items-start justify-between gap-3">
-					<h2 className="font-heading text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">
+					<h2 className="font-heading text-3xl font-bold [overflow-wrap:anywhere]">
 						{summary.title}
 					</h2>
-					<div className="flex flex-wrap gap-2">
+					<div className="flex flex-wrap items-center gap-2">
 						{collaborative && (
 							<Link
 								to="/workspace/$id/discussion/$pageId"
 								params={{ id: workspace.id, pageId: page.id }}
-								className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold text-primary hover:bg-primary-subtle"
+								className={buttonVariants({ variant: "secondary" })}
 							>
 								Discussion
 							</Link>
 						)}
 						{canEditPage && (
 							<>
-								<Button variant="ghost" onClick={() => setDialog("subpage")}>
+								<Button
+									variant="secondary"
+									onClick={() => setDialog("subpage")}
+								>
+									<Icon name="plus" className="size-4" />
 									New subpage
 								</Button>
-								<Button variant="ghost" onClick={() => setDialog("rename")}>
-									Rename
-								</Button>
-								<Button variant="ghost" onClick={() => setDialog("move")}>
-									Move
-								</Button>
-								<Button variant="ghost" onClick={() => setDialog("archive")}>
-									Archive
-								</Button>
+								<Menu
+									label="More page actions"
+									items={[
+										{ label: "Rename", onSelect: () => setDialog("rename") },
+										{ label: "Move", onSelect: () => setDialog("move") },
+										{
+											label: "Archive",
+											tone: "danger",
+											onSelect: () => setDialog("archive"),
+										},
+									]}
+								/>
 							</>
 						)}
 					</div>
@@ -233,7 +242,7 @@ function PageEditor({
 			</div>
 
 			{archived && (
-				<div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+				<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/20 bg-warning-subtle p-4 text-sm text-warning">
 					<div>
 						<p className="font-semibold">Page archived</p>
 						<p className="mt-1">

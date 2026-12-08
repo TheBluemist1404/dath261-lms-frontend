@@ -46,7 +46,7 @@ export function CreateWorkspaceDialog({
 						maxLength={100}
 						value={name}
 						onChange={(event) => setName(event.target.value)}
-						className="mt-2 min-h-11 w-full rounded-lg border border-border px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+						className="field mt-2"
 					/>
 				</div>
 				{createWorkspace.isError && (

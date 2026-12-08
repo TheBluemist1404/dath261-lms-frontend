@@ -58,7 +58,7 @@ function ArchivedWorkspaceCard({ workspace }: { workspace: Workspace }) {
 	const { canArchive: canRestore } = getWorkspaceCapabilities(workspace);
 
 	return (
-		<li className="flex flex-col items-start gap-2 rounded-xl border border-border bg-white p-6">
+		<li className="flex flex-col items-start gap-2 card p-6">
 			<span className="text-muted">
 				<Icon name="workspace" />
 			</span>

@@ -38,7 +38,7 @@ export function MarkCompletedDialog({
 		<dialog
 			ref={ref}
 			onClose={onClose}
-			className="m-auto w-[calc(100%-2rem)] max-w-[520px] rounded-2xl border border-border bg-white p-6 text-ink backdrop:bg-ink/40"
+			className="m-auto w-[calc(100%-2rem)] max-w-[520px] card p-6 text-ink backdrop:bg-ink/40"
 		>
 			<div className="flex flex-col gap-4">
 				<div>

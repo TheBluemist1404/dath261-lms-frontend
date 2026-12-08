@@ -20,8 +20,7 @@ const questionTypes: { value: QuestionType; label: string }[] = [
 	{ value: "FILL_IN_BLANK", label: "Fill in the blank" },
 ];
 
-const inputClassName =
-	"mt-1 min-h-10 w-full rounded-lg border border-border bg-white px-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+const inputClassName = "field mt-1";
 
 function createOptions(): QuizOptionInput[] {
 	return [

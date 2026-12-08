@@ -27,7 +27,7 @@ export function StudentRosterFilters({
 					onChange={(event) => onSearchChange(event.target.value)}
 					placeholder="Name or email…"
 					aria-label="Search students"
-					className="min-h-10 w-full rounded-lg border border-border px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+					className="field"
 				/>
 			</label>
 
@@ -41,7 +41,7 @@ export function StudentRosterFilters({
 						onStatusChange(event.target.value as RosterStatusFilter)
 					}
 					aria-label="Student status"
-					className="min-h-10 w-full rounded-lg border border-border bg-white px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+					className="field"
 				>
 					<option value="ALL">All</option>
 					<option value="ACTIVE">Active</option>

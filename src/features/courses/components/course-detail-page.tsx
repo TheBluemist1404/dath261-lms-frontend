@@ -1,6 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useParams } from "@tanstack/react-router";
+import { useParams } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
+import { buttonVariants } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
+import { tabClass, tabListClass } from "@/components/ui/tabs";
 import { StudentRoster } from "@/features/instructor/enrollments/components/student-roster";
 import { getCourse, updateCourseStatus } from "../api/course.api";
 import {
@@ -105,10 +108,7 @@ export default function CourseDetailPage() {
 		return <p className="text-sm text-muted">Loading course…</p>;
 	if (courseQuery.isError)
 		return (
-			<div
-				role="alert"
-				className="rounded-xl border border-border bg-white p-6"
-			>
+			<div role="alert" className="card p-6">
 				<p className="text-error">
 					Unable to load course: {courseQuery.error.message}
 				</p>
@@ -148,46 +148,33 @@ export default function CourseDetailPage() {
 	}
 
 	return (
-		<main className="flex flex-col gap-6 text-ink">
-			<div>
-				<Link
-					to="/instructor/courses"
-					className="text-sm font-semibold text-primary hover:underline"
-				>
-					← All courses
-				</Link>
-				<p className="mt-4 text-sm font-semibold text-primary">
-					COURSE CONTENT
-				</p>
-				<h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">
-					{course.title}
-				</h1>
-				{course.description && (
-					<p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
+		<main className="mx-auto flex w-full max-w-6xl flex-col gap-6 text-ink">
+			<PageHeader
+				back={{ label: "All courses", to: "/instructor/courses" }}
+				eyebrow="Course content"
+				title={course.title}
+				description={
+					<>
 						{course.description}
-					</p>
-				)}
-				{course.prerequisites && (
-					<p className="mt-2 text-sm text-muted">
-						<strong>Prerequisites:</strong> {course.prerequisites}
-					</p>
-				)}
-			</div>
+						{course.prerequisites && (
+							<span className="mt-1 block">
+								<strong>Prerequisites:</strong> {course.prerequisites}
+							</span>
+						)}
+					</>
+				}
+			/>
 			<div
 				role="tablist"
 				aria-label="Course management sections"
-				className="flex gap-1 border-b border-border"
+				className={tabListClass}
 			>
 				<button
 					type="button"
 					role="tab"
 					aria-selected={activeTab === "content"}
 					onClick={() => setActiveTab("content")}
-					className={`min-h-10 rounded-t-lg px-4 text-sm font-semibold ${
-						activeTab === "content"
-							? "bg-primary-subtle text-primary"
-							: "text-muted hover:bg-subtle hover:text-ink"
-					}`}
+					className={tabClass(activeTab === "content")}
 				>
 					Content
 				</button>
@@ -196,11 +183,7 @@ export default function CourseDetailPage() {
 					role="tab"
 					aria-selected={activeTab === "students"}
 					onClick={() => setActiveTab("students")}
-					className={`min-h-10 rounded-t-lg px-4 text-sm font-semibold ${
-						activeTab === "students"
-							? "bg-primary-subtle text-primary"
-							: "text-muted hover:bg-subtle hover:text-ink"
-					}`}
+					className={tabClass(activeTab === "students")}
 				>
 					Students
 				</button>
@@ -223,7 +206,7 @@ export default function CourseDetailPage() {
 					<section className="flex flex-col gap-4">
 						<div className="flex flex-wrap items-center justify-between gap-3">
 							<div>
-								<h2 className="font-heading text-xl font-bold">
+								<h2 className="font-heading text-lg font-bold">
 									Modules and learning blocks
 								</h2>
 								<p className="mt-1 text-sm text-muted">
@@ -233,13 +216,13 @@ export default function CourseDetailPage() {
 							<button
 								type="button"
 								onClick={() => startCreate()}
-								className="min-h-10 rounded-lg bg-primary px-4 text-sm font-semibold text-white"
+								className={buttonVariants({ variant: "secondary" })}
 							>
 								Add module
 							</button>
 						</div>
 						{formOpen && (
-							<section className="rounded-xl border border-border bg-white p-5">
+							<section className="card p-5">
 								<h3 className="mb-4 font-semibold">
 									{editing
 										? "Edit block"

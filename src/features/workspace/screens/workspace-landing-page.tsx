@@ -126,7 +126,7 @@ function SearchForm() {
 					value={query}
 					placeholder="Search your pages"
 					onChange={(event) => setQuery(event.target.value)}
-					className="min-h-11 min-w-0 flex-1 rounded-lg border border-border bg-white px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+					className="field min-w-0 flex-1"
 				/>
 				<Button type="submit" variant="secondary">
 					Search
@@ -143,7 +143,7 @@ function PersonalWorkspaceSection({ workspace }: { workspace: Workspace }) {
 
 	return (
 		<section aria-labelledby="personal-workspace-heading">
-			<div className="grid overflow-hidden rounded-2xl border border-border bg-white lg:grid-cols-[1.4fr_1fr]">
+			<div className="grid overflow-hidden card lg:grid-cols-[1.4fr_1fr]">
 				<div className="bg-primary-subtle p-6 sm:p-8">
 					<span className="flex size-12 items-center justify-center rounded-xl bg-white text-primary">
 						<Icon name="workspace" />

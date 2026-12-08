@@ -35,7 +35,7 @@ function EmptyWorkspace({
 
 	return (
 		<div className="space-y-5">
-			<div className="flex flex-col gap-2 rounded-xl border border-border bg-white p-6">
+			<div className="flex flex-col gap-2 card p-6">
 				<span className="text-muted">
 					<Icon name="book" />
 				</span>

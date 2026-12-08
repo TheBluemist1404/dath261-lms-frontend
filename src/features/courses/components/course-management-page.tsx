@@ -16,7 +16,7 @@ const filters: Array<{ label: string; value: StatusFilter }> = [
 	{ label: "Draft", value: "DRAFT" },
 	{ label: "Published", value: "PUBLISHED" },
 ];
-const panelClass = "rounded-xl border border-border bg-white";
+const panelClass = "card";
 const buttonClass =
 	"inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-3 text-sm font-semibold text-ink hover:bg-subtle";
 
@@ -174,7 +174,7 @@ export default function CourseManagementPage() {
 							value={search}
 							onChange={(e) => setSearch(e.target.value)}
 							placeholder="Search courses…"
-							className="min-h-11 w-full rounded-lg border border-border px-3 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+							className="field"
 						/>
 					</label>
 				</div>

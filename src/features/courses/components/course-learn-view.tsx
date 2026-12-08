@@ -276,7 +276,7 @@ export function CourseLearnView({
 
 		if (status === 403 || status === 404) {
 			return (
-				<section className="mx-auto flex max-w-xl flex-col items-center gap-4 rounded-2xl border border-border bg-white p-8 text-center">
+				<section className="mx-auto flex max-w-xl flex-col items-center gap-4 card p-8 text-center">
 					<div className="flex size-12 items-center justify-center rounded-xl bg-warning-subtle text-warning">
 						<Icon name="lock" className="size-6" />
 					</div>
@@ -647,7 +647,7 @@ export function CourseLearnView({
 
 	return (
 		<section className="mx-auto flex w-full max-w-7xl flex-col gap-6">
-			<header className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-6">
+			<header className="flex flex-col gap-4 card p-6">
 				<div className="flex flex-wrap items-center justify-between gap-4">
 					<h1 className="font-heading text-2xl font-bold text-ink sm:text-3xl">
 						{course.title}
@@ -675,7 +675,7 @@ export function CourseLearnView({
 			</header>
 
 			{!activeBlock ? (
-				<section className="rounded-2xl border border-border bg-white p-8 text-center">
+				<section className="card p-8 text-center">
 					<h2 className="font-heading text-lg font-bold text-ink">
 						No learning content yet
 					</h2>
@@ -688,7 +688,7 @@ export function CourseLearnView({
 					<aside aria-label="Course outline" className="lg:col-span-4">
 						<nav
 							aria-label="Course syllabus"
-							className="flex flex-col gap-4 rounded-2xl border border-border bg-white p-4"
+							className="flex flex-col gap-4 card p-4"
 						>
 							<h2 className="px-2 font-heading text-base font-bold text-ink">
 								Course Outline
@@ -754,7 +754,7 @@ export function CourseLearnView({
 								blockTitle={activeBlock.title}
 							/>
 						) : (
-							<article className="rounded-2xl border border-border bg-white p-6">
+							<article className="card p-6">
 								<div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-primary">
 									<Icon
 										name={getBlockIcon(activeBlock.type)}
@@ -770,7 +770,7 @@ export function CourseLearnView({
 							</article>
 						)}
 
-						<div className="flex items-center justify-between gap-3 rounded-2xl border border-border bg-white p-4">
+						<div className="flex items-center justify-between gap-3 card p-4">
 							<Button
 								variant="outline"
 								size="sm"

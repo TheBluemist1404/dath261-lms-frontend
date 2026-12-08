@@ -57,7 +57,7 @@ export function ModerationDialog({
 			aria-labelledby={titleId}
 			aria-describedby={descriptionId}
 			onClose={onClose}
-			className="m-auto w-[calc(100%-2rem)] max-w-[560px] rounded-2xl border border-border bg-white p-6 text-ink backdrop:bg-ink/40"
+			className="m-auto w-[calc(100%-2rem)] max-w-[560px] card p-6 text-ink backdrop:bg-ink/40"
 		>
 			<form onSubmit={submit} className="flex flex-col gap-4">
 				<div className="flex items-start justify-between gap-4">
@@ -86,7 +86,7 @@ export function ModerationDialog({
 						onChange={(event) => setReason(event.target.value)}
 						rows={4}
 						required
-						className="w-full resize-y rounded-lg border border-border px-3 py-2 text-sm outline-none focus-visible:outline-2 focus-visible:outline-primary"
+						className="field resize-y"
 					/>
 				</div>
 				{error && (

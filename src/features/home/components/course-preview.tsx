@@ -1,11 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { Icon } from "@/components/ui/icon";
+import { CourseCover, courseInitials } from "@/components/ui/course-cover";
 import { publishedCourseListQuery } from "@/features/courses/api/course.queries";
 
-// Cards open the catalog until FE #19 adds a course preview route.
 const previewSize = 3;
-const tints = ["bg-primary-subtle", "bg-[#ece8f7]", "bg-[#e6eef6]"];
 
 export function CoursePreview() {
 	const { data } = useQuery(publishedCourseListQuery({ limit: previewSize }));
@@ -28,22 +26,23 @@ export function CoursePreview() {
 				</Link>
 			</div>
 			<ul className="mt-6 grid gap-4 md:grid-cols-3">
-				{courses.map((course, index) => (
+				{courses.map((course) => (
 					<li key={course.id}>
 						<Link
-							to="/catalog"
-							className="flex h-full flex-col rounded-2xl bg-white p-4 hover:shadow-sm"
+							to="/courses/$courseId"
+							params={{ courseId: course.id }}
+							className="card card-interactive flex h-full flex-col p-3"
 						>
-							<span
-								className={`flex h-32 items-center justify-center rounded-xl text-primary ${tints[index % tints.length]}`}
-							>
-								<Icon name="courses" />
-							</span>
-							<h3 className="mt-4 font-heading text-lg font-bold">
+							<CourseCover
+								seed={course.id}
+								label={courseInitials(course.title)}
+								className="aspect-[16/8]"
+							/>
+							<h3 className="mt-4 px-1 font-heading text-lg font-bold">
 								{course.title}
 							</h3>
 							{course.description && (
-								<p className="mt-1 line-clamp-2 text-sm leading-6 text-muted">
+								<p className="mt-1 line-clamp-2 px-1 pb-1 text-sm leading-6 text-muted">
 									{course.description}
 								</p>
 							)}

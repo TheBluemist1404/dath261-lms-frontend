@@ -27,10 +27,7 @@ export function QuizResultsRelease({
 	const [confirming, setConfirming] = useState(false);
 
 	return (
-		<section
-			aria-labelledby="quiz-results-heading"
-			className="rounded-xl border border-border bg-white p-5 sm:p-6"
-		>
+		<section aria-labelledby="quiz-results-heading" className="card p-5 sm:p-6">
 			<h2 id="quiz-results-heading" className="font-heading text-xl font-bold">
 				Results
 			</h2>

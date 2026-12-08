@@ -37,7 +37,7 @@ function ArchivedPagesList({
 	return (
 		<section
 			aria-labelledby="archived-pages-heading"
-			className="space-y-4 rounded-xl border border-border bg-white p-6"
+			className="space-y-4 card p-6"
 		>
 			<div>
 				<h2
