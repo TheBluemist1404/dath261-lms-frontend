@@ -13,6 +13,7 @@ import eye from "@/assets/icons/eye.svg";
 import eyeOff from "@/assets/icons/eye-off.svg";
 import file from "@/assets/icons/file-text.svg";
 import courses from "@/assets/icons/graduation-cap.svg";
+import history from "@/assets/icons/history.svg";
 import dashboard from "@/assets/icons/layout-dashboard.svg";
 import lock from "@/assets/icons/lock.svg";
 import logOut from "@/assets/icons/log-out.svg";
@@ -51,6 +52,7 @@ const icons = {
 	eye,
 	eyeOff,
 	file,
+	history,
 	lock,
 	play,
 	reports,

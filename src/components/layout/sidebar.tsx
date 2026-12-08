@@ -18,6 +18,7 @@ type MenuItem = {
 		| "/admin/users"
 		| "/admin/courses"
 		| "/admin/reports"
+		| "/admin/audit-log"
 		| "/notifications";
 };
 
@@ -41,6 +42,7 @@ const menus: Record<UserRole, MenuItem[]> = {
 		{ label: "Users", icon: "users", to: "/admin/users" },
 		{ label: "Courses", icon: "courses", to: "/admin/courses" },
 		{ label: "Reports", icon: "reports", to: "/admin/reports" },
+		{ label: "Audit log", icon: "history", to: "/admin/audit-log" },
 	],
 };
 

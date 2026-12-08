@@ -107,7 +107,7 @@ describe("/admin route", () => {
 		expect(adminLinks).toHaveLength(visible ? 1 : 0);
 	});
 
-	it("links the Users, Courses and Reports sections", async () => {
+	it("links the Users, Courses, Reports and Audit log sections", async () => {
 		useAuthStore.getState().setUser(userWithRole("admin"));
 		renderAt("/admin");
 
@@ -119,6 +119,7 @@ describe("/admin route", () => {
 			["Users", "/admin/users"],
 			["Courses", "/admin/courses"],
 			["Reports", "/admin/reports"],
+			["Audit log", "/admin/audit-log"],
 		]) {
 			const item = within(nav).getByText(label);
 			expect(item.closest("a")).toHaveAttribute("href", href);
@@ -130,6 +131,7 @@ describe("/admin route", () => {
 		"/admin/courses",
 		"/admin/reports",
 		"/admin/reports/R-1048",
+		"/admin/audit-log",
 	])("blocks a student from %s", async (path) => {
 		useAuthStore.getState().setUser(userWithRole("student"));
 		const router = renderAt(path);

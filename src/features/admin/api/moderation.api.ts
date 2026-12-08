@@ -4,6 +4,8 @@ import type {
 	AdminReport,
 	AdminReportItem,
 	AdminUser,
+	AuditEntry,
+	AuditLogFilters,
 	PagedResponse,
 	PlatformStats,
 	UpdateCourseSuspensionInput,
@@ -100,4 +102,21 @@ export async function countOpenReports(signal?: AbortSignal) {
 		{ params: { status: "PENDING", pageSize: 1 }, signal },
 	);
 	return data.total;
+}
+
+/** Audit log, newest first (BE PR #55). Empty filters are left out of the query. */
+export async function listAuditLog(
+	filters: AuditLogFilters,
+	signal?: AbortSignal,
+) {
+	const params = Object.fromEntries(
+		Object.entries(filters).filter(
+			([, value]) => value !== undefined && value !== "",
+		),
+	);
+	const { data } = await httpClient.get<PagedResponse<AuditEntry>>(
+		"/admin/audit-logs",
+		{ params, signal },
+	);
+	return data;
 }

@@ -2,6 +2,8 @@ import { HttpResponse, http } from "msw";
 import type {
 	AdminReport,
 	AdminReportItem,
+	AuditAction,
+	AuditEntityType,
 	PagedResponse,
 	PlatformStats,
 	ReportHistoryAction,
@@ -64,6 +66,48 @@ function recordSuspension(
 	}
 }
 
+/** BE PR #55: real admin actions write an audit entry, newest first. */
+function audit(
+	action: AuditAction,
+	entityType: AuditEntityType,
+	entityId: string,
+	entityLabel: string | null,
+	metadata: Record<string, unknown>,
+) {
+	mockAdminDb.audit.unshift({
+		id: `audit-${Date.now()}-${mockAdminDb.audit.length}`,
+		action,
+		entityType,
+		entityId,
+		entityLabel,
+		metadata,
+		actor: mockAdminDb.auditAdmin,
+		createdAt: new Date().toISOString(),
+	});
+}
+
+/** GET /admin/audit-logs filters (BE PR #55). */
+function filterAudit(request: Request) {
+	const params = new URL(request.url).searchParams;
+	const action = params.get("action");
+	const entityType = params.get("entityType");
+	const actor = params.get("actor")?.trim().toLocaleLowerCase();
+	const from = params.get("from");
+	const to = params.get("to");
+	return mockAdminDb.audit.filter((entry) => {
+		const time = new Date(entry.createdAt).getTime();
+		const who =
+			`${entry.actor.email} ${entry.actor.firstName ?? ""} ${entry.actor.lastName ?? ""}`.toLocaleLowerCase();
+		return (
+			(!action || entry.action === action) &&
+			(!entityType || entry.entityType === entityType) &&
+			(!actor || who.includes(actor)) &&
+			(!from || time >= new Date(from).getTime()) &&
+			(!to || time <= new Date(to).getTime())
+		);
+	});
+}
+
 /** BE PR #36 paging: page and pageSize default to 1 and 20. */
 function paged<T>(request: Request, all: T[]): PagedResponse<T> {
 	const params = new URL(request.url).searchParams;
@@ -111,6 +155,15 @@ function platformStats(): PlatformStats {
 const reportStatuses = new Set(["PENDING", "DISMISSED", "ACTION_TAKEN"]);
 
 export const adminHandlers = [
+	http.get(api("/admin/audit-logs"), ({ request }) => {
+		const params = new URL(request.url).searchParams;
+		const from = params.get("from");
+		const to = params.get("to");
+		if (from && to && new Date(from) > new Date(to))
+			return error(400, "`from` must not be after `to`.");
+		return HttpResponse.json(paged(request, filterAudit(request)));
+	}),
+
 	http.get(api("/admin/stats"), () => HttpResponse.json(platformStats())),
 
 	http.get(api("/admin/reports"), ({ request }) => {
@@ -152,6 +205,10 @@ export const adminHandlers = [
 				return error(409, "This report has already been reviewed.");
 			report.status = body.status;
 			record(report, body.status, reason);
+			audit("REPORT_REVIEWED", "REPORT", report.id, null, {
+				status: body.status,
+				reason,
+			});
 			return HttpResponse.json(toItem(report));
 		},
 	),
@@ -174,6 +231,15 @@ export const adminHandlers = [
 			if (!user) return error(404, "User not found.");
 			if (user.status === "ACTIVE" && body.status === "SUSPENDED")
 				recordSuspension("USER", user.id, body.reason);
+			if (user.status !== body.status)
+				audit(
+					"ACCOUNT_STATUS_CHANGED",
+					"USER",
+					user.id,
+					[user.firstName, user.lastName].filter(Boolean).join(" ") ||
+						user.email,
+					{ from: user.status, to: body.status, reason: body.reason },
+				);
 			user.status = body.status;
 			return HttpResponse.json(user);
 		},
@@ -196,6 +262,11 @@ export const adminHandlers = [
 			if (!course) return error(404, "Course not found.");
 			if (!course.isSuspended && body.suspended)
 				recordSuspension("COURSE", course.id, body.reason);
+			audit("COURSE_STATUS_CHANGED", "COURSE", course.id, course.title, {
+				fromSuspended: course.isSuspended,
+				toSuspended: body.suspended,
+				reason: body.reason,
+			});
 			course.isSuspended = body.suspended;
 			return HttpResponse.json(course);
 		},

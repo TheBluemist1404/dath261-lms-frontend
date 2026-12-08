@@ -1,4 +1,11 @@
-import type { AdminCourse, AdminReport, AdminUser, PersonRef } from "../types";
+import type {
+	AdminCourse,
+	AdminReport,
+	AdminUser,
+	AuditActor,
+	AuditEntry,
+	PersonRef,
+} from "../types";
 
 // Seed data mirrors the sample content of Figma AD-02 to AD-05.
 
@@ -189,7 +196,91 @@ function seedActivity() {
 	};
 }
 
+/** The signed-in admin as the audit log shows them. */
+const auditAdmin: AuditActor = {
+	id: "admin-1",
+	email: "admin@example.com",
+	firstName: "Admin",
+	lastName: "Le",
+	role: "ADMIN",
+};
+
+/** Audit entries, newest first, as GET /admin/audit-logs returns them (BE PR #55). */
+function seedAudit(): AuditEntry[] {
+	const linh: AuditActor = {
+		id: "user-linh",
+		email: "linh.nguyen@example.com",
+		firstName: "Dr. Linh",
+		lastName: "Nguyen",
+		role: "LECTURER",
+	};
+	const alex: AuditActor = {
+		id: "user-alex",
+		email: "alex.le@example.com",
+		firstName: "Alex",
+		lastName: "Le",
+		role: "STUDENT",
+	};
+	return [
+		{
+			id: "audit-5",
+			action: "SECURITY_EVENT",
+			entityType: "USER",
+			entityId: "user-alex",
+			entityLabel: "Alex Le",
+			metadata: {
+				event: "SUSPENDED_LOGIN_ATTEMPT",
+				email: "alex.le@example.com",
+			},
+			actor: alex,
+			createdAt: oct02(16, 5),
+		},
+		{
+			id: "audit-4",
+			action: "ACCOUNT_STATUS_CHANGED",
+			entityType: "USER",
+			entityId: "user-alex",
+			entityLabel: "Alex Le",
+			metadata: { from: "SUSPENDED", to: "ACTIVE", reason: "Appeal accepted" },
+			actor: auditAdmin,
+			createdAt: oct02(15, 40),
+		},
+		{
+			id: "audit-3",
+			action: "COURSE_STATUS_CHANGED",
+			entityType: "COURSE",
+			entityId: "course-os",
+			entityLabel: "Operating Systems",
+			metadata: { from: "DRAFT", to: "PUBLISHED" },
+			actor: linh,
+			createdAt: oct02(10, 12),
+		},
+		{
+			id: "audit-2",
+			action: "COURSE_UPDATED",
+			entityType: "COURSE_BLOCK",
+			entityId: "block-os-1",
+			entityLabel: "Processes and threads",
+			metadata: { courseId: "course-os", changedFields: ["title", "content"] },
+			actor: linh,
+			createdAt: oct02(9, 30),
+		},
+		{
+			id: "audit-1",
+			action: "COURSE_CREATED",
+			entityType: "COURSE",
+			entityId: "course-os",
+			entityLabel: "Operating Systems",
+			metadata: null,
+			actor: linh,
+			createdAt: oct02(8, 0),
+		},
+	];
+}
+
 export const mockAdminDb = {
+	auditAdmin,
+	audit: seedAudit(),
 	admin,
 	users: seedUsers(),
 	courses: seedCourses(),
@@ -202,4 +293,5 @@ export function resetMockAdminDb() {
 	mockAdminDb.courses = seedCourses();
 	mockAdminDb.reports = seedReports();
 	mockAdminDb.activity = seedActivity();
+	mockAdminDb.audit = seedAudit();
 }
