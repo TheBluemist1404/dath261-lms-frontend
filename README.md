@@ -12,27 +12,53 @@ The core learning loop is:
 
 > **Enroll → learn from official material → construct personal knowledge → collaborate → complete assessments → review progress**
 
-The frontend is designed around three main roles:
+The frontend serves three signed-in roles, plus guests who browse the catalog:
 
-- **Students** — enroll, learn, take contextual notes, collaborate, submit work, and track progress.
-- **Instructors** — publish course content, manage assessments, grade submissions, and participate in invited study spaces.
+- **Students** — enroll, learn, take contextual notes, collaborate, take quizzes, and track progress.
+- **Instructors** — publish course content, manage quizzes, review results, and follow student progress.
 - **Administrators** — manage platform access, courses, moderation, and basic operational statistics.
 
-## Planned MVP
+## Live app
 
-The current repository is the frontend foundation. Product functionality will be implemented incrementally through tracked issues and pull requests.
+- **Web app:** https://dath261-lms-frontend.vercel.app (Vercel, deployed from `main`)
+- **API:** the app calls `/api`, which Vercel rewrites to the NestJS backend on Render
+  ([dath261-lms-backend](https://github.com/TheBluemist1404/dath261-lms-backend)). After a quiet spell the
+  first request can take about 30 seconds while Render wakes up.
 
-- Authentication, profile management, and role-aware navigation.
-- Course catalog, enrollment, modules, lessons, and learning resources.
-- Lesson completion, assessments, submissions, grading, and progress tracking.
-- Personal workspace with nested pages and a study-oriented rich-text editor.
-- Permission-aware references from personal notes to canonical course resources.
-- Shared course study spaces with collaborative editing, presence, and contextual discussion.
-- Dashboard, deadlines/calendar, and in-app notifications.
-- Instructor course/content management.
-- Administrator user/course management and moderation.
+Demo accounts, all with the password `password123`:
 
-The MVP intentionally excludes a full Notion clone, arbitrary databases, public page publishing, full offline mode, native video-conferencing infrastructure, AI generation, and multi-organization tenancy.
+| Role | Email | Try |
+| --- | --- | --- |
+| Student | `student@dath261.dev` | Dashboard, Algorithms course reader, Quiz 1, the "Algorithms study group" workspace |
+| Student | `classmate@dath261.dev` | Open the same workspace page in a second browser to see live collaboration |
+| Lecturer | `lecturer@dath261.dev` | Course content, quizzes, roster, releasing results |
+| Admin | `admin@dath261.dev` | Platform stats, users, courses, reports |
+
+The backend's `pnpm db:seed:dev` creates these accounts and the demo courses. The course media (a
+2:30 lecture video and two PDFs) are files the team made for the demo; they are served from
+[`public/demo/`](public/demo/).
+
+## Features
+
+- **Guests:** landing page, course catalog with search, public course page with its outline,
+  register and sign in.
+- **Students:** dashboard with continue learning, progress and upcoming deadlines; enroll and leave;
+  My Courses (in progress and completed); course reader for text (Markdown), video, file and quiz blocks
+  with completion and resume; quiz player with attempt history and released results; notification bell
+  and page.
+- **Workspaces:** student-owned workspaces with nested pages, a BlockNote editor with real-time
+  collaboration and presence (Yjs + Hocuspocus), references to course blocks (videos at a timestamp)
+  that open the course reader, page discussion with reporting, members and roles, search, archive and
+  restore.
+- **Lecturers:** create, edit, publish and unpublish courses; modules with text, file, video and quiz
+  blocks; quiz authoring from the content page ("Add quiz" at the top level or inside a module) with
+  question types, attempts, scoring, availability and deadlines; release results; student roster with
+  per-student progress and marking an enrollment completed.
+- **Admins:** platform statistics, user and course management with suspend and restore, report review
+  with actions.
+
+All pages are responsive, and the role-aware navigation only shows what each role can use. The backend
+enforces every permission; frontend checks are only for the UI.
 
 ## Frontend Architecture
 
@@ -74,7 +100,7 @@ Keep route files thin. Business behavior belongs to the corresponding feature ra
 
 ## Technology
 
-### Current foundation
+### Foundation
 
 - React 19
 - TypeScript
@@ -96,7 +122,9 @@ Keep route files thin. Business behavior belongs to the corresponding feature ra
 - **Yjs** with **Hocuspocus** for collaborative documents and presence on shared pages.
 - **Playwright** for browser tests of flows jsdom cannot drive, such as the real editor.
 
-Application-specific dependencies are added when their feature is implemented rather than being preinstalled without use.
+The visual style is a neubrutalist design system (Space Grotesk for the interface, Inter for long reading, thick outlines
+and hard shadows) defined as Tailwind tokens in `src/styles.css`, with shared components in
+`src/components/ui/`.
 
 ## Getting Started
 
@@ -135,13 +163,24 @@ Start the development server:
 pnpm dev
 ```
 
-The application runs at **http://localhost:3000** by default.
+The application runs at **http://localhost:3000** by default. Run the backend on
+`http://localhost:3001` with a seeded database (see its README), or set `VITE_API_MOCKING=true` to click through
+the screens that have MSW mocks without a backend.
 
 ### Environment Variables
 
 ```env
 VITE_API_BASE_URL=/api
+# Development only: where the Vite dev server forwards /api requests.
+VITE_API_PROXY_TARGET=http://localhost:3001
+# Development only: "true" serves the API from MSW mocks in the browser.
+VITE_API_MOCKING=false
+# Optional: collaboration WebSocket URL. Defaults to <VITE_API_BASE_URL>/collab on this host.
+# VITE_COLLAB_URL=wss://<backend>/api/collab
 ```
+
+On Vercel, set `VITE_COLLAB_URL=wss://dath261-lms-backend.onrender.com/api/collab`, because the `/api`
+rewrite does not carry WebSockets.
 
 Do not commit secrets or local `.env` files.
 
