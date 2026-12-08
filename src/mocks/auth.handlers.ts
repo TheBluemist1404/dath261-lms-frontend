@@ -320,4 +320,73 @@ export const authHandlers = [
 			},
 		});
 	}),
+
+	http.get("*/api/users/me", () => {
+		if (!isMockAuthenticated && !activeMockUser) {
+			return HttpResponse.json({ message: "Unauthorized" }, { status: 401 });
+		}
+		return HttpResponse.json(mockProfileOf(activeMockUser ?? mockStudent));
+	}),
+
+	http.patch("*/api/users/me", async ({ request }) => {
+		const body = (await request.json()) as {
+			firstName?: string;
+			lastName?: string;
+		};
+		const user = activeMockUser ?? mockStudent;
+		const next = { ...user };
+		for (const key of ["firstName", "lastName"] as const) {
+			const value = body[key];
+			if (value === undefined) continue;
+			if (typeof value !== "string" || !value.trim() || value.length > 100) {
+				return HttpResponse.json(
+					{ message: [`${key} should not be empty`] },
+					{ status: 400 },
+				);
+			}
+			next[key] = value.trim();
+		}
+		next.name = [next.firstName, next.lastName].filter(Boolean).join(" ");
+		activeMockUser = next;
+		return HttpResponse.json(mockProfileOf(next));
+	}),
+
+	http.patch("*/api/auth/password", async ({ request }) => {
+		const body = (await request.json()) as {
+			currentPassword?: string;
+			newPassword?: string;
+		};
+		if (body.currentPassword !== MOCK_PASSWORD) {
+			return HttpResponse.json(
+				{ message: "Current password is incorrect" },
+				{ status: 400 },
+			);
+		}
+		if (!body.newPassword || body.newPassword.length < 8) {
+			return HttpResponse.json(
+				{
+					message: ["newPassword must be longer than or equal to 8 characters"],
+				},
+				{ status: 400 },
+			);
+		}
+		return new HttpResponse(null, { status: 204 });
+	}),
 ];
+
+/** Password the mock change-password endpoint accepts as the current one. */
+export const MOCK_PASSWORD = "password123";
+
+function mockProfileOf(user: MockAuthUser) {
+	const [first, ...rest] = (user.name ?? "").split(" ");
+	return {
+		id: user.id,
+		email: user.email,
+		role: user.role.toUpperCase(),
+		status: "ACTIVE",
+		firstName: user.firstName ?? first ?? null,
+		lastName: user.lastName ?? (rest.join(" ") || null),
+		createdAt: "2026-09-01T03:00:00.000Z",
+		updatedAt: "2026-11-01T03:00:00.000Z",
+	};
+}

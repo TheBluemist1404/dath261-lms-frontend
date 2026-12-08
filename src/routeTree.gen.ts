@@ -19,6 +19,7 @@ import { Route as LayoutDashboardRouteImport } from './routes/~_layout/~dashboar
 import { Route as LayoutInstructorRouteImport } from './routes/~_layout/~instructor'
 import { Route as LayoutMyCoursesRouteImport } from './routes/~_layout/~my-courses'
 import { Route as LayoutNotificationsRouteImport } from './routes/~_layout/~notifications'
+import { Route as LayoutProfileRouteImport } from './routes/~_layout/~profile'
 import { Route as LayoutWorkspaceRouteImport } from './routes/~_layout/~workspace'
 import { Route as LayoutAdminIndexRouteImport } from './routes/~_layout/~admin/~index'
 import { Route as LayoutAdminCoursesRouteImport } from './routes/~_layout/~admin/~courses'
@@ -91,6 +92,11 @@ const LayoutMyCoursesRoute = LayoutMyCoursesRouteImport.update({
 const LayoutNotificationsRoute = LayoutNotificationsRouteImport.update({
   id: '/notifications',
   path: '/notifications',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutProfileRoute = LayoutProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutWorkspaceRoute = LayoutWorkspaceRouteImport.update({
@@ -237,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/instructor': typeof LayoutInstructorRouteWithChildren
   '/my-courses': typeof LayoutMyCoursesRoute
   '/notifications': typeof LayoutNotificationsRoute
+  '/profile': typeof LayoutProfileRoute
   '/workspace': typeof LayoutWorkspaceRouteWithChildren
   '/admin/': typeof LayoutAdminIndexRoute
   '/workspace/': typeof LayoutWorkspaceIndexRoute
@@ -270,6 +277,7 @@ export interface FileRoutesByTo {
   '/instructor': typeof LayoutInstructorRouteWithChildren
   '/my-courses': typeof LayoutMyCoursesRoute
   '/notifications': typeof LayoutNotificationsRoute
+  '/profile': typeof LayoutProfileRoute
   '/': typeof LayoutIndexRoute
   '/admin': typeof LayoutAdminIndexRoute
   '/workspace': typeof LayoutWorkspaceIndexRoute
@@ -305,6 +313,7 @@ export interface FileRoutesById {
   '/_layout/instructor': typeof LayoutInstructorRouteWithChildren
   '/_layout/my-courses': typeof LayoutMyCoursesRoute
   '/_layout/notifications': typeof LayoutNotificationsRoute
+  '/_layout/profile': typeof LayoutProfileRoute
   '/_layout/workspace': typeof LayoutWorkspaceRouteWithChildren
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/admin/': typeof LayoutAdminIndexRoute
@@ -343,6 +352,7 @@ export interface FileRouteTypes {
     | '/instructor'
     | '/my-courses'
     | '/notifications'
+    | '/profile'
     | '/workspace'
     | '/admin/'
     | '/workspace/'
@@ -376,6 +386,7 @@ export interface FileRouteTypes {
     | '/instructor'
     | '/my-courses'
     | '/notifications'
+    | '/profile'
     | '/'
     | '/admin'
     | '/workspace'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/_layout/instructor'
     | '/_layout/my-courses'
     | '/_layout/notifications'
+    | '/_layout/profile'
     | '/_layout/workspace'
     | '/_layout/'
     | '/_layout/admin/'
@@ -513,6 +525,13 @@ declare module '@tanstack/react-router' {
       path: '/notifications'
       fullPath: '/notifications'
       preLoaderRoute: typeof LayoutNotificationsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/profile': {
+      id: '/_layout/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof LayoutProfileRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/workspace': {
@@ -781,6 +800,7 @@ interface LayoutRouteChildren {
   LayoutInstructorRoute: typeof LayoutInstructorRouteWithChildren
   LayoutMyCoursesRoute: typeof LayoutMyCoursesRoute
   LayoutNotificationsRoute: typeof LayoutNotificationsRoute
+  LayoutProfileRoute: typeof LayoutProfileRoute
   LayoutWorkspaceRoute: typeof LayoutWorkspaceRouteWithChildren
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutCoursesCourseIdIndexRoute: typeof LayoutCoursesCourseIdIndexRoute
@@ -794,6 +814,7 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutInstructorRoute: LayoutInstructorRouteWithChildren,
   LayoutMyCoursesRoute: LayoutMyCoursesRoute,
   LayoutNotificationsRoute: LayoutNotificationsRoute,
+  LayoutProfileRoute: LayoutProfileRoute,
   LayoutWorkspaceRoute: LayoutWorkspaceRouteWithChildren,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutCoursesCourseIdIndexRoute: LayoutCoursesCourseIdIndexRoute,
