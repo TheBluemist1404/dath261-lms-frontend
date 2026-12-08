@@ -366,7 +366,7 @@ export function QuizConfigForm({
 				</div>
 			</div>
 
-			<label className="flex min-h-11 items-center gap-3 rounded-lg border border-border bg-canvas px-3 text-sm font-semibold">
+			<label className="flex min-h-11 items-center gap-3 rounded-lg border-2 border-ink bg-canvas px-3 text-sm font-semibold">
 				<input
 					type="checkbox"
 					checked={form.allowLate}
@@ -379,7 +379,7 @@ export function QuizConfigForm({
 			{saveError && (
 				<p
 					role="alert"
-					className="rounded-lg border border-error/20 bg-white px-3 py-2 text-sm text-error"
+					className="rounded-lg border-2 border-ink bg-white px-3 py-2 text-sm text-error"
 				>
 					{saveError}
 				</p>

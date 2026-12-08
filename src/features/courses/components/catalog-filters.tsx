@@ -47,7 +47,7 @@ export function CatalogFilters({
 				</select>
 			</div>
 
-			<label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink transition-colors hover:bg-subtle">
+			<label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 border-ink-strong bg-surface px-3.5 text-sm font-medium text-ink transition-colors hover:bg-subtle">
 				<input
 					type="checkbox"
 					checked={enrollmentOpen}

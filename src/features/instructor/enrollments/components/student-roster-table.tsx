@@ -28,7 +28,7 @@ export function StudentRosterTable({
 	return (
 		<div className="overflow-x-auto">
 			<table className="w-full min-w-[780px] border-collapse text-left">
-				<thead className="bg-subtle text-xs font-semibold uppercase tracking-wide text-muted">
+				<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 					<tr>
 						<th scope="col" className="px-5 py-3">
 							Student
@@ -51,7 +51,7 @@ export function StudentRosterTable({
 					{students.map((item) => (
 						<tr
 							key={item.enrollmentId}
-							className="align-middle hover:bg-canvas/60"
+							className="align-middle hover:bg-yellow/30/60"
 						>
 							<td className="px-5 py-4">
 								<button
@@ -84,7 +84,7 @@ export function StudentRosterTable({
 										</span>
 									</div>
 									<div
-										className="h-2 overflow-hidden rounded-full bg-subtle"
+										className="meter"
 										role="progressbar"
 										aria-label={`${studentName(item)} progress`}
 										aria-valuemin={0}
@@ -92,7 +92,7 @@ export function StudentRosterTable({
 										aria-valuenow={item.progress.percent}
 									>
 										<div
-											className="h-full rounded-full bg-primary"
+											className="meter-fill"
 											style={{
 												width: `${Math.min(100, Math.max(0, item.progress.percent))}%`,
 											}}

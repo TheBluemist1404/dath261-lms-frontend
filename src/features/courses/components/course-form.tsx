@@ -220,7 +220,7 @@ export default function CourseForm({
 					type="button"
 					disabled={busy}
 					onClick={onCancel}
-					className="inline-flex min-h-11 items-center rounded-lg border border-border px-4 text-sm font-semibold text-ink hover:bg-subtle"
+					className="inline-flex min-h-11 items-center rounded-lg border-2 border-ink px-4 text-sm font-semibold text-ink hover:bg-subtle"
 				>
 					Cancel
 				</button>

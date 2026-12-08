@@ -12,19 +12,16 @@ export function CoursePrerequisites({
 	return (
 		<section
 			aria-labelledby="course-prerequisites-heading"
-			className="rounded-2xl border border-border bg-subtle p-6"
+			className="card overflow-hidden"
 		>
-			<div className="flex items-center gap-2.5">
-				<Icon name="checkCircle" className="size-5 text-primary" />
-				<h2
-					id="course-prerequisites-heading"
-					className="font-heading text-lg font-bold text-ink"
-				>
+			<div className="panel-bar justify-start bg-mint">
+				<Icon name="checkCircle" className="size-5 text-ink" />
+				<h2 id="course-prerequisites-heading" className="text-ink">
 					Prerequisites & Preparation
 				</h2>
 			</div>
 
-			<div className="mt-3 text-sm leading-relaxed text-muted">
+			<div className="p-6 text-sm leading-relaxed text-muted">
 				{trimmed ? (
 					<div className="flex flex-col gap-2">
 						<p className="text-ink">{trimmed}</p>

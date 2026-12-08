@@ -16,7 +16,7 @@ export function CatalogErrorState({ error, onRetry }: CatalogErrorStateProps) {
 	return (
 		<div
 			role="alert"
-			className="flex flex-col items-center justify-center rounded-2xl border border-error/20 bg-error-subtle p-10 text-center"
+			className="flex flex-col items-center justify-center rounded-2xl border-2 border-ink bg-error-subtle p-10 text-center"
 		>
 			<div className="flex size-12 items-center justify-center rounded-xl bg-error text-white">
 				<Icon name="alertTriangle" className="size-6" />

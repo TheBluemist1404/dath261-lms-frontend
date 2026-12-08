@@ -273,7 +273,7 @@ function SourceList({
 			{sources.map((block) => (
 				<label
 					key={block.id}
-					className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 has-checked:border-primary has-checked:bg-primary-subtle"
+					className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border-2 border-ink p-3 has-checked:border-primary has-checked:bg-primary-subtle"
 				>
 					<input
 						type="radio"

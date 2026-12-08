@@ -27,7 +27,7 @@ export function EditorSlot({ pageId, ...props }: EditorSlotProps) {
 	return (
 		<Suspense
 			fallback={
-				<output className="block min-h-60 rounded-xl border border-border p-6 text-sm text-muted">
+				<output className="block min-h-60 rounded-xl border-2 border-ink p-6 text-sm text-muted">
 					Loading editor…
 				</output>
 			}

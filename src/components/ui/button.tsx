@@ -10,16 +10,16 @@ export type ButtonVariant =
 	| "danger-ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
+const pressable =
+	"border-2 border-ink shadow-[3px_3px_0_var(--color-ink)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--color-ink)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_var(--color-ink)] disabled:translate-0 disabled:shadow-none";
+
 const variants: Record<ButtonVariant, string> = {
-	primary:
-		"bg-primary text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.12),0_1px_2px_rgb(15_118_110/0.3)] hover:bg-primary-hover",
-	secondary:
-		"border border-border-strong bg-surface text-ink shadow-card hover:border-primary/40 hover:bg-primary-subtle/40",
-	outline:
-		"border border-border-strong bg-transparent text-ink hover:bg-surface",
-	ghost: "text-primary hover:bg-primary-subtle",
-	danger: "bg-error text-white shadow-card hover:bg-error/90",
-	"danger-ghost": "text-error hover:bg-error-subtle",
+	primary: `${pressable} bg-ink text-white`,
+	secondary: `${pressable} bg-surface text-ink`,
+	outline: `${pressable} bg-transparent text-ink`,
+	ghost: "text-ink underline-offset-4 hover:bg-yellow/40 hover:underline",
+	danger: `${pressable} bg-coral text-ink`,
+	"danger-ghost": "text-error underline-offset-4 hover:bg-error-subtle",
 };
 
 const sizes: Record<ButtonSize, string> = {
@@ -40,7 +40,7 @@ export function buttonVariants({
 	className = "",
 }: ButtonVariantProps = {}): string {
 	return twMerge(
-		"inline-flex shrink-0 items-center justify-center gap-2 font-semibold transition-[background-color,border-color,box-shadow,color] disabled:cursor-not-allowed disabled:opacity-50",
+		"inline-flex shrink-0 items-center justify-center gap-2 font-bold transition-[transform,box-shadow,background-color] disabled:cursor-not-allowed disabled:opacity-50",
 		sizes[size],
 		variants[variant],
 		className,

@@ -1,6 +1,6 @@
 import { twMerge } from "tailwind-merge";
 
-const tones = [1, 2, 3, 4] as const;
+const tones = [1, 2, 3, 4, 5] as const;
 
 function hashOf(seed: string): number {
 	// FNV-1a, so similar ids (seed-course-a, seed-course-b) still spread out.
@@ -13,67 +13,63 @@ function hashOf(seed: string): number {
 }
 
 export interface CourseCoverProps {
-	/** Usually the course id or title; the same seed always draws the same cover. */
+	/** Usually the course id; the same seed always draws the same cover. */
 	seed: string;
-	/** Short label drawn on the cover, e.g. the course title's initials. */
+	/** Short label on the cover's tile, e.g. the course title's initials. */
 	label?: string;
 	className?: string;
 }
 
-/** A generated pattern tile that gives each course a stable visual identity. */
+/** A flat colour block with a simple shape and an initials tile. */
 export function CourseCover({ seed, label, className }: CourseCoverProps) {
 	const hash = hashOf(seed);
 	const tone = tones[hash % tones.length];
 	const variant = (hash >>> 8) % 3;
-	const bg = `var(--color-cover-${tone})`;
-	const ink = `var(--color-cover-${tone}-ink)`;
 
 	return (
 		<div
 			aria-hidden="true"
 			className={twMerge(
-				"relative overflow-hidden rounded-xl",
+				"relative overflow-hidden rounded-lg border-2 border-ink",
 				className ?? "aspect-[16/7]",
 			)}
-			style={{ backgroundColor: bg }}
+			style={{ backgroundColor: `var(--color-cover-${tone})` }}
 		>
 			<svg
 				className="absolute inset-0 size-full"
 				viewBox="0 0 320 140"
-				preserveAspectRatio="xMidYMid slice"
+				preserveAspectRatio="xMaxYMid slice"
 				role="presentation"
 			>
-				{variant === 0 ? (
-					<g fill="none" stroke={ink} strokeWidth="2" opacity="0.55">
-						<circle cx="250" cy="30" r="60" />
-						<circle cx="250" cy="30" r="90" />
-						<circle cx="250" cy="30" r="120" />
-					</g>
-				) : variant === 1 ? (
-					<g fill={ink} opacity="0.5">
-						{Array.from({ length: 6 * 14 }, (_, i) => (
-							<circle
-								// biome-ignore lint/suspicious/noArrayIndexKey: static decorative grid
-								key={i}
-								cx={170 + (i % 14) * 12}
-								cy={14 + Math.floor(i / 14) * 22}
-								r="2.2"
+				<g fill="none" stroke="#121212" strokeWidth="2.5">
+					{variant === 0 ? (
+						<>
+							<circle cx="262" cy="40" r="44" fill="#fff" />
+							<circle cx="262" cy="40" r="18" fill="#121212" />
+						</>
+					) : variant === 1 ? (
+						<>
+							<rect
+								x="214"
+								y="18"
+								width="72"
+								height="72"
+								rx="10"
+								fill="#fff"
+								transform="rotate(12 250 54)"
 							/>
-						))}
-					</g>
-				) : (
-					<g fill="none" stroke={ink} strokeWidth="2" opacity="0.55">
-						<path d="M140 140 L230 20 L320 140" />
-						<path d="M180 140 L250 50 L320 140" />
-						<path d="M220 140 L270 80 L320 140" />
-					</g>
-				)}
+							<path d="M200 118 L240 98 L280 118 L320 98" />
+						</>
+					) : (
+						<>
+							<path d="M196 112 L256 20 L316 112 Z" fill="#fff" />
+							<circle cx="256" cy="80" r="10" fill="#121212" />
+						</>
+					)}
+				</g>
 			</svg>
 			{label ? (
-				<span
-					className="absolute bottom-3 left-4 font-heading text-2xl font-bold"
-					style={{ color: ink }}
-				>
+				<span className="absolute bottom-3 left-3 flex size-12 items-center justify-center rounded-lg border-2 border-ink bg-white font-heading text-lg font-bold text-ink shadow-[3px_3px_0_var(--color-ink)]">
 					{label}
 				</span>
 			) : null}
@@ -82,11 +78,12 @@ export function CourseCover({ seed, label, className }: CourseCoverProps) {
 }
 
 export function courseInitials(title: string): string {
-	return title
+	const words = title
 		.split(/\s+/)
-		.filter((word) => /^[A-Za-z0-9]/.test(word))
-		.map((word) => word[0])
-		.slice(0, 2)
-		.join("")
-		.toUpperCase();
+		.filter((word) => /^[\p{L}\p{N}]/u.test(word));
+	const letters =
+		words.length === 1
+			? words[0].slice(0, 2)
+			: words.map((word) => word[0]).join("");
+	return letters.slice(0, 2).toUpperCase();
 }

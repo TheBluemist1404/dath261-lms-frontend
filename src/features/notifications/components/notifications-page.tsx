@@ -46,7 +46,7 @@ export function NotificationsPage({
 	return (
 		<section className="mx-auto flex w-full max-w-3xl flex-col gap-6 text-ink">
 			<header>
-				<h1 className="font-heading text-[32px] font-semibold leading-[42px]">
+				<h1 className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Notifications
 				</h1>
 				<p className="mt-3 text-sm text-muted">
@@ -66,7 +66,7 @@ export function NotificationsPage({
 						role="tab"
 						aria-selected={tab === item.value}
 						onClick={() => onChange({ tab: item.value, page: 1 })}
-						className={`min-h-10 rounded-lg px-3 text-left text-sm font-semibold ${tab === item.value ? "bg-primary-subtle text-primary" : "text-ink hover:bg-subtle"}`}
+						className={`min-h-10 rounded-lg px-3 text-left text-sm font-semibold ${tab === item.value ? "bg-yellow text-ink" : "text-ink hover:bg-subtle"}`}
 					>
 						{item.label}
 					</button>

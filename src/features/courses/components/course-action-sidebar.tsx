@@ -87,13 +87,11 @@ export function CourseActionSidebar({ course }: CourseActionSidebarProps) {
 	return (
 		<aside
 			aria-label="Course actions"
-			className="sticky top-24 flex flex-col gap-6 card p-6 shadow-sm"
+			className="card sticky top-6 flex flex-col gap-6 overflow-hidden pb-6 [&>*:not(:first-child)]:mx-6"
 		>
-			<div className="flex flex-col gap-2">
-				<span className="text-xs font-bold uppercase tracking-wider text-muted">
-					Course Enrollment
-				</span>
-				<div className="flex items-baseline gap-2">
+			<div className="flex flex-col gap-4">
+				<span className="panel-bar bg-yellow">Course Enrollment</span>
+				<div className="flex items-baseline gap-2 px-6">
 					<span className="font-heading text-2xl font-bold text-ink">Free</span>
 					<span className="text-xs text-muted">Open access</span>
 				</div>
@@ -102,7 +100,7 @@ export function CourseActionSidebar({ course }: CourseActionSidebarProps) {
 			{errorMessage && (
 				<div
 					role="alert"
-					className="flex items-start gap-2 rounded-lg border border-error/20 bg-error-subtle p-3 text-xs text-error"
+					className="flex items-start gap-2 rounded-lg border-2 border-ink bg-error-subtle p-3 text-xs text-error"
 				>
 					<Icon name="alertCircle" className="mt-0.5 size-4 shrink-0" />
 					<span>{errorMessage}</span>
@@ -272,13 +270,13 @@ export function CourseActionSidebar({ course }: CourseActionSidebarProps) {
 				{dialogError && (
 					<div
 						role="alert"
-						className="flex items-start gap-2 rounded-lg border border-error/20 bg-error-subtle p-3 text-xs text-error"
+						className="flex items-start gap-2 rounded-lg border-2 border-ink bg-error-subtle p-3 text-xs text-error"
 					>
 						<Icon name="alertCircle" className="mt-0.5 size-4 shrink-0" />
 						<span>{dialogError}</span>
 					</div>
 				)}
-				<div className="flex justify-end gap-3 pt-4 border-t border-border">
+				<div className="flex justify-end gap-3 pt-4 border-t-2 border-ink">
 					<Button
 						variant="secondary"
 						onClick={() => setLeaveDialogOpen(false)}
@@ -297,7 +295,7 @@ export function CourseActionSidebar({ course }: CourseActionSidebarProps) {
 				</div>
 			</Dialog>
 
-			<div className="flex flex-col gap-3 border-t border-border pt-4 text-xs text-muted">
+			<div className="flex flex-col gap-3 border-t-2 border-ink pt-4 text-xs text-muted">
 				<div className="flex items-center justify-between">
 					<span>Access</span>
 					<span className="font-semibold text-ink">Lifetime access</span>

@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { getApiErrorMessage, getApiErrorStatus } from "@/lib/http/errors";
 import { EMAIL_REGEX } from "../constants";
 import { useAuth } from "../hooks/use-auth";
@@ -142,7 +142,11 @@ export function LoginForm({
 					</p>
 					<Link
 						to="/"
-						className="flex h-11 w-full items-center justify-center rounded-lg bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+						className={buttonVariants({
+							variant: "primary",
+							size: "lg",
+							className: "w-full",
+						})}
 					>
 						Return to catalog
 					</Link>
@@ -174,11 +178,7 @@ export function LoginForm({
 							disabled={isSubmitting}
 							aria-invalid={Boolean(emailError)}
 							aria-describedby={emailError ? "login-email-error" : undefined}
-							className={`h-11 w-full rounded-lg border px-3.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus-visible:outline-2 ${
-								emailError
-									? "border-error focus-visible:outline-error"
-									: "border-border focus-visible:outline-primary"
-							}`}
+							className={`field h-11 ${emailError ? "border-error" : ""}`}
 						/>
 						{emailError && (
 							<p
@@ -219,7 +219,11 @@ export function LoginForm({
 
 						<Link
 							to="/register"
-							className="flex h-11 w-full items-center justify-center rounded-lg border border-border bg-subtle px-4 text-sm font-semibold text-ink transition-colors hover:bg-border/60"
+							className={buttonVariants({
+								variant: "secondary",
+								size: "lg",
+								className: "w-full",
+							})}
 						>
 							Create an account
 						</Link>

@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/ui/page-header";
+import { Panel, panelActionClass } from "@/components/ui/panel";
 import { useMyCourses } from "@/features/courses/api/enrollment.queries";
 import { MyCourseCard } from "@/features/courses/components/my-course-card";
 import { recentPagesQuery } from "@/features/workspace/api/workspace.queries";
@@ -113,7 +114,7 @@ function LoadedDashboardContent({
 					<div className="flex flex-wrap items-center justify-between gap-3">
 						<h2
 							id="your-courses-heading"
-							className="font-heading text-lg font-bold text-ink"
+							className="inline-flex items-center rounded-lg border-2 border-ink bg-sky px-3 py-1 font-heading text-lg font-bold text-ink shadow-hard"
 						>
 							Your courses
 						</h2>
@@ -160,7 +161,7 @@ function UnavailableNotice({ count }: { count: number }) {
 			: `${count} courses are unavailable`;
 
 	return (
-		<div className="flex flex-col gap-3 rounded-xl border border-warning/25 bg-warning-subtle p-4 text-warning sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+		<div className="flex flex-col gap-3 card bg-primary-subtle p-4 text-ink sm:flex-row sm:items-center sm:justify-between sm:gap-4">
 			<div className="flex min-w-0 items-start gap-3 sm:flex-1">
 				<Icon
 					name="alertTriangle"
@@ -189,25 +190,17 @@ function RecentPagesCard({ className }: { className?: string }) {
 	const recentPages = useQuery(recentPagesQuery(RECENT_PAGE_LIMIT));
 
 	return (
-		<section
-			aria-labelledby="recent-pages-heading"
-			className={`card min-w-0 p-5 sm:p-6 ${className ?? ""}`}
-		>
-			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h2
-					id="recent-pages-heading"
-					className="font-heading text-lg font-bold text-ink"
-				>
-					Recent pages
-				</h2>
-				<Link
-					to="/workspace"
-					className="inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
-				>
+		<Panel
+			title="Recent pages"
+			titleId="recent-pages-heading"
+			tone="lilac"
+			className={className}
+			action={
+				<Link to="/workspace" className={panelActionClass}>
 					Open workspace
 				</Link>
-			</div>
-
+			}
+		>
 			<div className="mt-4">
 				{recentPages.isPending ? (
 					<LoadingState label="Loading recent pages…" />
@@ -222,7 +215,7 @@ function RecentPagesCard({ className }: { className?: string }) {
 						Pages you edit in your workspaces will appear here.
 					</p>
 				) : (
-					<ul className="divide-y divide-border">
+					<ul className="divide-y-2 divide-dashed divide-hairline">
 						{recentPages.data.map((hit) => (
 							<li key={hit.page.id}>
 								<Link
@@ -252,6 +245,6 @@ function RecentPagesCard({ className }: { className?: string }) {
 					</ul>
 				)}
 			</div>
-		</section>
+		</Panel>
 	);
 }

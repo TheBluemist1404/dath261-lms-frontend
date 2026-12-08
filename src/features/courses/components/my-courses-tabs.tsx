@@ -23,7 +23,7 @@ export function MyCoursesTabs({
 	];
 
 	return (
-		<div className="flex flex-wrap gap-2 border-b border-border pb-4">
+		<div className="flex flex-wrap gap-2 border-b-2 border-ink pb-4">
 			{tabs.map((tab) => {
 				const isActive = activeState === tab.state;
 				const count = counts?.[tab.state];

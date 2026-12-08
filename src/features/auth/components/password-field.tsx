@@ -63,11 +63,7 @@ export function PasswordField({
 					disabled={disabled}
 					aria-invalid={Boolean(error)}
 					aria-describedby={describedBy}
-					className={`h-11 w-full rounded-lg border px-3.5 pr-11 text-sm text-ink placeholder:text-muted/60 transition-colors focus-visible:outline-2 ${
-						error
-							? "border-error focus-visible:outline-error"
-							: "border-border focus-visible:outline-primary"
-					}`}
+					className={`field h-11 pr-11 ${error ? "border-error" : ""}`}
 				/>
 				<button
 					type="button"

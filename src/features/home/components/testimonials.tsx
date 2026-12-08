@@ -49,7 +49,7 @@ export function Testimonials() {
 							<figcaption className="flex items-center gap-3">
 								<span
 									aria-hidden="true"
-									className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-sm font-semibold text-primary"
+									className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-mint text-sm font-bold text-ink"
 								>
 									{initials(item.name)}
 								</span>

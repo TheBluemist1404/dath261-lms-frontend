@@ -48,11 +48,11 @@ function CourseReferenceView({ referenceId }: { referenceId: string }) {
 			{reference ? (
 				<ReferenceCard reference={reference} />
 			) : references.isPending || references.isFetching ? (
-				<p className="rounded-lg border border-border p-4 text-sm text-muted">
+				<p className="rounded-lg border-2 border-ink p-4 text-sm text-muted">
 					Loading course reference…
 				</p>
 			) : (
-				<p className="rounded-lg border border-border p-4 text-sm text-muted">
+				<p className="rounded-lg border-2 border-ink p-4 text-sm text-muted">
 					This course reference was removed from the page.
 				</p>
 			)}

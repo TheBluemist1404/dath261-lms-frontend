@@ -61,7 +61,7 @@ export function MarkCompletedDialog({
 				<div className="flex justify-end gap-3">
 					<button
 						type="button"
-						className="min-h-10 rounded-lg border border-border px-4 text-sm font-semibold disabled:opacity-50"
+						className="min-h-10 rounded-lg border-2 border-ink px-4 text-sm font-semibold disabled:opacity-50"
 						disabled={busy}
 						onClick={onClose}
 					>

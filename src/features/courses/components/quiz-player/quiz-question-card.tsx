@@ -225,7 +225,7 @@ export function QuizQuestionCard({
 						{formatQuestionTypeLabel(question.type)}
 					</span>
 				</div>
-				<span className="rounded-full bg-primary-subtle px-2.5 py-0.5 text-xs font-semibold text-primary">
+				<span className="rounded-full border-2 border-ink bg-yellow px-2.5 py-0.5 text-xs font-bold text-ink">
 					{question.points} pts
 				</span>
 			</div>

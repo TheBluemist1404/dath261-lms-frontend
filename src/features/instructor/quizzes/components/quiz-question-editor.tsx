@@ -89,7 +89,7 @@ export function QuizQuestionEditor({
 	}
 
 	return (
-		<fieldset className="space-y-4 rounded-lg border border-border bg-canvas p-4">
+		<fieldset className="space-y-4 rounded-lg border-2 border-ink bg-canvas p-4">
 			<legend className="px-1 text-sm font-semibold">Quiz question</legend>
 
 			<div>
@@ -318,7 +318,7 @@ export function QuizQuestionEditor({
 				</ul>
 			)}
 
-			<div className="flex justify-end border-t border-border pt-3">
+			<div className="flex justify-end border-t-2 border-ink pt-3">
 				<Button variant="danger" onClick={onRemove}>
 					Remove question
 				</Button>

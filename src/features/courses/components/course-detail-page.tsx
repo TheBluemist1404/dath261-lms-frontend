@@ -115,7 +115,7 @@ export default function CourseDetailPage() {
 				<button
 					type="button"
 					onClick={() => void courseQuery.refetch()}
-					className="mt-3 rounded-lg border border-border px-3 py-2"
+					className="mt-3 rounded-lg border-2 border-ink px-3 py-2"
 				>
 					Retry
 				</button>
@@ -275,7 +275,7 @@ export default function CourseDetailPage() {
 						{blocksQuery.isError && (
 							<button
 								type="button"
-								className="self-start rounded-lg border border-border px-3 py-2 text-sm font-semibold"
+								className="self-start rounded-lg border-2 border-ink px-3 py-2 text-sm font-semibold"
 								onClick={() => void blocksQuery.refetch()}
 							>
 								Retry loading content

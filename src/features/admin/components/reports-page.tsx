@@ -91,7 +91,7 @@ export function ReportsPage() {
 				<>
 					<div className={`${cardClass} overflow-x-auto`}>
 						<table className="w-full min-w-[720px] border-collapse text-left text-xs">
-							<thead className="bg-subtle font-semibold">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th scope="col" className="px-4 py-4">
 										Target

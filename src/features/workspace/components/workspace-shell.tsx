@@ -122,7 +122,7 @@ export function WorkspaceShell({
 			/>
 
 			{workspace.data.archivedAt && (
-				<div className="rounded-xl border border-warning/20 bg-warning-subtle p-4 text-sm text-warning">
+				<div className="rounded-xl border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 					<p className="font-semibold">Workspace archived</p>
 					<p className="mt-1">
 						Pages are read-only until an Owner restores the workspace.
@@ -134,22 +134,24 @@ export function WorkspaceShell({
 				children(context)
 			) : (
 				<div className="grid items-start gap-6 lg:grid-cols-[16rem_1fr]">
-					<aside className="space-y-4 card p-4">
-						<h2 className="eyebrow text-muted">Pages</h2>
-						<PageTreeNav
-							workspaceId={workspaceId}
-							tree={buildPageTree(pages.data)}
-							activePageId={activePageId}
-						/>
-						{canEditPages && (
-							<Button
-								variant="secondary"
-								className="w-full"
-								onClick={() => setCreating(true)}
-							>
-								New page
-							</Button>
-						)}
+					<aside className="card overflow-hidden">
+						<h2 className="panel-bar bg-mint">Pages</h2>
+						<div className="space-y-4 p-3">
+							<PageTreeNav
+								workspaceId={workspaceId}
+								tree={buildPageTree(pages.data)}
+								activePageId={activePageId}
+							/>
+							{canEditPages && (
+								<Button
+									variant="secondary"
+									className="w-full"
+									onClick={() => setCreating(true)}
+								>
+									New page
+								</Button>
+							)}
+						</div>
 					</aside>
 					<div className="min-w-0">{children(context)}</div>
 				</div>

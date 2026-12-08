@@ -97,14 +97,14 @@ export function CourseSyllabusAccordion({
 
 	if (modules.length === 0) {
 		return (
-			<section aria-labelledby="course-syllabus-heading" className="card p-6">
-				<h2
-					id="course-syllabus-heading"
-					className="font-heading text-lg font-bold text-ink"
-				>
+			<section
+				aria-labelledby="course-syllabus-heading"
+				className="card overflow-hidden"
+			>
+				<h2 id="course-syllabus-heading" className="panel-bar bg-sky">
 					Course Syllabus
 				</h2>
-				<p className="mt-3 text-sm text-muted">
+				<p className="p-6 text-sm text-muted">
 					The detailed syllabus for this course is being assembled by the
 					lecturer.
 				</p>
@@ -113,16 +113,14 @@ export function CourseSyllabusAccordion({
 	}
 
 	return (
-		<section aria-labelledby="course-syllabus-heading" className="card p-6">
-			<div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-				<div className="flex flex-col gap-1">
-					<h2
-						id="course-syllabus-heading"
-						className="font-heading text-lg font-bold text-ink"
-					>
-						Course Syllabus
-					</h2>
-					<p className="text-xs text-muted">
+		<section
+			aria-labelledby="course-syllabus-heading"
+			className="card overflow-hidden"
+		>
+			<div className="panel-bar flex-wrap bg-sky">
+				<div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+					<h2 id="course-syllabus-heading">Course Syllabus</h2>
+					<p className="text-xs font-semibold tracking-normal normal-case">
 						{modules.length} {modules.length === 1 ? "module" : "modules"} •{" "}
 						{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}
 					</p>
@@ -132,7 +130,7 @@ export function CourseSyllabusAccordion({
 				</Button>
 			</div>
 
-			<div className="mt-4 flex flex-col gap-3">
+			<div className="flex flex-col gap-3 p-6">
 				{modules.map((mod) => {
 					const isExpanded = expandedModuleIds.has(mod.id);
 					const contentId = `module-content-${mod.id}`;
@@ -140,14 +138,14 @@ export function CourseSyllabusAccordion({
 					return (
 						<div
 							key={mod.id}
-							className="overflow-hidden rounded-xl border border-border bg-subtle"
+							className="overflow-hidden rounded-xl border-2 border-ink bg-subtle"
 						>
 							<Button
 								variant="ghost"
 								onClick={() => toggleModule(mod.id)}
 								aria-expanded={isExpanded}
 								aria-controls={contentId}
-								className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-ink hover:bg-border/40"
+								className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-ink hover:bg-yellow/40"
 							>
 								<div className="flex items-center gap-2.5">
 									<Icon
@@ -167,14 +165,14 @@ export function CourseSyllabusAccordion({
 							{isExpanded ? (
 								<div
 									id={contentId}
-									className="border-t border-border bg-white px-4 py-2"
+									className="border-t-2 border-ink bg-white px-4 py-2"
 								>
 									{mod.lessons.length === 0 ? (
 										<p className="py-2 text-xs text-muted">
 											No lessons listed in this module yet.
 										</p>
 									) : (
-										<ul className="flex flex-col divide-y divide-border/60">
+										<ul className="flex flex-col divide-y divide-hairline">
 											{mod.lessons.map((lesson) => (
 												<li
 													key={lesson.id}
@@ -190,7 +188,7 @@ export function CourseSyllabusAccordion({
 														</span>
 													</div>
 													<div className="flex items-center gap-2 text-xs text-muted">
-														<span className="rounded bg-subtle px-1.5 py-0.5 uppercase tracking-wide">
+														<span className="rounded-md border-2 border-ink bg-surface px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-ink">
 															{lesson.type.toLowerCase()}
 														</span>
 													</div>

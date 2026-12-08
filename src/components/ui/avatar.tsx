@@ -1,11 +1,11 @@
 import { twMerge } from "tailwind-merge";
 
 const palette = [
-	"bg-primary-subtle text-primary",
-	"bg-info-subtle text-info",
-	"bg-accent-subtle text-accent",
-	"bg-success-subtle text-success",
-	"bg-warning-subtle text-warning",
+	"bg-yellow text-ink",
+	"bg-lilac text-ink",
+	"bg-mint text-ink",
+	"bg-sky text-ink",
+	"bg-coral text-ink",
 ];
 
 export function initialsOf(name?: string | null): string {
@@ -43,7 +43,7 @@ export function Avatar({ name, size = "md", className }: AvatarProps) {
 		<span
 			aria-hidden="true"
 			className={twMerge(
-				"inline-flex shrink-0 items-center justify-center rounded-full font-semibold",
+				"inline-flex shrink-0 items-center justify-center rounded-full border-2 border-ink font-bold",
 				sizes[size],
 				avatarTone(name),
 				className,

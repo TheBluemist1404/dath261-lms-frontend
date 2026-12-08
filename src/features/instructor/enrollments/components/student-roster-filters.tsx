@@ -16,7 +16,7 @@ export function StudentRosterFilters({
 	onStatusChange,
 }: StudentRosterFiltersProps) {
 	return (
-		<div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-end">
+		<div className="flex flex-col gap-3 border-b-2 border-ink p-4 sm:flex-row sm:items-end">
 			<label className="block flex-1">
 				<span className="mb-1 block text-xs font-semibold text-muted">
 					Search students

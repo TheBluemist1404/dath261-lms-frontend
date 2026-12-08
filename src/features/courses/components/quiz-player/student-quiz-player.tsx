@@ -144,7 +144,7 @@ export function StudentQuizPlayer({
 		return (
 			<section
 				role="alert"
-				className="flex flex-col items-start gap-4 rounded-2xl border border-error/20 bg-error-subtle p-6 text-error"
+				className="flex flex-col items-start gap-4 rounded-2xl border-2 border-ink bg-error-subtle p-6 text-error"
 			>
 				<div className="flex items-center gap-2 font-heading text-lg font-bold">
 					<Icon name="alertCircle" className="size-5 shrink-0" />
@@ -242,7 +242,7 @@ export function StudentQuizPlayer({
 			return (
 				<div
 					role="alert"
-					className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-error/20 bg-error-subtle p-5 text-sm text-error"
+					className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-ink bg-error-subtle p-5 text-sm text-error"
 				>
 					<div className="flex items-center gap-2">
 						<Icon name="alertCircle" className="size-4 shrink-0" />
@@ -273,7 +273,7 @@ export function StudentQuizPlayer({
 				{submitErrorMessage && !confirmOpen ? (
 					<div
 						role="alert"
-						className="flex items-start gap-2 rounded-xl border border-error/20 bg-error-subtle p-4 text-sm text-error"
+						className="flex items-start gap-2 rounded-xl border-2 border-ink bg-error-subtle p-4 text-sm text-error"
 					>
 						<Icon name="alertCircle" className="mt-0.5 size-4 shrink-0" />
 						<span>{submitErrorMessage}</span>
@@ -285,7 +285,7 @@ export function StudentQuizPlayer({
 						case "not_available_yet":
 							return (
 								<>
-									<div className="flex items-start gap-3 rounded-2xl border border-border bg-warning-subtle p-5 text-sm text-warning">
+									<div className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-primary-subtle p-5 text-sm text-ink">
 										<Icon name="lock" className="mt-0.5 size-5 shrink-0" />
 										<div>
 											<p className="font-semibold">Quiz Not Available Yet</p>
@@ -310,7 +310,7 @@ export function StudentQuizPlayer({
 						case "past_deadline_blocked":
 							return (
 								<>
-									<div className="flex items-start gap-3 rounded-2xl border border-error/20 bg-error-subtle p-5 text-sm text-error">
+									<div className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-error-subtle p-5 text-sm text-error">
 										<Icon
 											name="alertTriangle"
 											className="mt-0.5 size-5 shrink-0"
@@ -340,7 +340,7 @@ export function StudentQuizPlayer({
 						case "no_attempts_left":
 							return (
 								<>
-									<div className="flex items-start gap-3 rounded-2xl border border-border bg-subtle p-5 text-sm text-ink">
+									<div className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-subtle p-5 text-sm text-ink">
 										<Icon
 											name="alertCircle"
 											className="mt-0.5 size-5 shrink-0 text-muted"
@@ -367,7 +367,7 @@ export function StudentQuizPlayer({
 								return (
 									<>
 										{takeState.isLate ? (
-											<div className="flex items-start gap-3 rounded-2xl border border-border bg-warning-subtle p-4 text-sm text-warning">
+											<div className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 												<Icon
 													name="alertTriangle"
 													className="mt-0.5 size-4 shrink-0"
@@ -420,7 +420,7 @@ export function StudentQuizPlayer({
 							return (
 								<div className="flex flex-col gap-4">
 									{takeState.isLate ? (
-										<div className="flex items-start gap-3 rounded-2xl border border-border bg-warning-subtle p-4 text-sm text-warning">
+										<div className="flex items-start gap-3 rounded-2xl border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 											<Icon
 												name="alertTriangle"
 												className="mt-0.5 size-4 shrink-0"
@@ -480,7 +480,7 @@ export function StudentQuizPlayer({
 										description={`${answeredCount} of ${sortedQuestions.length} questions answered. Submitting uses attempt ${takeState.attemptsUsed + 1} of ${quiz.maxAttempts}.`}
 									>
 										{answeredCount < sortedQuestions.length ? (
-											<p className="rounded-lg border border-border bg-warning-subtle px-3 py-2 text-xs text-warning">
+											<p className="rounded-lg border-2 border-ink bg-primary-subtle px-3 py-2 text-xs text-ink">
 												You have {sortedQuestions.length - answeredCount}{" "}
 												unanswered{" "}
 												{sortedQuestions.length - answeredCount === 1
@@ -493,7 +493,7 @@ export function StudentQuizPlayer({
 										{submitErrorMessage && confirmOpen ? (
 											<div
 												role="alert"
-												className="flex items-start gap-2 rounded-lg border border-error/20 bg-error-subtle p-3 text-xs text-error"
+												className="flex items-start gap-2 rounded-lg border-2 border-ink bg-error-subtle p-3 text-xs text-error"
 											>
 												<Icon
 													name="alertCircle"
@@ -503,7 +503,7 @@ export function StudentQuizPlayer({
 											</div>
 										) : null}
 
-										<div className="flex justify-end gap-3 border-t border-border pt-4">
+										<div className="flex justify-end gap-3 border-t-2 border-ink pt-4">
 											<Button
 												variant="outline"
 												onClick={() => setConfirmOpen(false)}
@@ -551,13 +551,13 @@ export function StudentQuizPlayer({
 					</div>
 
 					{aggregatedScore !== null ? (
-						<span className="rounded-full bg-primary-subtle px-3 py-1 text-xs font-semibold text-primary">
+						<span className="rounded-full border-2 border-ink bg-yellow px-3 py-1 text-xs font-bold text-ink">
 							Quiz score: {aggregatedScore}%
 						</span>
 					) : null}
 				</div>
 
-				<dl className="grid grid-cols-1 gap-3 border-t border-border pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+				<dl className="grid grid-cols-1 gap-3 border-t-2 border-ink pt-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
 					<div className="flex flex-col gap-0.5">
 						<dt className="text-muted">Questions</dt>
 						<dd className="font-semibold text-ink">

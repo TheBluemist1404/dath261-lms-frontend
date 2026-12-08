@@ -85,14 +85,14 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 							{progressPercentage}%
 						</span>
 					</div>
-					<div className="h-2 w-full overflow-hidden rounded-full bg-subtle">
+					<div className="meter">
 						<div
-							className={`h-full transition-all ${
+							className={`meter-fill ${
 								isUnavailable
-									? "bg-warning"
+									? "bg-coral"
 									: isCompleted
-										? "bg-success"
-										: "bg-primary"
+										? "bg-mint"
+										: "bg-yellow"
 							}`}
 							style={{ width: `${Math.min(100, progressPercentage)}%` }}
 						/>
@@ -107,7 +107,7 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 				)}
 			</div>
 
-			<div className="mx-2 mt-5 mb-2 flex items-center gap-2 border-t border-border pt-4">
+			<div className="mx-2 mt-5 mb-2 flex items-center gap-2 border-t-2 border-ink pt-4">
 				{state === "IN_PROGRESS" && (
 					<>
 						<Link

@@ -66,7 +66,7 @@ export function QuizQuestionForm({ onAdd, onCancel }: QuizQuestionFormProps) {
 				onRemove={onCancel}
 			/>
 
-			<div className="flex justify-end gap-3 border-t border-border pt-4">
+			<div className="flex justify-end gap-3 border-t-2 border-ink pt-4">
 				<Button variant="secondary" onClick={onCancel}>
 					Cancel
 				</Button>

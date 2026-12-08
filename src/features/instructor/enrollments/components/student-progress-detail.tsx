@@ -48,7 +48,7 @@ export function StudentProgressDetail({
 				</p>
 				<button
 					type="button"
-					className="mt-3 min-h-10 rounded-lg border border-border px-3 text-sm font-semibold"
+					className="mt-3 min-h-10 rounded-lg border-2 border-ink px-3 text-sm font-semibold"
 					onClick={() => void query.refetch()}
 				>
 					Retry
@@ -56,7 +56,7 @@ export function StudentProgressDetail({
 				{onBack && (
 					<button
 						type="button"
-						className="ml-2 min-h-10 rounded-lg border border-border px-3 text-sm font-semibold"
+						className="ml-2 min-h-10 rounded-lg border-2 border-ink px-3 text-sm font-semibold"
 						onClick={onBack}
 					>
 						Back to students
@@ -91,7 +91,7 @@ export function StudentProgressDetail({
 				<p className="mt-4 text-sm font-semibold uppercase tracking-wide text-primary">
 					Student progress
 				</p>
-				<h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-1 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					{studentName(
 						data.student.firstName,
 						data.student.lastName,
@@ -117,8 +117,10 @@ export function StudentProgressDetail({
 				/>
 			</section>
 
-			<section className="card p-5">
-				<h2 className="font-heading text-xl font-bold">Learning blocks</h2>
+			<section className="card p-5 overflow-hidden">
+				<h2 className="panel-bar -mx-5 -mt-5 mb-4 bg-yellow">
+					Learning blocks
+				</h2>
 				<p className="mt-1 text-sm text-muted">
 					Completion status for every tracked block in the course.
 				</p>
@@ -160,14 +162,14 @@ export function StudentProgressDetail({
 				</div>
 			</section>
 
-			<section className="card p-5">
-				<h2 className="font-heading text-xl font-bold">Quiz attempts</h2>
+			<section className="card p-5 overflow-hidden">
+				<h2 className="panel-bar -mx-5 -mt-5 mb-4 bg-lilac">Quiz attempts</h2>
 				<div className="mt-4 overflow-x-auto">
 					{data.quizAttempts.length === 0 ? (
 						<p className="py-2 text-sm text-muted">No quiz attempts.</p>
 					) : (
 						<table className="w-full min-w-[620px] border-collapse text-left text-sm">
-							<thead className="bg-subtle text-xs font-semibold uppercase text-muted">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th className="px-3 py-2">Quiz</th>
 									<th className="px-3 py-2">Attempt</th>
@@ -198,8 +200,8 @@ export function StudentProgressDetail({
 				</div>
 			</section>
 
-			<section className="card p-5">
-				<h2 className="font-heading text-xl font-bold">
+			<section className="card p-5 overflow-hidden">
+				<h2 className="panel-bar -mx-5 -mt-5 mb-4 bg-mint">
 					Assignment submissions
 				</h2>
 				<div className="mt-4 overflow-x-auto">
@@ -209,7 +211,7 @@ export function StudentProgressDetail({
 						</p>
 					) : (
 						<table className="w-full min-w-[700px] border-collapse text-left text-sm">
-							<thead className="bg-subtle text-xs font-semibold uppercase text-muted">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th className="px-3 py-2">Assignment</th>
 									<th className="px-3 py-2">Attempt</th>

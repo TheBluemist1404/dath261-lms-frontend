@@ -42,13 +42,13 @@ function RouteComponent() {
 						type="button"
 						aria-label="Close navigation"
 						onClick={() => setMenuOpen(false)}
-						className="flex-1 bg-ink/40 backdrop-blur-[2px]"
+						className="flex-1 bg-ink/40"
 					/>
 				</div>
 			) : null}
-			<div className={signedIn ? "lg:pl-64" : undefined}>
+			<div className={signedIn ? "lg:pl-[17rem]" : undefined}>
 				<Header onOpenMenu={() => setMenuOpen(true)} />
-				<main className="mx-auto w-full max-w-[1400px] min-w-0 px-4 py-8 sm:px-8 lg:py-10">
+				<main className="mx-auto w-full max-w-[1400px] min-w-0 px-4 pt-2 pb-12 sm:px-8">
 					<Outlet />
 				</main>
 			</div>

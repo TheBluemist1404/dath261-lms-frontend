@@ -47,7 +47,7 @@ function contentSummary(block: CourseBlock): string | null {
 
 function TypeChip({ type }: { type: CourseBlockType }) {
 	return (
-		<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-primary">
+		<span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-yellow text-ink">
 			<Icon name={typeIcons[type] ?? "file"} className="size-4" />
 		</span>
 	);
@@ -182,7 +182,7 @@ export function CourseBlockList({
 						</div>
 
 						{block.type === "MODULE" && block.children?.length ? (
-							<ul className="divide-y divide-border border-t border-border bg-canvas/60">
+							<ul className="divide-y divide-border border-t-2 border-ink bg-canvas/60">
 								{[...block.children]
 									.sort((a, b) => a.position - b.position)
 									.map((child) => (

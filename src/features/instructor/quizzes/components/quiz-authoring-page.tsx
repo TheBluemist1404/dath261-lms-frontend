@@ -334,7 +334,7 @@ export function QuizAuthoringPage({
 					{editing ? "Quiz authoring" : "New quiz"}
 				</p>
 
-				<h1 className="mt-1 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-1 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					{initialConfig?.title || "Create quiz"}
 				</h1>
 

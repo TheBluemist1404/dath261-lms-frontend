@@ -32,22 +32,26 @@ export function PageHeader({
 				className,
 			)}
 		>
-			<div className="min-w-0 space-y-2">
+			<div className="min-w-0 space-y-3">
 				{back ? (
 					<Link
 						to={back.to}
 						params={back.params}
 						search={back.search}
-						className="inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-muted transition-colors hover:text-primary"
+						className="flex w-fit items-center gap-1.5 rounded-md text-sm font-bold text-ink underline-offset-4 hover:underline"
 					>
 						<Icon name="arrowLeft" className="size-4" />
 						{back.label}
 					</Link>
 				) : null}
-				{eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+				{eyebrow ? (
+					<p className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
+						{eyebrow}
+					</p>
+				) : null}
 				<h1
 					id={titleId}
-					className="font-heading text-3xl font-bold leading-tight text-ink sm:text-[2rem]"
+					className="font-heading text-4xl font-bold leading-none text-ink sm:text-5xl"
 				>
 					{title}
 				</h1>

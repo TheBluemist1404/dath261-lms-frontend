@@ -13,7 +13,7 @@ export function QuizSaveStatus({
 }: QuizSaveStatusProps) {
 	if (isSaving) {
 		return (
-			<div className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-muted">
+			<div className="rounded-lg border-2 border-ink bg-white px-4 py-3 text-sm font-semibold text-muted">
 				Saving changes…
 			</div>
 		);
@@ -23,7 +23,7 @@ export function QuizSaveStatus({
 		return (
 			<div
 				role="alert"
-				className="rounded-lg border border-error/20 bg-white px-4 py-3 text-sm font-semibold text-error"
+				className="rounded-lg border-2 border-ink bg-white px-4 py-3 text-sm font-semibold text-error"
 			>
 				Unable to save changes.
 			</div>
@@ -32,7 +32,7 @@ export function QuizSaveStatus({
 
 	if (isDirty) {
 		return (
-			<div className="rounded-lg border border-border bg-white px-4 py-3 text-sm font-semibold text-muted">
+			<div className="rounded-lg border-2 border-ink bg-white px-4 py-3 text-sm font-semibold text-muted">
 				Unsaved changes
 			</div>
 		);
@@ -47,7 +47,7 @@ export function QuizSaveStatus({
 	}
 
 	return (
-		<div className="rounded-lg border border-border bg-white px-4 py-3 text-sm text-muted">
+		<div className="rounded-lg border-2 border-ink bg-white px-4 py-3 text-sm text-muted">
 			All changes saved.
 		</div>
 	);

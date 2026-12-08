@@ -78,8 +78,8 @@ function PageLoader({
 	if (page.isPending) return <LoadingState label="Loading page…" />;
 	if (page.isError) {
 		return getApiErrorStatus(page.error) === 404 ? (
-			<div className="card p-6">
-				<h2 className="font-heading text-xl font-semibold">Page not found</h2>
+			<div className="card p-6 overflow-hidden">
+				<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow">Page not found</h2>
 				<p className="mt-2 text-sm text-muted">
 					It may have been deleted or moved to another workspace.
 				</p>
@@ -174,8 +174,8 @@ function PageEditor({
 	}
 
 	return (
-		<article className="card space-y-5 p-5 sm:p-8">
-			<div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+		<article className="card space-y-5 overflow-hidden p-5 sm:p-8">
+			<div className="-mx-5 -mt-5 flex flex-wrap items-center justify-between gap-3 border-b-[2.5px] border-ink bg-lilac px-5 py-3 sm:-mx-8 sm:-mt-8 sm:px-8">
 				{canEditPage && (
 					<SaveStatusIndicator status={saveStatus} onRetry={autosave.retry} />
 				)}
@@ -242,7 +242,7 @@ function PageEditor({
 			</div>
 
 			{archived && (
-				<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-warning/20 bg-warning-subtle p-4 text-sm text-warning">
+				<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-ink bg-primary-subtle p-4 text-sm text-ink">
 					<div>
 						<p className="font-semibold">Page archived</p>
 						<p className="mt-1">
@@ -259,7 +259,7 @@ function PageEditor({
 			)}
 
 			{collaborative && !collaboration.shared ? (
-				<output className="block min-h-60 rounded-xl border border-border p-6 text-sm text-muted">
+				<output className="block min-h-60 rounded-xl border-2 border-ink p-6 text-sm text-muted">
 					Opening the shared page…
 				</output>
 			) : (

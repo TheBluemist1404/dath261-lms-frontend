@@ -6,10 +6,13 @@ export function CourseObjectives({ description }: CourseObjectivesProps) {
 	if (!description?.trim()) return null;
 
 	return (
-		<section aria-labelledby="course-objectives-heading" className="card p-6">
+		<section
+			aria-labelledby="course-objectives-heading"
+			className="card p-6 overflow-hidden"
+		>
 			<h2
 				id="course-objectives-heading"
-				className="font-heading text-lg font-bold text-ink"
+				className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow"
 			>
 				About this course
 			</h2>

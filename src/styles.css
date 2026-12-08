@@ -1,79 +1,124 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/wght.css";
-@import "@fontsource-variable/manrope/wght.css";
-@import "@fontsource-variable/newsreader/wght.css";
-@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/space-grotesk/wght.css";
+@import "@fontsource/jetbrains-mono/500.css";
 
+/*
+ * Nodus "neubrutalist" design system: cream dotted canvas, white boxes with
+ * thick ink outlines and hard offset shadows, bright flat fills (yellow,
+ * lilac, mint, coral, sky), Space Grotesk for UI and Inter for long reading.
+ */
 @theme {
-	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-heading: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-heading:
+		"Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-reading: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, monospace;
 
 	/* Surfaces */
-	--color-canvas: #f4f6f5;
-	--color-subtle: #eef2f0;
+	--color-canvas: #fff7e6;
+	--color-subtle: #f6eedc;
 	--color-surface: #ffffff;
-	--color-border: #e2e8e5;
-	--color-border-strong: #cdd6d2;
+	--color-border: #121212;
+	--color-border-strong: #121212;
+	--color-hairline: #e7dcc3;
 
-	/* Brand */
-	--color-primary: #0f766e;
-	--color-primary-hover: #0b5f58;
-	--color-primary-subtle: #e6f4f1;
-	--color-primary-soft: #cbe9e3;
-	--color-accent: #b45309;
-	--color-accent-subtle: #fff4e5;
+	/* Brand: ink for primary actions, yellow for "you are here" */
+	--color-primary: #121212;
+	--color-primary-hover: #2b2b2b;
+	--color-primary-subtle: #fff0b3;
+	--color-primary-soft: #ffd23f;
 
-	/* Sidebar (dark brand rail) */
-	--color-rail: #0d2b28;
-	--color-rail-hover: #143a36;
-	--color-rail-active: #1b4a45;
-	--color-rail-text: #a9c4bf;
-	--color-rail-strong: #ffffff;
-	--color-rail-active-text: #ffffff;
-	--color-rail-accent: #5eead4;
-	--color-rail-card: rgb(255 255 255 / 0.06);
-	--color-rail-border: transparent;
-	--color-brand-mark: #14b8a6;
+	/* Flat fills */
+	--color-yellow: #ffd23f;
+	--color-lilac: #c3b5ff;
+	--color-mint: #7be0b4;
+	--color-coral: #ff8a65;
+	--color-sky: #8fd3ff;
+	--color-accent: #c2410c;
+	--color-accent-subtle: #ffe3d8;
+
+	/* Sidebar */
+	--color-rail: #ffffff;
+	--color-rail-hover: #fff4cc;
+	--color-rail-active: #ffd23f;
+	--color-rail-text: #2b2b2b;
+	--color-rail-strong: #121212;
+	--color-rail-active-text: #121212;
+	--color-rail-accent: #121212;
+	--color-rail-card: #c3b5ff;
+	--color-rail-border: #121212;
+	--color-brand-mark: #ffd23f;
 
 	/* Text */
-	--color-ink: #14211e;
-	--color-muted: #566661;
+	--color-ink: #121212;
+	--color-muted: #4f4a42;
 
 	/* Status */
-	--color-error: #b42318;
-	--color-error-subtle: #fef3f2;
-	--color-success: #027a48;
-	--color-success-subtle: #ecfdf3;
-	--color-warning: #b54708;
-	--color-warning-subtle: #fffaeb;
-	--color-info: #3e4fc9;
-	--color-info-subtle: #eef0ff;
+	--color-error: #c8251b;
+	--color-error-subtle: #ffe1dc;
+	--color-success: #0b7a4b;
+	--color-success-subtle: #d4f7e6;
+	--color-warning: #a14a05;
+	--color-warning-subtle: #ffefc7;
+	--color-info: #3b38b8;
+	--color-info-subtle: #e6e1ff;
 
-	--shadow-card: 0 1px 2px rgb(20 33 30 / 0.04), 0 1px 3px rgb(20 33 30 / 0.05);
-	--shadow-raised:
-		0 2px 4px rgb(20 33 30 / 0.04), 0 8px 24px -6px rgb(20 33 30 / 0.12);
-	--shadow-popover:
-		0 4px 8px rgb(20 33 30 / 0.06), 0 16px 40px -8px rgb(20 33 30 / 0.22);
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 0.875rem;
+
+	--shadow-card: 5px 5px 0 var(--color-ink);
+	--shadow-raised: 7px 7px 0 var(--color-ink);
+	--shadow-hard: 3px 3px 0 var(--color-ink);
+	--shadow-popover: 6px 6px 0 var(--color-ink);
 }
 
-/* A white panel on the canvas. Use for every card, section and list box. */
+:root {
+	/* Course cover fills (used from inline styles) */
+	--color-cover-1: #7be0b4;
+	--color-cover-2: #8fd3ff;
+	--color-cover-3: #c3b5ff;
+	--color-cover-4: #ff8a65;
+	--color-cover-5: #ffd23f;
+}
+
+/* A white box with an ink outline and a hard shadow. */
 @utility card {
 	border-radius: var(--radius-2xl);
-	border: 1px solid var(--color-border);
+	border: 2.5px solid var(--color-ink);
 	background-color: var(--color-surface);
 	box-shadow: var(--shadow-card);
 }
 
-/* A card that responds to hover, for whole-card links. */
+/* A whole-card link: lifts on hover, presses on click. */
 @utility card-interactive {
 	transition:
-		box-shadow 150ms ease,
-		border-color 150ms ease,
-		transform 150ms ease;
+		transform 120ms ease,
+		box-shadow 120ms ease;
 	&:hover {
-		border-color: var(--color-border-strong);
+		transform: translate(-2px, -2px);
 		box-shadow: var(--shadow-raised);
 	}
+	&:active {
+		transform: translate(3px, 3px);
+		box-shadow: 2px 2px 0 var(--color-ink);
+	}
+}
+
+/* The coloured title strip at the top of a panel. */
+@utility panel-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	min-height: 2.75rem;
+	padding: 0.5rem 1rem;
+	border-bottom: 2.5px solid var(--color-ink);
+	font-size: var(--text-sm);
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
 }
 
 /* Text inputs, selects and textareas. */
@@ -82,30 +127,22 @@
 	width: 100%;
 	min-height: 2.75rem;
 	border-radius: var(--radius-lg);
-	border: 1px solid var(--color-border-strong);
+	border: 2px solid var(--color-ink);
 	background-color: var(--color-surface);
 	padding: 0.5rem 0.875rem;
 	font-size: var(--text-sm);
 	line-height: var(--text-sm--line-height);
 	color: var(--color-ink);
 	transition:
-		border-color 150ms ease,
-		box-shadow 150ms ease;
+		box-shadow 120ms ease,
+		transform 120ms ease;
 	&::placeholder {
-		color: color-mix(in oklab, var(--color-muted) 75%, transparent);
-	}
-	&:hover:not(:disabled) {
-		border-color: color-mix(
-			in oklab,
-			var(--color-primary) 35%,
-			var(--color-border-strong)
-		);
+		color: color-mix(in oklab, var(--color-muted) 70%, transparent);
 	}
 	&:focus {
 		outline: none;
-		border-color: var(--color-primary);
-		box-shadow: 0 0 0 3px
-			color-mix(in oklab, var(--color-primary) 18%, transparent);
+		box-shadow: var(--shadow-hard);
+		transform: translate(-1px, -1px);
 	}
 	&:disabled {
 		cursor: not-allowed;
@@ -114,127 +151,23 @@
 	}
 	&[aria-invalid="true"] {
 		border-color: var(--color-error);
+		box-shadow: 3px 3px 0 var(--color-error);
 	}
 }
 
-/* Small uppercase label above a page title. */
+/* Small uppercase label above a title. */
 @utility eyebrow {
 	font-size: var(--text-xs);
 	line-height: 1rem;
-	font-weight: 600;
+	font-weight: 700;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: var(--color-primary);
+	color: var(--color-ink);
 }
 
-:root {
-	/* Course cover tiles: background and pattern pairs (used from inline styles) */
-	--color-cover-1: #d5efe9;
-	--color-cover-1-ink: #0f766e;
-	--color-cover-2: #fde9cf;
-	--color-cover-2-ink: #b45309;
-	--color-cover-3: #e0e4fb;
-	--color-cover-3-ink: #3e4fc9;
-	--color-cover-4: #f3e1ea;
-	--color-cover-4-ink: #a3245e;
-}
-
-/*
- * Design preview: three visual options on one layout. The picked one becomes
- * the default tokens above and this block is removed.
- */
-:root[data-theme="paper"] {
-	--font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-heading: "Newsreader Variable", ui-serif, Georgia, serif;
-	--color-canvas: #faf9f6;
-	--color-subtle: #f1efea;
-	--color-surface: #ffffff;
-	--color-border: #e7e4dc;
-	--color-border-strong: #d6d2c8;
-	--color-primary: #1c1917;
-	--color-primary-hover: #3a3532;
-	--color-primary-subtle: #efede7;
-	--color-primary-soft: #dcd8cf;
-	--color-accent: #0f766e;
-	--color-accent-subtle: #e6f4f1;
-	--color-ink: #1c1917;
-	--color-muted: #625c55;
-	--color-rail: #f4f2ed;
-	--color-rail-hover: #ebe8e1;
-	--color-rail-active: #ffffff;
-	--color-rail-text: #625c55;
-	--color-rail-strong: #1c1917;
-	--color-rail-active-text: #1c1917;
-	--color-rail-accent: #0f766e;
-	--color-rail-card: #ffffff;
-	--color-rail-border: #e7e4dc;
-	--color-brand-mark: #1c1917;
-	--color-cover-1: #e4ede8;
-	--color-cover-1-ink: #2f6b5a;
-	--color-cover-2: #f1e7d8;
-	--color-cover-2-ink: #8a5a1c;
-	--color-cover-3: #e3e5ec;
-	--color-cover-3-ink: #444b66;
-	--color-cover-4: #eee3e1;
-	--color-cover-4-ink: #8a3b33;
-	--radius-lg: 0.375rem;
-	--radius-xl: 0.5rem;
-	--radius-2xl: 0.625rem;
-	--shadow-card: none;
-	--shadow-raised: 0 1px 0 rgb(28 25 23 / 0.06);
-}
-
-:root[data-theme="bright"] {
-	--font-sans:
-		"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-	--font-heading:
-		"Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
-	--color-canvas: #f5f5fb;
-	--color-subtle: #eeeef8;
-	--color-surface: #ffffff;
-	--color-border: #e4e4f0;
-	--color-border-strong: #cfcfe3;
-	--color-primary: #4f46e5;
-	--color-primary-hover: #4338ca;
-	--color-primary-subtle: #eef0ff;
-	--color-primary-soft: #d9dbff;
-	--color-accent: #c2410c;
-	--color-accent-subtle: #fff1e8;
-	--color-ink: #191936;
-	--color-muted: #5a5a78;
-	--color-rail: #ffffff;
-	--color-rail-hover: #f3f3fb;
-	--color-rail-active: #4f46e5;
-	--color-rail-text: #5a5a78;
-	--color-rail-strong: #191936;
-	--color-rail-active-text: #ffffff;
-	--color-rail-accent: #ffffff;
-	--color-rail-card: #f5f5fb;
-	--color-rail-border: #e4e4f0;
-	--color-brand-mark: #4f46e5;
-	--color-cover-1: #6366f1;
-	--color-cover-1-ink: #c7d2fe;
-	--color-cover-2: #f59e0b;
-	--color-cover-2-ink: #fde68a;
-	--color-cover-3: #ec4899;
-	--color-cover-3-ink: #fbcfe8;
-	--color-cover-4: #10b981;
-	--color-cover-4-ink: #a7f3d0;
-	--radius-lg: 0.625rem;
-	--radius-xl: 0.875rem;
-	--radius-2xl: 1.25rem;
-	--shadow-card:
-		0 1px 2px rgb(25 25 54 / 0.04), 0 4px 12px -4px rgb(25 25 54 / 0.08);
-	--shadow-raised: 0 12px 28px -8px rgb(79 70 229 / 0.25);
-}
-
-:root[data-theme="bright"] .font-heading {
-	letter-spacing: -0.03em;
-}
-
-:root[data-theme="paper"] .font-heading {
-	letter-spacing: -0.01em;
-	font-weight: 600;
+/* Long-form reading text (lessons, workspace pages). */
+@utility reading {
+	font-family: var(--font-reading);
 }
 
 * {
@@ -251,17 +184,22 @@ body {
 	margin: 0;
 	font-family: var(--font-sans);
 	background-color: var(--color-canvas);
+	background-image: radial-gradient(
+		rgb(18 18 18 / 0.09) 1.2px,
+		transparent 1.2px
+	);
+	background-size: 22px 22px;
 	color: var(--color-ink);
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 }
 
 .font-heading {
-	letter-spacing: -0.02em;
+	letter-spacing: -0.03em;
 }
 
 :where(a, button, summary, [tabindex]):focus-visible {
-	outline: 2px solid var(--color-primary);
+	outline: 3px solid var(--color-coral);
 	outline-offset: 2px;
 }
 
@@ -270,5 +208,30 @@ button:not(:disabled) {
 }
 
 ::selection {
-	background-color: var(--color-primary-soft);
+	background-color: var(--color-yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0ms !important;
+	}
+}
+
+/* Progress meter: an ink-outlined track with a flat fill. */
+@utility meter {
+	height: 0.875rem;
+	width: 100%;
+	overflow: hidden;
+	border: 2px solid var(--color-ink);
+	border-radius: 9999px;
+	background: var(--color-surface);
+}
+
+@utility meter-fill {
+	height: 100%;
+	border-right: 2px solid var(--color-ink);
+	background: var(--color-mint);
+	transition: width 200ms ease;
 }

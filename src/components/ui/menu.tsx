@@ -76,7 +76,7 @@ export function Menu({
 				aria-controls={open ? menuId : undefined}
 				onClick={() => setOpen((value) => !value)}
 				className={twMerge(
-					"inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-border-strong bg-surface px-2.5 text-sm font-semibold text-ink shadow-card transition-colors hover:bg-subtle",
+					"inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border-2 border-ink bg-surface px-2.5 text-sm font-bold text-ink shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:-translate-x-px hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
 					triggerClassName,
 				)}
 			>
@@ -89,7 +89,7 @@ export function Menu({
 					role="menu"
 					aria-label={label}
 					className={twMerge(
-						"absolute top-full z-30 mt-2 min-w-48 rounded-xl border border-border bg-surface p-1.5 shadow-popover",
+						"absolute top-full z-30 mt-2 min-w-48 rounded-xl border-2 border-ink bg-surface p-1.5 shadow-popover",
 						align === "end" ? "right-0" : "left-0",
 					)}
 				>
@@ -104,10 +104,10 @@ export function Menu({
 								item.onSelect();
 							}}
 							className={twMerge(
-								"flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+								"flex w-full items-center rounded-lg px-3 py-2 text-left text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
 								item.tone === "danger"
-									? "text-error hover:bg-error-subtle focus-visible:bg-error-subtle"
-									: "text-ink hover:bg-subtle focus-visible:bg-subtle",
+									? "text-error hover:bg-coral hover:text-ink focus-visible:bg-coral"
+									: "text-ink hover:bg-yellow focus-visible:bg-yellow",
 							)}
 						>
 							{item.label}

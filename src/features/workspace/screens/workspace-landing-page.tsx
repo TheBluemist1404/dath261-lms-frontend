@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { recentPagesQuery, workspaceListQuery } from "../api/workspace.queries";
 import { CreateWorkspaceDialog } from "../components/create-workspace-dialog";
@@ -24,10 +24,10 @@ export function WorkspaceLandingPage() {
 	return (
 		<div className="mx-auto max-w-6xl space-y-10">
 			<header>
-				<p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+				<p className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
 					Your study space
 				</p>
-				<h1 className="mt-3 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Workspaces
 				</h1>
 				<p className="mt-3 max-w-2xl text-base leading-7 text-muted">
@@ -60,7 +60,7 @@ export function WorkspaceLandingPage() {
 							<div className="flex items-center gap-2">
 								<Link
 									to="/workspace/archived"
-									className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-semibold text-primary hover:bg-primary-subtle"
+									className={buttonVariants({ variant: "ghost" })}
 								>
 									Archived workspaces
 								</Link>
@@ -76,7 +76,7 @@ export function WorkspaceLandingPage() {
 								))}
 							</div>
 						) : (
-							<div className="mt-5 flex gap-4 rounded-xl border border-dashed border-border bg-white p-6">
+							<div className="mt-5 flex gap-4 rounded-xl border-2 border-dashed border-ink bg-white p-6">
 								<span className="mt-1 text-muted">
 									<Icon name="workspace" />
 								</span>
@@ -144,8 +144,8 @@ function PersonalWorkspaceSection({ workspace }: { workspace: Workspace }) {
 	return (
 		<section aria-labelledby="personal-workspace-heading">
 			<div className="grid overflow-hidden card lg:grid-cols-[1.4fr_1fr]">
-				<div className="bg-primary-subtle p-6 sm:p-8">
-					<span className="flex size-12 items-center justify-center rounded-xl bg-white text-primary">
+				<div className="border-b-[2.5px] border-ink bg-yellow p-6 sm:p-8 lg:border-r-[2.5px] lg:border-b-0">
+					<span className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-hard">
 						<Icon name="workspace" />
 					</span>
 					<h2
@@ -154,53 +154,55 @@ function PersonalWorkspaceSection({ workspace }: { workspace: Workspace }) {
 					>
 						My workspace
 					</h2>
-					<p className="mt-3 max-w-lg text-sm leading-6 text-muted">
+					<p className="mt-3 max-w-lg text-sm leading-6 text-ink">
 						Your personal corner of Nodus. Organize study notes, collect ideas,
 						and turn what you learn into knowledge you can return to.
 					</p>
 					<Link
 						to="/workspace/$id"
 						params={{ id: workspace.id }}
-						className="mt-6 inline-flex min-h-11 items-center justify-center gap-3 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+						className={buttonVariants({ size: "lg", className: "mt-6" })}
 					>
 						Open my workspace
 						<span aria-hidden="true">&rarr;</span>
 					</Link>
 				</div>
-				<div className="p-6 sm:p-8">
-					<h3 className="font-heading text-base font-bold">Recently used</h3>
-					{recent.isPending ? (
-						<LoadingState label="Loading recent pages…" />
-					) : !recent.data?.length ? (
-						<p className="mt-4 text-sm text-muted">
-							{recent.isError
-								? "Recent pages are unavailable right now."
-								: "Pages you edit will appear here."}
-						</p>
-					) : (
-						<ul className="mt-4 space-y-2">
-							{recent.data.map((hit) => (
-								<li key={hit.page.id}>
-									<Link
-										to="/workspace/$id/pages/$pageId"
-										params={{ id: hit.workspace.id, pageId: hit.page.id }}
-										className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors hover:bg-subtle hover:text-primary"
-									>
-										<span className="text-muted">
-											<Icon name="book" />
-										</span>
-										<span className="min-w-0 flex-1">
-											<span className="block">{hit.page.title}</span>
-											<span className="block text-xs font-normal text-muted">
-												{hit.workspace.name}
+				<div>
+					<h3 className="panel-bar bg-lilac">Recently used</h3>
+					<div className="p-6 sm:p-8 sm:pt-4">
+						{recent.isPending ? (
+							<LoadingState label="Loading recent pages…" />
+						) : !recent.data?.length ? (
+							<p className="mt-4 text-sm text-muted">
+								{recent.isError
+									? "Recent pages are unavailable right now."
+									: "Pages you edit will appear here."}
+							</p>
+						) : (
+							<ul className="mt-4 space-y-2">
+								{recent.data.map((hit) => (
+									<li key={hit.page.id}>
+										<Link
+											to="/workspace/$id/pages/$pageId"
+											params={{ id: hit.workspace.id, pageId: hit.page.id }}
+											className="flex min-h-11 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition-colors border-2 border-transparent hover:border-ink hover:bg-yellow/30"
+										>
+											<span className="text-muted">
+												<Icon name="book" />
 											</span>
-										</span>
-										<span aria-hidden="true">&rarr;</span>
-									</Link>
-								</li>
-							))}
-						</ul>
-					)}
+											<span className="min-w-0 flex-1">
+												<span className="block">{hit.page.title}</span>
+												<span className="block text-xs font-normal text-muted">
+													{hit.workspace.name}
+												</span>
+											</span>
+											<span aria-hidden="true">&rarr;</span>
+										</Link>
+									</li>
+								))}
+							</ul>
+						)}
+					</div>
 				</div>
 			</div>
 		</section>

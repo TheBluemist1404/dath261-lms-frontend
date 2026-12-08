@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
+import { buttonVariants } from "@/components/ui/button";
 import { CourseCover, courseInitials } from "@/components/ui/course-cover";
 import { publishedCourseListQuery } from "@/features/courses/api/course.queries";
 
@@ -20,7 +21,7 @@ export function CoursePreview() {
 				</h2>
 				<Link
 					to="/catalog"
-					className="rounded-lg text-sm font-semibold text-primary hover:underline"
+					className={buttonVariants({ variant: "secondary", size: "sm" })}
 				>
 					Browse the catalog
 				</Link>

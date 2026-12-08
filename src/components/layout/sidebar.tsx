@@ -57,7 +57,7 @@ const nestedSections = new Set<MenuItem["to"]>([
 ]);
 
 const itemClass =
-	"flex min-h-10 items-center gap-3 rounded-lg px-3 text-sm font-semibold transition-colors";
+	"flex min-h-11 items-center gap-3 rounded-lg border-2 px-3 text-[15px] font-medium transition-[transform,box-shadow,background-color]";
 
 interface SidebarProps {
 	/** "rail" is the fixed desktop sidebar; "drawer" is the phone menu. */
@@ -79,19 +79,19 @@ export default function Sidebar({
 		<aside
 			className={
 				variant === "rail"
-					? "fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-rail-border bg-rail text-rail-text lg:flex"
-					: "flex h-full w-72 max-w-[85vw] flex-col bg-rail text-rail-text"
+					? "card fixed top-4 bottom-4 left-4 z-30 hidden w-60 flex-col overflow-hidden text-rail-text lg:flex"
+					: "flex h-full w-72 max-w-[85vw] flex-col border-r-[2.5px] border-ink bg-rail text-rail-text"
 			}
 		>
 			<Link
 				to="/"
 				aria-label="Nodus home"
 				onClick={onNavigate}
-				className="mx-3 mt-4 mb-6 flex h-12 items-center rounded-lg px-2"
+				className="mx-3 mt-4 mb-4 flex h-12 items-center rounded-lg px-1"
 			>
-				<Brand audience={role} tone="inverse" />
+				<Brand audience={role} />
 			</Link>
-			<p className="mb-2 px-6 text-[11px] font-semibold uppercase tracking-[0.12em] text-rail-text">
+			<p className="mb-2 px-5 text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
 				{roleLabels[role]}
 			</p>
 			<nav
@@ -110,7 +110,7 @@ export default function Sidebar({
 						>
 							{({ isActive }) => (
 								<span
-									className={`${itemClass} ${isActive ? "bg-rail-active text-rail-active-text shadow-card" : "hover:bg-rail-hover hover:text-rail-strong"}`}
+									className={`${itemClass} ${isActive ? "border-ink bg-yellow font-bold text-ink shadow-[3px_3px_0_var(--color-ink)]" : "border-transparent hover:border-ink hover:bg-rail-hover"}`}
 								>
 									<Icon
 										name={item.icon}
@@ -124,31 +124,31 @@ export default function Sidebar({
 						<span
 							key={item.label}
 							aria-disabled="true"
-							className={`${itemClass} cursor-default opacity-50`}
+							className={`${itemClass} cursor-default border-transparent opacity-50`}
 						>
 							<Icon name={item.icon} className="size-5" />
 							{item.label}
-							<span className="ml-auto rounded-full bg-rail-hover px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide">
+							<span className="ml-auto rounded-full border-2 border-ink px-2 text-[10px] font-bold uppercase tracking-wide">
 								Soon
 							</span>
 						</span>
 					),
 				)}
 			</nav>
-			<div className="m-3 flex items-center gap-3 rounded-xl border border-rail-border bg-rail-card p-3">
+			<div className="m-3 flex items-center gap-3 rounded-xl border-2 border-ink bg-lilac p-3">
 				<Avatar name={user?.name} />
 				<div className="min-w-0 flex-1">
 					<p className="truncate text-sm font-semibold text-rail-strong">
 						{user?.name || roleLabels[role]}
 					</p>
-					<p className="truncate text-xs text-rail-text">{user?.email}</p>
+					<p className="truncate text-xs text-ink/80">{roleLabels[role]}</p>
 				</div>
 				<button
 					type="button"
 					onClick={() => logout()}
 					aria-label="Sign out"
 					title="Sign out"
-					className="flex size-9 shrink-0 items-center justify-center rounded-lg text-rail-text transition-colors hover:bg-rail-hover hover:text-rail-strong"
+					className="flex size-9 shrink-0 items-center justify-center rounded-lg border-2 border-transparent text-ink transition-colors hover:border-ink hover:bg-white"
 				>
 					<Icon name="logOut" className="size-5" />
 				</button>

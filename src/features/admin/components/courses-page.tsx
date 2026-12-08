@@ -29,14 +29,14 @@ const matchesFilter = (course: AdminCourse, filter: CourseFilter) =>
 function CourseStateBadge({ course }: { course: AdminCourse }) {
 	if (course.isSuspended) {
 		return (
-			<span className="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-semibold text-amber-900">
+			<span className="inline-flex rounded-full border-2 border-ink bg-yellow px-2.5 py-1 text-[10px] font-bold text-ink">
 				Suspended
 			</span>
 		);
 	}
 	return (
 		<span
-			className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ${course.status === "PUBLISHED" ? "bg-primary-subtle text-primary" : "bg-subtle text-muted"}`}
+			className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-semibold ${course.status === "PUBLISHED" ? "bg-yellow text-ink" : "bg-subtle text-muted"}`}
 		>
 			{course.status === "PUBLISHED" ? "Published" : "Draft"}
 		</span>
@@ -116,7 +116,7 @@ export function CoursesPage() {
 				<>
 					<div className={`${cardClass} overflow-x-auto`}>
 						<table className="w-full min-w-[720px] border-collapse text-left text-xs">
-							<thead className="bg-subtle font-semibold">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th scope="col" className="px-4 py-3.5">
 										Course / Lecturer

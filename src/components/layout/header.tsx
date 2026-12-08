@@ -17,14 +17,14 @@ export default function Header({ onOpenMenu }: HeaderProps) {
 	if (status === "unauthenticated") return <GuestHeader />;
 
 	return (
-		<header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border/80 bg-canvas/85 px-4 text-ink backdrop-blur-md sm:px-8">
+		<header className="relative z-20 flex h-20 items-center justify-between gap-3 px-4 text-ink sm:px-8">
 			<div className="flex items-center gap-2">
 				{user ? (
 					<button
 						type="button"
 						onClick={onOpenMenu}
 						aria-label="Open navigation"
-						className="flex size-10 items-center justify-center rounded-lg text-ink hover:bg-subtle lg:hidden"
+						className="flex size-11 items-center justify-center rounded-lg border-2 border-ink bg-yellow text-ink shadow-[3px_3px_0_var(--color-ink)] lg:hidden"
 					>
 						<Icon name="menu" className="size-5" />
 					</button>
@@ -33,7 +33,7 @@ export default function Header({ onOpenMenu }: HeaderProps) {
 					<Brand compact />
 				</Link>
 			</div>
-			<div className="flex items-center gap-1.5">
+			<div className="flex items-center gap-3">
 				{user ? (
 					<>
 						<NotificationBell />
@@ -43,10 +43,10 @@ export default function Header({ onOpenMenu }: HeaderProps) {
 							aria-label={
 								user?.name ? `Profile for ${user.name}` : "User Profile"
 							}
-							className="flex items-center gap-2 rounded-full p-0.5 transition-colors hover:bg-subtle sm:rounded-xl sm:py-1 sm:pr-3 sm:pl-1"
+							className="flex items-center gap-2 rounded-full border-2 border-ink bg-white p-0.5 shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:-translate-y-px sm:py-1 sm:pr-4 sm:pl-1"
 						>
 							<Avatar name={user.name} />
-							<span className="hidden text-sm font-semibold text-ink sm:inline">
+							<span className="hidden text-sm font-bold text-ink sm:inline">
 								{user.name?.split(/\s+/)[0] || "Account"}
 							</span>
 						</Link>

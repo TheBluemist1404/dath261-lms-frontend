@@ -11,18 +11,18 @@ export type BadgeTone =
 	| "accent";
 
 const tones: Record<BadgeTone, string> = {
-	neutral: "bg-subtle text-muted ring-border",
-	primary: "bg-primary-subtle text-primary ring-primary-soft",
-	success: "bg-success-subtle text-success ring-success/15",
-	warning: "bg-warning-subtle text-warning ring-warning/15",
-	error: "bg-error-subtle text-error ring-error/15",
-	info: "bg-info-subtle text-info ring-info/15",
-	accent: "bg-accent-subtle text-accent ring-accent/15",
+	neutral: "bg-surface text-ink",
+	primary: "bg-yellow text-ink",
+	success: "bg-mint text-ink",
+	warning: "bg-primary-subtle text-ink",
+	error: "bg-coral text-ink",
+	info: "bg-lilac text-ink",
+	accent: "bg-sky text-ink",
 };
 
 export function badgeVariants(tone: BadgeTone = "neutral", className = "") {
 	return twMerge(
-		"inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold leading-5 ring-1 ring-inset",
+		"inline-flex shrink-0 items-center gap-1 rounded-full border-2 border-ink px-2.5 py-px text-xs font-bold leading-5",
 		tones[tone],
 		className,
 	);

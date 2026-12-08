@@ -42,7 +42,7 @@ export function WorkspaceSearchPage({ query }: { query: string }) {
 				>
 					&larr; All workspaces
 				</Link>
-				<h1 className="mt-3 font-heading text-3xl font-bold tracking-tight">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					Search your workspaces
 				</h1>
 				<p className="mt-3 text-sm text-muted">
@@ -87,8 +87,8 @@ export function WorkspaceSearchPage({ query }: { query: string }) {
 					Searching for “{trimmed}”…
 				</output>
 			) : results.isError ? (
-				<div role="alert" className="space-y-3 card p-6">
-					<h2 className="font-heading text-xl font-semibold">
+				<div role="alert" className="space-y-3 card p-6 overflow-hidden">
+					<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-yellow">
 						Search could not be completed.
 					</h2>
 					<p className="text-sm text-muted">
@@ -97,8 +97,8 @@ export function WorkspaceSearchPage({ query }: { query: string }) {
 					<Button onClick={() => results.refetch()}>Retry</Button>
 				</div>
 			) : results.data.length === 0 ? (
-				<div className="space-y-2 card p-6">
-					<h2 className="font-heading text-xl font-semibold">
+				<div className="space-y-2 card p-6 overflow-hidden">
+					<h2 className="panel-bar -mx-6 -mt-6 mb-4 bg-lilac">
 						No matching pages.
 					</h2>
 					<p className="text-sm text-muted">
@@ -107,10 +107,13 @@ export function WorkspaceSearchPage({ query }: { query: string }) {
 					</p>
 				</div>
 			) : (
-				<section aria-labelledby="search-results-heading" className="card p-6">
+				<section
+					aria-labelledby="search-results-heading"
+					className="card p-6 overflow-hidden"
+				>
 					<h2
 						id="search-results-heading"
-						className="font-heading text-xl font-semibold"
+						className="panel-bar -mx-6 -mt-6 mb-4 bg-mint"
 					>
 						{results.data.length}{" "}
 						{results.data.length === 1 ? "result" : "results"}

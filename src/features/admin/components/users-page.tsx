@@ -111,7 +111,7 @@ export function UsersPage() {
 				<div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
 					<div className={`${cardClass} overflow-x-auto`}>
 						<table className="w-full min-w-[640px] border-collapse text-left text-sm">
-							<thead className="border-b border-border text-xs font-semibold uppercase tracking-wide text-muted">
+							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th scope="col" className="px-4 py-3">
 										User
@@ -134,13 +134,14 @@ export function UsersPage() {
 										className={
 											user.id === selected?.id
 												? "bg-primary-subtle/50"
-												: "hover:bg-canvas"
+												: "hover:bg-yellow/30"
 										}
 									>
 										<td className="px-4 py-3">
 											<button
 												type="button"
 												aria-pressed={user.id === selected?.id}
+												aria-label={`${fullName(user)} · ${user.email}`}
 												onClick={() => setSelectedId(user.id)}
 												className="flex items-center gap-3 rounded-md text-left"
 											>

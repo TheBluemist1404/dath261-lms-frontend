@@ -48,7 +48,7 @@ export function CourseCard({ course }: CourseCardProps) {
 				</div>
 			</div>
 
-			<div className="mx-2 mt-5 mb-1 flex items-center justify-between border-t border-border pt-3 text-xs text-muted">
+			<div className="mx-2 mt-5 mb-1 flex items-center justify-between border-t-2 border-ink pt-3 text-xs text-muted">
 				<div className="flex items-center gap-1.5 font-medium text-ink">
 					<Icon name="users" className="size-4 text-muted" />
 					<span className="truncate max-w-[150px]">

@@ -109,7 +109,7 @@ function MarkdownPreview({ markdown }: { markdown: string }) {
 	}
 
 	return (
-		<div className="rounded-lg border border-border bg-white p-4">
+		<div className="rounded-lg border-2 border-ink bg-white p-4">
 			<p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
 				Preview
 			</p>
@@ -313,7 +313,7 @@ export function CourseBlockForm({
 		<form
 			noValidate
 			onSubmit={submit}
-			className="flex flex-col gap-4 rounded-lg border border-border bg-canvas p-4"
+			className="flex flex-col gap-4 rounded-lg border-2 border-ink bg-canvas p-4"
 		>
 			<div>
 				<label htmlFor="block-title" className="block text-sm font-semibold">
@@ -487,7 +487,7 @@ export function CourseBlockForm({
 			)}
 
 			{type === "MODULE" && (
-				<p className="rounded-lg border border-border bg-white p-3 text-sm text-muted">
+				<p className="rounded-lg border-2 border-ink bg-white p-3 text-sm text-muted">
 					Modules do not have a content payload. Add lessons or resources inside
 					this module separately.
 				</p>
@@ -512,7 +512,7 @@ export function CourseBlockForm({
 					type="button"
 					onClick={onCancel}
 					disabled={busy}
-					className="min-h-10 rounded-lg border border-border px-4 text-sm font-semibold"
+					className="min-h-10 rounded-lg border-2 border-ink px-4 text-sm font-semibold"
 				>
 					Cancel
 				</button>

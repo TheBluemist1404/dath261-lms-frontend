@@ -39,7 +39,7 @@ export function CourseReferences({
 	return (
 		<section
 			aria-labelledby={`references-${pageId}`}
-			className="space-y-3 border-t border-border pt-5"
+			className="space-y-3 rounded-xl border-2 border-ink bg-sky/30 p-4"
 		>
 			<div className="flex flex-wrap items-center justify-between gap-3">
 				<h3
@@ -117,7 +117,7 @@ export function ReferenceCard({
 		: "Remove protected reference";
 
 	return (
-		<div className="flex items-start gap-3 rounded-lg border border-border p-4">
+		<div className="flex items-start gap-3 rounded-lg border-2 border-ink bg-surface p-4 shadow-hard">
 			<span className="mt-0.5 text-muted">
 				<Icon
 					name={
@@ -148,7 +148,7 @@ export function ReferenceCard({
 								reference.block,
 								reference.timestampSeconds,
 							)}
-							className="inline-block text-sm font-semibold text-primary hover:underline"
+							className="inline-block text-sm font-bold text-ink underline decoration-2 underline-offset-4 hover:bg-yellow"
 						>
 							Open source &rarr;
 						</a>

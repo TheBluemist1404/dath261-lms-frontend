@@ -21,11 +21,11 @@ export function EmptyState({
 	return (
 		<div
 			className={twMerge(
-				"flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border-strong bg-surface/60 px-6 py-10 text-center",
+				"flex flex-col items-center justify-center gap-3 rounded-2xl border-[2.5px] border-dashed border-ink bg-surface px-6 py-10 text-center",
 				className,
 			)}
 		>
-			<span className="flex size-11 items-center justify-center rounded-xl bg-primary-subtle text-primary">
+			<span className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-yellow text-ink shadow-[3px_3px_0_var(--color-ink)]">
 				<Icon name={icon} className="size-5" />
 			</span>
 			<div className="space-y-1">

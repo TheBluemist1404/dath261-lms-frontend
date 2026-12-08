@@ -105,7 +105,7 @@ export function StudentRoster({ courseId }: { courseId: string }) {
 						</p>
 						<button
 							type="button"
-							className="mt-3 min-h-10 rounded-lg border border-border px-3 text-sm font-semibold"
+							className="mt-3 min-h-10 rounded-lg border-2 border-ink px-3 text-sm font-semibold"
 							onClick={() => void rosterQuery.refetch()}
 						>
 							Retry
