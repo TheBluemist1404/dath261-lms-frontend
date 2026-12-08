@@ -107,8 +107,10 @@ export default function CourseManagementPage() {
 		<main className="flex flex-col gap-6 text-ink">
 			<header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 				<div>
-					<p className="text-sm font-semibold text-primary">INSTRUCTOR</p>
-					<h1 className="mt-1 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
+					<p className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
+						Instructor
+					</p>
+					<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 						Course management
 					</h1>
 					<p className="mt-2 text-sm text-muted">
@@ -209,7 +211,7 @@ export default function CourseManagementPage() {
 					</div>
 				) : (
 					<>
-						<div className="overflow-x-auto">
+						<div className="relative overflow-x-auto">
 							<table className="w-full min-w-[720px] border-collapse text-left">
 								<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 									<tr>

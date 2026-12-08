@@ -215,6 +215,7 @@ button:not(:disabled) {
 	*,
 	*::before,
 	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: reduced motion must beat every utility's transition */
 		transition-duration: 0ms !important;
 	}
 }

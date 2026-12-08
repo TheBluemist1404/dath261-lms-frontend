@@ -330,11 +330,11 @@ export function QuizAuthoringPage({
 					← Back to course
 				</Link>
 
-				<p className="mt-4 text-sm font-semibold uppercase tracking-wide text-primary">
+				<p className="eyebrow mt-4 inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
 					{editing ? "Quiz authoring" : "New quiz"}
 				</p>
 
-				<h1 className="mt-1 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
+				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					{initialConfig?.title || "Create quiz"}
 				</h1>
 

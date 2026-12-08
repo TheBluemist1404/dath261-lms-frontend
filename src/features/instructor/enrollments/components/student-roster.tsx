@@ -77,10 +77,10 @@ export function StudentRoster({ courseId }: { courseId: string }) {
 	return (
 		<main className="flex flex-col gap-6 text-ink">
 			<div>
-				<p className="text-sm font-semibold text-primary">ENROLLMENTS</p>
-				<h2 className="mt-1 font-heading text-2xl font-bold tracking-tight">
-					Students
-				</h2>
+				<p className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
+					Enrollments
+				</p>
+				<h2 className="mt-3 font-heading text-2xl font-bold">Students</h2>
 				<p className="mt-1 text-sm text-muted">
 					View learner progress, quiz scores, and enrollment status.
 				</p>

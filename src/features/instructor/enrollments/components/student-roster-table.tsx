@@ -26,7 +26,7 @@ export function StudentRosterTable({
 	completingEnrollmentId,
 }: StudentRosterTableProps) {
 	return (
-		<div className="overflow-x-auto">
+		<div className="relative overflow-x-auto">
 			<table className="w-full min-w-[780px] border-collapse text-left">
 				<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 					<tr>

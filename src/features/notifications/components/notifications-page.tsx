@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { segmentClass, segmentListClass } from "@/components/ui/tabs";
 import {
 	NOTIFICATIONS_PAGE_LIMIT,
 	notificationListQuery,
@@ -55,7 +56,7 @@ export function NotificationsPage({
 			</header>
 
 			<div
-				className="grid grid-cols-2 gap-1"
+				className={segmentListClass}
 				role="tablist"
 				aria-label="Notification filter"
 			>
@@ -66,7 +67,7 @@ export function NotificationsPage({
 						role="tab"
 						aria-selected={tab === item.value}
 						onClick={() => onChange({ tab: item.value, page: 1 })}
-						className={`min-h-10 rounded-lg px-3 text-left text-sm font-semibold ${tab === item.value ? "bg-yellow text-ink" : "text-ink hover:bg-subtle"}`}
+						className={segmentClass(tab === item.value)}
 					>
 						{item.label}
 					</button>
@@ -87,7 +88,7 @@ export function NotificationsPage({
 							type="button"
 							onClick={() => markAll.mutate()}
 							disabled={markAll.isPending || (meta?.unreadCount ?? 0) === 0}
-							className="min-h-9 rounded-lg px-2 text-sm font-semibold text-primary hover:bg-primary-subtle disabled:opacity-60"
+							className={buttonVariants({ variant: "secondary", size: "sm" })}
 						>
 							Mark all as read
 						</button>
