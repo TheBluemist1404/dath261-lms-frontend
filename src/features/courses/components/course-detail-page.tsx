@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useParams } from "@tanstack/react-router";
+import { Link, useParams } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { PageHeader } from "@/components/ui/page-header";
 import { tabClass, tabListClass } from "@/components/ui/tabs";
 import { StudentRoster } from "@/features/instructor/enrollments/components/student-roster";
@@ -210,16 +211,27 @@ export default function CourseDetailPage() {
 									Modules and learning blocks
 								</h2>
 								<p className="mt-1 text-sm text-muted">
-									Modules contain text, file, video, quiz, or assignment blocks.
+									Modules contain text, file, video, or quiz blocks. Quizzes can
+									also sit at the top level.
 								</p>
 							</div>
-							<button
-								type="button"
-								onClick={() => startCreate()}
-								className={buttonVariants({ variant: "secondary" })}
-							>
-								Add module
-							</button>
+							<div className="flex flex-wrap gap-2">
+								<Link
+									to="/instructor/courses/$courseId/quizzes/new"
+									params={{ courseId: course.id }}
+									className={buttonVariants({ variant: "secondary" })}
+								>
+									<Icon name="plus" className="size-4" />
+									Add quiz
+								</Link>
+								<button
+									type="button"
+									onClick={() => startCreate()}
+									className={buttonVariants({ variant: "secondary" })}
+								>
+									Add module
+								</button>
+							</div>
 						</div>
 						{formOpen && (
 							<section className="card p-5">

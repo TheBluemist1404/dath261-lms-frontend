@@ -35,6 +35,8 @@ import { QuizSaveStatus } from "./quiz-save-status";
 interface QuizAuthoringPageProps {
 	courseId: string;
 	blockId?: string;
+	/** Create the new quiz inside this MODULE block instead of at the top level. */
+	parentModuleId?: string;
 }
 
 function responseToQuestions(quiz: QuizResponse): QuizQuestionInput[] {
@@ -56,6 +58,7 @@ function responseToQuestions(quiz: QuizResponse): QuizQuestionInput[] {
 export function QuizAuthoringPage({
 	courseId,
 	blockId,
+	parentModuleId,
 }: QuizAuthoringPageProps) {
 	const navigate = useNavigate();
 
@@ -250,6 +253,7 @@ export function QuizAuthoringPage({
 				availableFrom: configDraft.availableFrom,
 				deadline: configDraft.deadline,
 				allowLate: configDraft.allowLate,
+				...(parentModuleId ? { parentModuleId } : {}),
 				questions,
 			});
 

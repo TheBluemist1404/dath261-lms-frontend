@@ -25,13 +25,25 @@ const blockTypes: Array<{
 	value: CourseBlockType;
 	label: string;
 	disabled?: boolean;
+	/** Why the type can't be picked here, shown after its label. */
+	disabledHint?: string;
 }> = [
 	{ value: "MODULE", label: "Module" },
 	{ value: "TEXT", label: "Text" },
 	{ value: "FILE", label: "File" },
 	{ value: "VIDEO", label: "Video" },
-	{ value: "QUIZ", label: "Quiz", disabled: true },
-	{ value: "ASSIGNMENT", label: "Assignment", disabled: true },
+	{
+		value: "QUIZ",
+		label: "Quiz",
+		disabled: true,
+		disabledHint: "use Add quiz",
+	},
+	{
+		value: "ASSIGNMENT",
+		label: "Assignment",
+		disabled: true,
+		disabledHint: "coming later",
+	},
 ];
 
 function isValidUrl(value: string): boolean {
@@ -354,7 +366,7 @@ export function CourseBlockForm({
 							disabled={item.disabled}
 						>
 							{item.label}
-							{item.disabled ? " (coming later)" : ""}
+							{item.disabledHint ? ` (${item.disabledHint})` : ""}
 						</option>
 					))}
 				</select>

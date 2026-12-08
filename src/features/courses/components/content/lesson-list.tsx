@@ -171,6 +171,17 @@ export function CourseBlockList({
 										Add child
 									</button>
 								)}
+								{block.type === "MODULE" && (
+									<Link
+										to="/instructor/courses/$courseId/quizzes/new"
+										params={{ courseId: block.courseId }}
+										search={{ moduleId: block.id }}
+										className={small("secondary")}
+									>
+										<Icon name="plus" className="size-3.5" />
+										Add quiz
+									</Link>
+								)}
 								<button
 									type="button"
 									onClick={() => onDelete(block)}
