@@ -4,6 +4,7 @@ export type NotificationType =
 	| "NEW_CONTENT"
 	| "ASSESSMENT_DUE"
 	| "RESULT_RELEASED"
+	| "FEEDBACK_RECEIVED"
 	| "COLLABORATION_INVITE"
 	| "SYSTEM";
 

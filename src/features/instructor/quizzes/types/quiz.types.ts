@@ -81,3 +81,39 @@ export interface QuizResponse {
 	createdAt: string;
 	updatedAt: string;
 }
+
+export type LecturerAttemptStatus = "IN_PROGRESS" | "SUBMITTED" | "GRADED";
+
+export interface LecturerAttemptAnswerResult {
+	questionId: string;
+	points: number;
+	earnedPoints: number;
+	isCorrect: boolean;
+	correctAnswer: unknown;
+	studentAnswer: unknown;
+}
+
+/** GET /courses/:courseId/quizzes/:blockId/attempts/:attemptId (Lecturer). */
+export interface LecturerAttemptDetail {
+	id: string;
+	courseBlockId: string;
+	enrollmentId: string;
+	attemptNumber: number;
+	status: LecturerAttemptStatus;
+	score: number | null;
+	isLate: boolean;
+	startedAt: string;
+	submittedAt: string | null;
+	gradedAt: string | null;
+	feedback: string | null;
+	feedbackAt: string | null;
+	student: {
+		userId: string;
+		email: string;
+		firstName: string | null;
+		lastName: string | null;
+	};
+	answers: LecturerAttemptAnswerResult[];
+}
+
+export const ATTEMPT_FEEDBACK_MAX_LENGTH = 2000;

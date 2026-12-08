@@ -128,6 +128,13 @@ describe("notification helpers", () => {
 		expect(getNotificationTarget({ ...newContent, courseId: null })).toBeNull();
 	});
 
+	it("maps FEEDBACK_RECEIVED to the quiz block", () => {
+		const [, result] = getMockNotifications();
+		expect(
+			getNotificationTarget({ ...result, type: "FEEDBACK_RECEIVED" }),
+		).toEqual({ courseId: "course-os", blockId: "block-1-3" });
+	});
+
 	it("refetches the count every 60 s and on window focus", () => {
 		const options = latestNotificationsQuery();
 		expect(UNREAD_REFETCH_INTERVAL_MS).toBe(60_000);

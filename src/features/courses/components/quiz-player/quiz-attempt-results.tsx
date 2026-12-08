@@ -189,6 +189,28 @@ export function QuizAttemptResults({
 				</div>
 			</div>
 
+			{selectedAttempt.feedback ? (
+				<section
+					aria-label="Lecturer feedback"
+					className="overflow-hidden rounded-xl border-2 border-ink bg-surface shadow-[3px_3px_0_var(--color-ink)]"
+				>
+					<div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ink bg-mint px-4 py-2">
+						<h4 className="flex items-center gap-2 font-heading text-sm font-bold text-ink">
+							<Icon name="workspace" className="size-4 shrink-0" />
+							Lecturer feedback
+						</h4>
+						{selectedAttempt.feedbackAt ? (
+							<span className="text-xs font-semibold text-ink">
+								{formatAttemptTimestamp(selectedAttempt.feedbackAt)}
+							</span>
+						) : null}
+					</div>
+					<p className="whitespace-pre-wrap px-4 py-3 text-sm text-ink">
+						{selectedAttempt.feedback}
+					</p>
+				</section>
+			) : null}
+
 			{renderBreakdown()}
 
 			<div className="flex flex-col gap-3 border-t-2 border-ink pt-4">
@@ -219,6 +241,11 @@ export function QuizAttemptResults({
 									<span className="text-xs text-muted">
 										{formatAttemptTimestamp(attempt.submittedAt)}
 									</span>
+									{attempt.feedback ? (
+										<span className="rounded-full border-2 border-ink bg-mint px-2 py-0.5 text-xs font-bold text-ink">
+											Feedback
+										</span>
+									) : null}
 								</div>
 
 								<div className="flex items-center gap-3">

@@ -43,6 +43,7 @@ import { Route as LayoutWorkspaceIdDiscussionPageIdRouteImport } from './routes/
 import { Route as LayoutWorkspaceIdPagesPageIdRouteImport } from './routes/~_layout/~workspace/~$id/~pages/~$pageId'
 import { Route as LayoutInstructorCoursesCourseIdQuizzesNewRouteImport } from './routes/~_layout/~instructor/~courses/~$courseId/~quizzes/~new'
 import { Route as LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRouteImport } from './routes/~_layout/~instructor/~courses/~$courseId/~quizzes/~$blockId/~edit'
+import { Route as LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRouteImport } from './routes/~_layout/~instructor/~courses/~$courseId/~quizzes/~$blockId/~attempts/~$attemptId'
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -226,6 +227,14 @@ const LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute =
     path: '/$courseId/quizzes/$blockId/edit',
     getParentRoute: () => LayoutInstructorCoursesRoute,
   } as any)
+const LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute =
+  LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRouteImport.update(
+    {
+      id: '/$courseId/quizzes/$blockId/attempts/$attemptId',
+      path: '/$courseId/quizzes/$blockId/attempts/$attemptId',
+      getParentRoute: () => LayoutInstructorCoursesRoute,
+    } as any,
+  )
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
@@ -261,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/workspace/$id/pages/$pageId': typeof LayoutWorkspaceIdPagesPageIdRoute
   '/instructor/courses/$courseId/quizzes/new': typeof LayoutInstructorCoursesCourseIdQuizzesNewRoute
   '/instructor/courses/$courseId/quizzes/$blockId/edit': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute
+  '/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
@@ -293,6 +303,7 @@ export interface FileRoutesByTo {
   '/workspace/$id/pages/$pageId': typeof LayoutWorkspaceIdPagesPageIdRoute
   '/instructor/courses/$courseId/quizzes/new': typeof LayoutInstructorCoursesCourseIdQuizzesNewRoute
   '/instructor/courses/$courseId/quizzes/$blockId/edit': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute
+  '/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -330,6 +341,7 @@ export interface FileRoutesById {
   '/_layout/workspace/$id/pages/$pageId': typeof LayoutWorkspaceIdPagesPageIdRoute
   '/_layout/instructor/courses/$courseId/quizzes/new': typeof LayoutInstructorCoursesCourseIdQuizzesNewRoute
   '/_layout/instructor/courses/$courseId/quizzes/$blockId/edit': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute
+  '/_layout/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId': typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -367,6 +379,7 @@ export interface FileRouteTypes {
     | '/workspace/$id/pages/$pageId'
     | '/instructor/courses/$courseId/quizzes/new'
     | '/instructor/courses/$courseId/quizzes/$blockId/edit'
+    | '/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
@@ -399,6 +412,7 @@ export interface FileRouteTypes {
     | '/workspace/$id/pages/$pageId'
     | '/instructor/courses/$courseId/quizzes/new'
     | '/instructor/courses/$courseId/quizzes/$blockId/edit'
+    | '/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId'
   id:
     | '__root__'
     | '/_layout'
@@ -435,6 +449,7 @@ export interface FileRouteTypes {
     | '/_layout/workspace/$id/pages/$pageId'
     | '/_layout/instructor/courses/$courseId/quizzes/new'
     | '/_layout/instructor/courses/$courseId/quizzes/$blockId/edit'
+    | '/_layout/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -683,6 +698,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRouteImport
       parentRoute: typeof LayoutInstructorCoursesRoute
     }
+    '/_layout/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId': {
+      id: '/_layout/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId'
+      path: '/$courseId/quizzes/$blockId/attempts/$attemptId'
+      fullPath: '/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId'
+      preLoaderRoute: typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRouteImport
+      parentRoute: typeof LayoutInstructorCoursesRoute
+    }
   }
 }
 
@@ -712,6 +734,7 @@ interface LayoutInstructorCoursesRouteChildren {
   LayoutInstructorCoursesCourseIdStudentsRoute: typeof LayoutInstructorCoursesCourseIdStudentsRoute
   LayoutInstructorCoursesCourseIdQuizzesNewRoute: typeof LayoutInstructorCoursesCourseIdQuizzesNewRoute
   LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute: typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute
+  LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute: typeof LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute
 }
 
 const LayoutInstructorCoursesRouteChildren: LayoutInstructorCoursesRouteChildren =
@@ -725,6 +748,8 @@ const LayoutInstructorCoursesRouteChildren: LayoutInstructorCoursesRouteChildren
       LayoutInstructorCoursesCourseIdQuizzesNewRoute,
     LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute:
       LayoutInstructorCoursesCourseIdQuizzesBlockIdEditRoute,
+    LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute:
+      LayoutInstructorCoursesCourseIdQuizzesBlockIdAttemptsAttemptIdRoute,
   }
 
 const LayoutInstructorCoursesRouteWithChildren =

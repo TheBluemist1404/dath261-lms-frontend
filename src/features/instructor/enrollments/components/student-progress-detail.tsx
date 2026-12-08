@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { Badge } from "@/components/ui/badge";
 import { useStudentProgress } from "../api/instructor-enrollment.queries";
 import type { LecturerStudentProgress } from "../types/instructor-enrollment.types";
 
@@ -88,8 +89,10 @@ export function StudentProgressDetail({
 						← Back to students
 					</Link>
 				)}
-				<p className="eyebrow mt-4 inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
-					Student progress
+				<p className="mt-4">
+					<span className="eyebrow inline-flex rounded-full border-2 border-ink bg-mint px-2.5 py-0.5">
+						Student progress
+					</span>
 				</p>
 				<h1 className="mt-3 font-heading text-4xl font-bold leading-none text-ink sm:text-5xl">
 					{studentName(
@@ -168,7 +171,7 @@ export function StudentProgressDetail({
 					{data.quizAttempts.length === 0 ? (
 						<p className="py-2 text-sm text-muted">No quiz attempts.</p>
 					) : (
-						<table className="w-full min-w-[620px] border-collapse text-left text-sm">
+						<table className="w-full min-w-[760px] border-collapse text-left text-sm">
 							<thead className="border-b-[2.5px] border-ink bg-yellow text-left text-xs font-bold uppercase tracking-wide text-ink">
 								<tr>
 									<th className="px-3 py-2">Quiz</th>
@@ -176,6 +179,9 @@ export function StudentProgressDetail({
 									<th className="px-3 py-2">Status</th>
 									<th className="px-3 py-2">Score</th>
 									<th className="px-3 py-2">Submitted</th>
+									<th className="px-3 py-2">
+										<span className="sr-only">Review</span>
+									</th>
 								</tr>
 							</thead>
 							<tbody className="divide-y divide-border">
@@ -190,6 +196,27 @@ export function StudentProgressDetail({
 											<td className="px-3 py-3">{attempt.score ?? "—"}</td>
 											<td className="px-3 py-3">
 												{formatDate(attempt.submittedAt)}
+											</td>
+											<td className="px-3 py-3 text-right">
+												<div className="flex items-center justify-end gap-2">
+													{attempt.feedback ? (
+														<Badge tone="success">Feedback given</Badge>
+													) : null}
+													{attempt.status !== "IN_PROGRESS" && (
+														<Link
+															to="/instructor/courses/$courseId/quizzes/$blockId/attempts/$attemptId"
+															params={{
+																courseId,
+																blockId: attempt.courseBlockId,
+																attemptId: attempt.id,
+															}}
+															aria-label={`Review ${attempt.quizBlock.title} attempt ${attempt.attemptNumber}`}
+															className="inline-flex min-h-8 items-center rounded-lg border-2 border-ink bg-surface px-3 text-xs font-bold shadow-[2px_2px_0_var(--color-ink)] hover:bg-yellow"
+														>
+															Review
+														</Link>
+													)}
+												</div>
 											</td>
 										</tr>
 									),

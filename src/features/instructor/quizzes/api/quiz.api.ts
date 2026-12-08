@@ -1,5 +1,6 @@
 import { httpClient } from "@/lib/http/client";
 import type {
+	LecturerAttemptDetail,
 	QuizConfigUpdateInput,
 	QuizCreateInput,
 	QuizQuestionInput,
@@ -57,6 +58,37 @@ export async function releaseQuizResults(
 ): Promise<QuizResponse> {
 	const { data } = await httpClient.patch<QuizResponse>(
 		`/courses/${encodeURIComponent(courseId)}/quizzes/${encodeURIComponent(blockId)}/release-results`,
+	);
+	return data;
+}
+
+function attemptPath(courseId: string, blockId: string, attemptId: string) {
+	return `/courses/${encodeURIComponent(courseId)}/quizzes/${encodeURIComponent(blockId)}/attempts/${encodeURIComponent(attemptId)}`;
+}
+
+export async function getQuizAttempt(
+	courseId: string,
+	blockId: string,
+	attemptId: string,
+	signal?: AbortSignal,
+): Promise<LecturerAttemptDetail> {
+	const { data } = await httpClient.get<LecturerAttemptDetail>(
+		attemptPath(courseId, blockId, attemptId),
+		{ signal },
+	);
+	return data;
+}
+
+/** An empty string clears the feedback. */
+export async function updateQuizAttemptFeedback(
+	courseId: string,
+	blockId: string,
+	attemptId: string,
+	feedback: string,
+): Promise<LecturerAttemptDetail> {
+	const { data } = await httpClient.patch<LecturerAttemptDetail>(
+		`${attemptPath(courseId, blockId, attemptId)}/feedback`,
+		{ feedback },
 	);
 	return data;
 }
