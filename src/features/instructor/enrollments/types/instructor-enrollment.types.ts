@@ -85,6 +85,9 @@ export interface LecturerQuizAttempt {
 	status: string;
 	answers: unknown;
 	score: string | null;
+	/** Lecturer feedback; absent from responses older than BE quiz feedback. */
+	feedback?: string | null;
+	feedbackAt?: string | null;
 	startedAt: string;
 	submittedAt: string | null;
 	gradedAt: string | null;

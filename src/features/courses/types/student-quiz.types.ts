@@ -67,6 +67,9 @@ export interface QuizAttemptResponse {
 	isLate: boolean;
 	submittedAt: string | null;
 	resultsReleased: boolean;
+	/** Lecturer feedback, visible even before results are released. */
+	feedback?: string | null;
+	feedbackAt?: string | null;
 	answers: StudentAttemptAnswerResult[] | null;
 }
 

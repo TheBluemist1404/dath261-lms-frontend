@@ -14,12 +14,30 @@ import {
 import { StudentRosterPagination } from "./student-roster-pagination";
 import { StudentRosterTable } from "./student-roster-table";
 
-export function StudentRoster({ courseId }: { courseId: string }) {
+interface StudentRosterProps {
+	courseId: string;
+	/**
+	 * Enrollment whose progress detail is open. When the parent passes
+	 * `onSelectStudent`, it owns this value (e.g. in the URL); otherwise the
+	 * roster keeps it in local state.
+	 */
+	selectedEnrollmentId?: string | null;
+	onSelectStudent?: (enrollmentId: string | null) => void;
+}
+
+export function StudentRoster({
+	courseId,
+	selectedEnrollmentId,
+	onSelectStudent,
+}: StudentRosterProps) {
 	const [search, setSearch] = useState("");
 	const [status, setStatus] = useState<RosterStatusFilter>("ALL");
 	const [page, setPage] = useState(1);
-	const [detailStudent, setDetailStudent] =
-		useState<EnrollmentRosterItem | null>(null);
+	const [localDetailId, setLocalDetailId] = useState<string | null>(null);
+	const detailEnrollmentId = onSelectStudent
+		? (selectedEnrollmentId ?? null)
+		: localDetailId;
+	const selectStudent = onSelectStudent ?? setLocalDetailId;
 	const [completionStudent, setCompletionStudent] =
 		useState<EnrollmentRosterItem | null>(null);
 
@@ -64,12 +82,12 @@ export function StudentRoster({ courseId }: { courseId: string }) {
 		}
 	}
 
-	if (detailStudent) {
+	if (detailEnrollmentId) {
 		return (
 			<StudentProgressDetail
 				courseId={courseId}
-				enrollmentId={detailStudent.enrollmentId}
-				onBack={() => setDetailStudent(null)}
+				enrollmentId={detailEnrollmentId}
+				onBack={() => selectStudent(null)}
 			/>
 		);
 	}
@@ -122,7 +140,7 @@ export function StudentRoster({ courseId }: { courseId: string }) {
 					<>
 						<StudentRosterTable
 							students={rosterQuery.data.data}
-							onStudentClick={(student) => setDetailStudent(student)}
+							onStudentClick={(student) => selectStudent(student.enrollmentId)}
 							onComplete={(student) => {
 								completeMutation.reset();
 								setCompletionStudent(student);
