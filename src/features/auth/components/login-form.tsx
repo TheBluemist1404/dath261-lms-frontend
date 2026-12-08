@@ -12,6 +12,7 @@ import { PasswordField } from "./password-field";
 export interface LoginFormProps {
 	initialEmail?: string;
 	registered?: boolean;
+	passwordReset?: boolean;
 	redirect?: string;
 	onSuccess?: () => void;
 	className?: string;
@@ -20,6 +21,7 @@ export interface LoginFormProps {
 export function LoginForm({
 	initialEmail = "",
 	registered = false,
+	passwordReset = false,
 	redirect = "/",
 	onSuccess,
 	className = "",
@@ -119,6 +121,15 @@ export function LoginForm({
 				</div>
 			)}
 
+			{passwordReset && !registered && !bannerError && !isSuspended && (
+				<div className="mb-5">
+					<AuthBanner
+						variant="success"
+						message="Password updated. Log in with your new password."
+					/>
+				</div>
+			)}
+
 			{bannerError && !isSuspended && (
 				<div className="mb-5">
 					<AuthBanner
@@ -201,7 +212,13 @@ export function LoginForm({
 						error={passwordError}
 						disabled={isSubmitting}
 						headerRight={
-							<span className="text-xs text-muted">Forgot password?</span>
+							<Link
+								to="/forgot-password"
+								search={email.trim() ? { email: email.trim() } : {}}
+								className="text-xs font-semibold text-ink underline decoration-2 underline-offset-2 hover:text-primary focus-visible:outline-2"
+							>
+								Forgot password?
+							</Link>
 						}
 					/>
 

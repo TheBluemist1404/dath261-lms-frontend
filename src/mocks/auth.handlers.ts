@@ -128,6 +128,11 @@ function extractRefreshToken(
 	return isAuthenticated ? "mock-node-refresh-token" : null;
 }
 
+/** Reset tokens the mock backend rejects as invalid, used or expired. */
+export const MOCK_INVALID_RESET_TOKENS = ["invalid-token", "expired-token"];
+/** Email that makes the mock forgot-password endpoint answer 429. */
+export const MOCK_RATE_LIMITED_EMAIL = "rate-limited@example.com";
+
 export const authHandlers = [
 	http.post("*/api/auth/login", async ({ request }) => {
 		const body = (await request.json().catch(() => null)) as {
@@ -307,6 +312,69 @@ export const authHandlers = [
 				},
 			},
 		);
+	}),
+
+	http.post("*/api/auth/password/forgot", async ({ request }) => {
+		const body = (await request.json().catch(() => null)) as {
+			email?: string;
+		} | null;
+
+		if (!body?.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email)) {
+			return HttpResponse.json(
+				{ message: "email must be an email" },
+				{ status: 400 },
+			);
+		}
+
+		if (body.email === MOCK_RATE_LIMITED_EMAIL) {
+			return HttpResponse.json(
+				{ message: "Too many requests. Please try again later." },
+				{ status: 429 },
+			);
+		}
+
+		return HttpResponse.json(
+			{
+				message:
+					"If an account exists for that email, a password reset link is on its way.",
+			},
+			{ status: 202 },
+		);
+	}),
+
+	http.post("*/api/auth/password/reset", async ({ request }) => {
+		const body = (await request.json().catch(() => null)) as {
+			token?: string;
+			password?: string;
+		} | null;
+
+		if (
+			!body?.token ||
+			!body?.password ||
+			body.password.length < 8 ||
+			body.password.length > 72
+		) {
+			return HttpResponse.json(
+				{ message: "Invalid request body." },
+				{ status: 400 },
+			);
+		}
+
+		if (body.token === "rate-limited-token") {
+			return HttpResponse.json(
+				{ message: "Too many requests. Please try again later." },
+				{ status: 429 },
+			);
+		}
+
+		if (MOCK_INVALID_RESET_TOKENS.includes(body.token)) {
+			return HttpResponse.json(
+				{ message: "This reset link is invalid or has expired." },
+				{ status: 400 },
+			);
+		}
+
+		return new HttpResponse(null, { status: 204 });
 	}),
 
 	http.post("*/api/auth/logout", () => {

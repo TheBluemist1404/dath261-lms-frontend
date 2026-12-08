@@ -59,3 +59,33 @@ export async function logoutApi(): Promise<void> {
 		skipAuthRefresh: true,
 	});
 }
+
+export interface ForgotPasswordResponseDto {
+	message: string;
+}
+
+export interface ResetPasswordPayload {
+	token: string;
+	password: string;
+}
+
+/** Always resolves for a well-formed email, whether or not an account exists. */
+export async function requestPasswordResetApi(
+	email: string,
+): Promise<ForgotPasswordResponseDto> {
+	const response = await httpClient.post<ForgotPasswordResponseDto>(
+		"/auth/password/forgot",
+		{ email },
+		{ skipAuthRefresh: true },
+	);
+	return response.data;
+}
+
+/** Sets a new password from an emailed reset token; every session is signed out. */
+export async function resetPasswordApi(
+	payload: ResetPasswordPayload,
+): Promise<void> {
+	await httpClient.post<void>("/auth/password/reset", payload, {
+		skipAuthRefresh: true,
+	});
+}
