@@ -136,13 +136,21 @@ export default function Sidebar({
 				)}
 			</nav>
 			<div className="m-3 flex items-center gap-3 rounded-xl border-2 border-ink bg-lilac p-3">
-				<Avatar name={user?.name} />
-				<div className="min-w-0 flex-1">
-					<p className="truncate text-sm font-semibold text-rail-strong">
-						{user?.name || roleLabels[role]}
-					</p>
-					<p className="truncate text-xs text-ink/80">{roleLabels[role]}</p>
-				</div>
+				<Link
+					to="/profile"
+					onClick={onNavigate}
+					aria-label="Your profile"
+					title="Your profile"
+					className="-m-1 flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 hover:bg-white/60"
+				>
+					<Avatar name={user?.name} />
+					<div className="min-w-0 flex-1">
+						<p className="truncate text-sm font-semibold text-rail-strong">
+							{user?.name || roleLabels[role]}
+						</p>
+						<p className="truncate text-xs text-ink/80">{roleLabels[role]}</p>
+					</div>
+				</Link>
 				<button
 					type="button"
 					onClick={() => logout()}

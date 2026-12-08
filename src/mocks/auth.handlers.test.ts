@@ -378,7 +378,7 @@ describe("MSW Auth Handlers & Network Contracts", () => {
 		it("confirms there is NO handler for GET /api/auth/me (unhandled)", async () => {
 			const hasMeHandler = authHandlers.some((h) => {
 				const info = h.info as { path?: string };
-				return info.path?.includes("/me");
+				return info.path?.includes("/api/auth/me");
 			});
 			expect(hasMeHandler).toBe(false);
 		});
