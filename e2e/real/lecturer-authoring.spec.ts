@@ -48,9 +48,10 @@ test("a lecturer authors and publishes a course that a student can then learn", 
 	await lp.getByRole("button", { name: "Add block" }).click();
 	await expect(moduleCard.getByText("First lesson")).toBeVisible();
 
-	// A one-question quiz.
+	// A one-question quiz inside the module, opened from the module's "Add quiz" button.
 	const courseUrl = lp.url();
-	await lp.goto(`${courseUrl}/quizzes/new`);
+	await moduleCard.getByRole("link", { name: "Add quiz" }).click();
+	await expect(lp).toHaveURL(/\/quizzes\/new\?moduleId=/);
 	await lp.getByLabel("Quiz title").fill("Exit check");
 	await lp.getByRole("button", { name: "Save quiz settings" }).click();
 	await lp.getByRole("button", { name: "Add your first question" }).click();

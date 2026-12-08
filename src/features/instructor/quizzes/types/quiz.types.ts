@@ -30,6 +30,8 @@ export interface QuizCreateInput {
 	availableFrom?: string | null;
 	deadline?: string | null;
 	allowLate?: boolean;
+	/** MODULE block to create the quiz in; omit for a top-level quiz. */
+	parentModuleId?: string;
 	questions: QuizQuestionInput[];
 }
 
