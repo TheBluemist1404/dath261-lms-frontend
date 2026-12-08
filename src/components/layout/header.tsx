@@ -37,11 +37,10 @@ export default function Header({ onOpenMenu }: HeaderProps) {
 				{user ? (
 					<>
 						<NotificationBell />
-						{/* Use the homepage until the profile route is implemented. */}
 						<Link
-							to="/"
+							to="/profile"
 							aria-label={
-								user?.name ? `Profile for ${user.name}` : "User Profile"
+								user?.name ? `Profile for ${user.name}` : "Your profile"
 							}
 							className="flex items-center gap-2 rounded-full border-2 border-ink bg-white p-0.5 shadow-[3px_3px_0_var(--color-ink)] transition-transform hover:-translate-y-px sm:py-1 sm:pr-4 sm:pl-1"
 						>
