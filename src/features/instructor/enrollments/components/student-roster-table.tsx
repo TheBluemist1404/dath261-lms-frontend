@@ -51,12 +51,12 @@ export function StudentRosterTable({
 					{students.map((item) => (
 						<tr
 							key={item.enrollmentId}
-							className="align-middle hover:bg-yellow/30/60"
+							className="relative align-middle hover:bg-yellow/30"
 						>
 							<td className="px-5 py-4">
 								<button
 									type="button"
-									className="text-left"
+									className="stretched-link text-left"
 									onClick={() => onStudentClick(item)}
 								>
 									<span className="font-semibold text-primary hover:underline">
@@ -108,7 +108,7 @@ export function StudentRosterTable({
 									{item.status === "ACTIVE" ? (
 										<button
 											type="button"
-											className="min-h-9 rounded-lg bg-primary px-3 text-sm font-semibold text-white disabled:opacity-50"
+											className="relative z-10 min-h-9 rounded-lg bg-primary px-3 text-sm font-semibold text-white disabled:opacity-50"
 											disabled={completingEnrollmentId === item.enrollmentId}
 											onClick={() => onComplete(item)}
 										>

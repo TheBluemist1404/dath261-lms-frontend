@@ -112,7 +112,9 @@ export function ReportsPage() {
 									<tr
 										key={report.id}
 										className={
-											report.id === selected?.id ? "bg-canvas" : undefined
+											report.id === selected?.id
+												? "relative bg-canvas"
+												: "relative hover:bg-yellow/30"
 										}
 									>
 										<td className="px-4 py-3.5">
@@ -120,7 +122,7 @@ export function ReportsPage() {
 												type="button"
 												aria-pressed={report.id === selected?.id}
 												onClick={() => setSelectedId(report.id)}
-												className="text-left hover:underline"
+												className="stretched-link text-left hover:underline"
 											>
 												{reportTargetLabel(report)}
 											</button>

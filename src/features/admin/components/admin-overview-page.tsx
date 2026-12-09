@@ -30,21 +30,36 @@ function hasNoActivity(stats: PlatformStats) {
 	return stats.courses.total === 0 && stats.enrollments.total === 0;
 }
 
+type AdminSection = "/admin/users" | "/admin/courses" | "/admin/reports";
+
 function StatTile({
 	value,
 	detail,
 	tone,
+	to,
 }: {
 	value: string;
 	detail: string;
 	tone: string;
+	/** When set, the whole tile opens this admin page. */
+	to?: AdminSection;
 }) {
 	return (
-		<li className={`${cardClass} ${tone} flex flex-col gap-1 p-5`}>
+		<li
+			className={`${cardClass} ${tone} ${to ? "card-interactive relative" : ""} flex flex-col gap-1 p-5`}
+		>
 			<p className="font-heading text-4xl font-bold leading-none text-ink">
 				{value}
 			</p>
-			<p className="text-xs font-semibold text-ink">{detail}</p>
+			<p className="text-xs font-semibold text-ink">
+				{to ? (
+					<Link to={to} className="stretched-link">
+						{detail}
+					</Link>
+				) : (
+					detail
+				)}
+			</p>
 		</li>
 	);
 }
@@ -74,15 +89,28 @@ function ProgressRow({ label, value }: { label: string; value: number }) {
 function OverviewCard({
 	title,
 	tone,
+	to,
 	children,
 }: {
 	title: string;
 	tone: string;
+	/** When set, the whole card opens this admin page. */
+	to?: AdminSection;
 	children: ReactNode;
 }) {
 	return (
-		<section className={`${cardClass} flex flex-col overflow-hidden`}>
-			<h2 className={`panel-bar ${tone}`}>{title}</h2>
+		<section
+			className={`${cardClass} ${to ? "card-interactive relative" : ""} flex flex-col overflow-hidden`}
+		>
+			<h2 className={`panel-bar ${tone}`}>
+				{to ? (
+					<Link to={to} className="stretched-link">
+						{title}
+					</Link>
+				) : (
+					title
+				)}
+			</h2>
 			<div className="flex flex-col gap-3 p-5">{children}</div>
 		</section>
 	);
@@ -105,11 +133,13 @@ function Populated({
 				<StatTile
 					value={count.format(users.total)}
 					tone="bg-yellow"
+					to="/admin/users"
 					detail={`Registered users · ${count.format(users.students)} Students / ${count.format(users.lecturers)} Lecturers`}
 				/>
 				<StatTile
 					value={count.format(courses.published)}
 					tone="bg-sky"
+					to="/admin/courses"
 					detail={`Published courses · ${count.format(courses.draft)} Draft / ${count.format(courses.suspended)} Suspended`}
 				/>
 				<StatTile
@@ -142,7 +172,11 @@ function Populated({
 				</OverviewCard>
 			</div>
 
-			<OverviewCard title="Moderation queue" tone="bg-coral">
+			<OverviewCard
+				title="Moderation queue"
+				tone="bg-coral"
+				to="/admin/reports"
+			>
 				<p className="text-xs text-muted">
 					{count.format(openReports)} open{" "}
 					{openReports === 1 ? "report requires" : "reports require"} review.

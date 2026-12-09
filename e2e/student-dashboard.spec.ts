@@ -110,5 +110,43 @@ test.describe("Student dashboard", () => {
 			() => document.documentElement.scrollWidth - window.innerWidth,
 		);
 		expect(overflow).toBeLessThanOrEqual(0);
+
+		// The phone drawer carries the logo, so the header shows no extra one.
+		const header = page.locator("header").first();
+		await expect(
+			header.getByRole("button", { name: "Open navigation" }),
+		).toBeVisible();
+		await expect(header.getByRole("link", { name: "Nodus home" })).toHaveCount(
+			0,
+		);
+	});
+
+	test("opens a course from anywhere on its card", async ({ page }) => {
+		await page.goto("/dashboard");
+
+		const continueSection = page.getByRole("region", {
+			name: "Continue learning",
+		});
+		// Click a plain spot of the card (the cover area), not a link or button.
+		await continueSection.click({ position: { x: 40, y: 80 } });
+		await expect(page).toHaveURL(
+			/\/courses\/course-intro-cs\/learn\?blockId=block-video-1/,
+		);
+
+		// Plain text on a course card opens the reader; its Details button
+		// still opens the course page.
+		await page.goto("/dashboard");
+		const courses = page.getByRole("region", { name: "Your courses" });
+		const card = courses.locator("article").first();
+		await card.click({ position: { x: 30, y: 30 } });
+		await expect(page).toHaveURL(/\/courses\/[^/]+\/learn/);
+
+		await page.goto("/dashboard");
+		await courses
+			.locator("article")
+			.first()
+			.getByRole("link", { name: "Details" })
+			.click();
+		await expect(page).toHaveURL(/\/courses\/[^/?]+$/);
 	});
 });

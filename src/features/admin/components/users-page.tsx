@@ -133,8 +133,8 @@ export function UsersPage() {
 										key={user.id}
 										className={
 											user.id === selected?.id
-												? "bg-primary-subtle/50"
-												: "hover:bg-yellow/30"
+												? "relative bg-primary-subtle/50"
+												: "relative hover:bg-yellow/30"
 										}
 									>
 										<td className="px-4 py-3">
@@ -143,7 +143,7 @@ export function UsersPage() {
 												aria-pressed={user.id === selected?.id}
 												aria-label={`${fullName(user)} · ${user.email}`}
 												onClick={() => setSelectedId(user.id)}
-												className="flex items-center gap-3 rounded-md text-left"
+												className="stretched-link flex items-center gap-3 rounded-md text-left"
 											>
 												<Avatar name={fullName(user)} size="sm" />
 												<span className="min-w-0">

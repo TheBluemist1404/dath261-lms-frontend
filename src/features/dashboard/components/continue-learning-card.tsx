@@ -36,7 +36,10 @@ export function ContinueLearningCard({
 	return (
 		<section
 			aria-labelledby="continue-learning-heading"
-			className={twMerge("card min-w-0 overflow-hidden", className)}
+			className={twMerge(
+				"card card-interactive relative min-w-0 overflow-hidden",
+				className,
+			)}
 		>
 			<div className="panel-bar bg-yellow">
 				<p id="continue-learning-heading">Continue learning</p>
@@ -52,7 +55,15 @@ export function ContinueLearningCard({
 				/>
 				<div className="flex min-w-0 flex-col p-6 sm:p-7">
 					<h2 className="font-heading text-2xl font-bold text-ink break-words sm:text-[1.75rem] sm:leading-tight">
-						{resumeBlock ? resumeBlock.title : course.course.title}
+						{/* Covers the whole card, so a click anywhere resumes learning. */}
+						<Link
+							to="/courses/$courseId/learn"
+							params={{ courseId: course.courseId }}
+							search={resumeSearch}
+							className="stretched-link hover:text-primary"
+						>
+							{resumeBlock ? resumeBlock.title : course.course.title}
+						</Link>
 					</h2>
 					<p className="mt-1.5 text-sm text-muted break-words">
 						{resumeBlock ? course.course.title : "Pick up where you left off."}
@@ -80,7 +91,7 @@ export function ContinueLearningCard({
 						</div>
 					</div>
 
-					<div className="mt-6 flex flex-wrap items-center gap-3 md:mt-auto md:pt-6">
+					<div className="mt-6 flex [&>*]:relative [&>*]:z-10 flex-wrap items-center gap-3 md:mt-auto md:pt-6">
 						<Link
 							to="/courses/$courseId/learn"
 							params={{ courseId: course.courseId }}

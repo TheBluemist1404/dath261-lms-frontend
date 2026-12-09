@@ -116,7 +116,9 @@ export function CourseBlockList({
 				const summary = contentSummary(block);
 				return (
 					<article key={block.id} className="card overflow-hidden">
-						<div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-5">
+						{/* The title covers this header row: a click opens the block's
+						    editor (quiz settings for quizzes). Actions sit above it. */}
+						<div className="relative flex flex-col gap-3 p-4 hover:bg-yellow/20 sm:flex-row sm:items-center sm:p-5">
 							<div className="flex min-w-0 flex-1 items-center gap-3">
 								<TypeChip type={block.type} />
 								<div className="min-w-0">
@@ -131,7 +133,26 @@ export function CourseBlockList({
 										</span>
 									</div>
 									<h3 className="mt-1 font-heading text-base font-bold">
-										{block.title}
+										{block.type === "QUIZ" ? (
+											<Link
+												to="/instructor/courses/$courseId/quizzes/$blockId/edit"
+												params={{
+													courseId: block.courseId,
+													blockId: block.id,
+												}}
+												className="stretched-link"
+											>
+												{block.title}
+											</Link>
+										) : (
+											<button
+												type="button"
+												onClick={() => onEdit(block)}
+												className="stretched-link text-left"
+											>
+												{block.title}
+											</button>
+										)}
 									</h3>
 									{summary && (
 										<p className="mt-0.5 truncate text-sm text-muted">
@@ -141,7 +162,7 @@ export function CourseBlockList({
 								</div>
 							</div>
 
-							<div className="flex flex-wrap gap-2">
+							<div className="relative z-10 flex flex-wrap gap-2">
 								{block.type === "QUIZ" && (
 									<Link
 										to="/instructor/courses/$courseId/quizzes/$blockId/edit"
