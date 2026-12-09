@@ -34,7 +34,7 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 	const resumeSearch = buildCourseResumeSearch(resumeData);
 
 	return (
-		<article className="card card-interactive flex min-w-0 flex-col justify-between p-3">
+		<article className="card card-interactive relative flex min-w-0 flex-col justify-between p-3">
 			<CourseCover
 				seed={item.courseId}
 				label={courseInitials(course.title)}
@@ -63,13 +63,26 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 				</div>
 
 				<h3 className="font-heading text-lg font-bold text-ink">
-					<Link
-						to="/courses/$courseId"
-						params={{ courseId: item.courseId }}
-						className="transition-colors hover:text-primary"
-					>
-						{course.title}
-					</Link>
+					{/* The title link covers the whole card: enrolled learners go
+					    straight back into the reader, unavailable courses to details. */}
+					{isUnavailable ? (
+						<Link
+							to="/courses/$courseId"
+							params={{ courseId: item.courseId }}
+							className="stretched-link transition-colors hover:text-primary"
+						>
+							{course.title}
+						</Link>
+					) : (
+						<Link
+							to="/courses/$courseId/learn"
+							params={{ courseId: item.courseId }}
+							search={resumeSearch}
+							className="stretched-link transition-colors hover:text-primary"
+						>
+							{course.title}
+						</Link>
+					)}
 				</h3>
 
 				<div className="flex flex-col gap-1.5 pt-2">
@@ -107,7 +120,7 @@ export function MyCourseCard({ item }: MyCourseCardProps) {
 				)}
 			</div>
 
-			<div className="mx-2 mt-5 mb-2 flex items-center gap-2 border-t-2 border-ink pt-4">
+			<div className="mx-2 mt-5 [&>*]:relative [&>*]:z-10 mb-2 flex items-center gap-2 border-t-2 border-ink pt-4">
 				{state === "IN_PROGRESS" && (
 					<>
 						<Link

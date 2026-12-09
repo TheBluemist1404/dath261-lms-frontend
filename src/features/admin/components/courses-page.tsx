@@ -137,7 +137,9 @@ export function CoursesPage() {
 									<tr
 										key={course.id}
 										className={
-											course.id === selected?.id ? "bg-canvas" : undefined
+											course.id === selected?.id
+												? "relative bg-canvas"
+												: "relative hover:bg-yellow/30"
 										}
 									>
 										<td className="px-4 py-3.5">
@@ -145,7 +147,7 @@ export function CoursesPage() {
 												type="button"
 												aria-pressed={course.id === selected?.id}
 												onClick={() => setSelectedId(course.id)}
-												className="text-left hover:underline"
+												className="stretched-link text-left hover:underline"
 											>
 												{course.title} · {course.lecturer.name}
 											</button>

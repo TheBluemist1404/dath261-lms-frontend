@@ -28,10 +28,13 @@ export default function Header({ onOpenMenu }: HeaderProps) {
 					>
 						<Icon name="menu" className="size-5" />
 					</button>
-				) : null}
-				<Link to="/" aria-label="Nodus home" className="rounded-lg lg:hidden">
-					<Brand compact />
-				</Link>
+				) : (
+					// The phone drawer already carries the logo, so the header only
+					// shows it while there is no menu button (e.g. auth still loading).
+					<Link to="/" aria-label="Nodus home" className="rounded-lg lg:hidden">
+						<Brand compact />
+					</Link>
+				)}
 			</div>
 			<div className="flex items-center gap-3">
 				{user ? (

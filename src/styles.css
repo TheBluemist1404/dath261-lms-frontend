@@ -106,6 +106,21 @@
 	}
 }
 
+/*
+ * Stretches a card's main link (or a table row's main button) over the whole
+ * card/row, so a click anywhere opens it. Give the card or row `relative`, and
+ * give any other control inside it `relative z-10` so it stays clickable.
+ * Keep it off buttons that translate on hover: a transform traps the overlay.
+ */
+@utility stretched-link {
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+}
+
 /* The coloured title strip at the top of a panel. */
 @utility panel-bar {
 	display: flex;

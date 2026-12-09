@@ -236,13 +236,13 @@ export default function CourseManagementPage() {
 									{filtered.map((course) => (
 										<tr
 											key={course.id}
-											className="align-middle hover:bg-yellow/30/60"
+											className="relative align-middle hover:bg-yellow/30"
 										>
 											<td className="px-5 py-4">
 												<Link
 													to="/instructor/courses/$courseId"
 													params={{ courseId: course.id }}
-													className="font-semibold text-primary hover:underline"
+													className="stretched-link font-semibold text-primary hover:underline"
 												>
 													{course.title}
 												</Link>
@@ -268,7 +268,7 @@ export default function CourseManagementPage() {
 												{updatedLabel(course.updatedAt)}
 											</td>
 											<td className="px-5 py-4">
-												<div className="flex justify-end gap-2">
+												<div className="relative z-10 flex justify-end gap-2">
 													<button
 														type="button"
 														className={buttonClass}
