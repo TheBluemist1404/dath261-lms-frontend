@@ -123,7 +123,7 @@ function RenameForm({
 					? "Default personal workspace · Private, collaborators cannot be invited"
 					: workspace.memberCount > 1
 						? "Additional workspace · Shared with collaborators"
-						: "Additional workspace · Only you so far"}
+						: "Additional workspace · Private, only you so far"}
 			</p>
 			{rename.isError && (
 				<p role="alert" className="text-sm text-error">

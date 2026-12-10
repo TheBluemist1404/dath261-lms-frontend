@@ -1,12 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
+import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { recentPagesQuery, workspaceListQuery } from "../api/workspace.queries";
 import { CreateWorkspaceDialog } from "../components/create-workspace-dialog";
 import { ErrorState, LoadingState } from "../components/query-state";
-import { WorkspaceCard } from "../components/workspace-card";
+import {
+	WorkspaceCard,
+	WorkspaceVisibilityBadge,
+} from "../components/workspace-card";
 import type { Workspace } from "../types";
 
 const recentPageLimit = 3;
@@ -145,9 +149,13 @@ function PersonalWorkspaceSection({ workspace }: { workspace: Workspace }) {
 		<section aria-labelledby="personal-workspace-heading">
 			<div className="grid overflow-hidden card lg:grid-cols-[1.4fr_1fr]">
 				<div className="border-b-[2.5px] border-ink bg-yellow p-6 sm:p-8 lg:border-r-[2.5px] lg:border-b-0">
-					<span className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-hard">
-						<Icon name="workspace" />
-					</span>
+					<div className="flex flex-wrap items-center gap-3">
+						<span className="flex size-12 items-center justify-center rounded-xl border-2 border-ink bg-white text-ink shadow-hard">
+							<Icon name="workspace" />
+						</span>
+						<Badge tone="success">Default</Badge>
+						<WorkspaceVisibilityBadge workspace={workspace} />
+					</div>
 					<h2
 						id="personal-workspace-heading"
 						className="mt-6 font-heading text-2xl font-bold tracking-tight"
@@ -155,8 +163,9 @@ function PersonalWorkspaceSection({ workspace }: { workspace: Workspace }) {
 						My workspace
 					</h2>
 					<p className="mt-3 max-w-lg text-sm leading-6 text-ink">
-						Your personal corner of Nodus. Organize study notes, collect ideas,
-						and turn what you learn into knowledge you can return to.
+						Your personal corner of Nodus, created with your account and always
+						yours. Only you can see it. Organize study notes, collect ideas, and
+						turn what you learn into knowledge you can return to.
 					</p>
 					<Link
 						to="/workspace/$id"

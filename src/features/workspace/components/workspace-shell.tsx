@@ -10,6 +10,7 @@ import { workspacePagesQuery, workspaceQuery } from "../api/workspace.queries";
 import { getWorkspaceCapabilities } from "../capabilities";
 import { buildPageTree } from "../page-tree";
 import type { PageSummary, Workspace } from "../types";
+import { workspaceVisibility } from "../workspace-labels";
 import { NewPageDialog } from "./page-dialogs";
 import { PageTreeNav } from "./page-tree-nav";
 import { ErrorState, LoadingState } from "./query-state";
@@ -66,12 +67,19 @@ export function WorkspaceShell({
 		canEdit: canEditPages,
 	};
 	const isPersonal = workspace.data.type === "PERSONAL";
+	const isPrivate = workspaceVisibility(workspace.data) === "private";
 
 	return (
 		<div className="mx-auto max-w-6xl space-y-6">
 			<PageHeader
 				back={{ label: "All workspaces", to: "/workspace" }}
-				eyebrow={isPersonal ? "Personal workspace" : "Shared workspace"}
+				eyebrow={
+					isPersonal
+						? "Default workspace · Private"
+						: isPrivate
+							? "Private workspace"
+							: "Shared workspace"
+				}
 				title={
 					<span className="[overflow-wrap:anywhere]">
 						{workspace.data.name}
@@ -80,7 +88,9 @@ export function WorkspaceShell({
 				description={
 					isPersonal
 						? "Only you can access this workspace. Collaborators cannot be added."
-						: "Workspace membership governs access."
+						: isPrivate
+							? "Only you can access this workspace. Add members when you need them."
+							: "Workspace membership governs access."
 				}
 				actions={
 					<>

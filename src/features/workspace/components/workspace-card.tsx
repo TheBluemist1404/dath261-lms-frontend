@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
+import { Badge } from "@/components/ui/badge";
 import { Icon } from "@/components/ui/icon";
 import type { Workspace } from "../types";
 import {
 	collaboratorLabel,
 	pageCountLabel,
 	roleLabels,
+	visibilityLabels,
+	workspaceVisibility,
 } from "../workspace-labels";
 
 export function WorkspaceCard({ workspace }: { workspace: Workspace }) {
@@ -23,9 +26,30 @@ export function WorkspaceCard({ workspace }: { workspace: Workspace }) {
 			<p className="text-sm leading-[22px] text-muted">
 				{pageCountLabel(workspace.pageCount)}
 			</p>
-			<p className="rounded-full border-2 border-ink bg-primary-subtle px-2.5 py-0.5 text-xs font-bold leading-5 text-ink">
-				{collaboratorLabel(workspace)} · {roleLabels[workspace.currentUserRole]}
-			</p>
+			<div className="flex flex-wrap items-center gap-2">
+				<p className="rounded-full border-2 border-ink bg-primary-subtle px-2.5 py-0.5 text-xs font-bold leading-5 text-ink">
+					{collaboratorLabel(workspace)} ·{" "}
+					{roleLabels[workspace.currentUserRole]}
+				</p>
+				<WorkspaceVisibilityBadge workspace={workspace} />
+			</div>
 		</Link>
+	);
+}
+
+export function WorkspaceVisibilityBadge({
+	workspace,
+}: {
+	workspace: Pick<Workspace, "type" | "memberCount">;
+}) {
+	const visibility = workspaceVisibility(workspace);
+	return (
+		<Badge tone={visibility === "private" ? "neutral" : "info"}>
+			<Icon
+				name={visibility === "private" ? "lock" : "users"}
+				className="size-3.5"
+			/>
+			{visibilityLabels[visibility]}
+		</Badge>
 	);
 }

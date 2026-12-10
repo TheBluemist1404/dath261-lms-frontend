@@ -173,6 +173,11 @@ describe("Workspace routing", () => {
 			screen.getByRole("link", { name: "Open my workspace" }),
 		).toBeInTheDocument();
 		expect(screen.queryByRole("link", { name: /Research journal/ })).toBeNull();
+		const personal = within(
+			screen.getByRole("region", { name: "My workspace" }),
+		);
+		expect(personal.getByText("Default")).toBeInTheDocument();
+		expect(personal.getByText("Private")).toBeInTheDocument();
 		await user.click(createButton);
 		const form = within(
 			screen.getByRole("dialog", { name: "Create a workspace" }),
@@ -194,13 +199,14 @@ describe("Workspace routing", () => {
 		await user.click(submit);
 
 		const card = await screen.findByRole("link", {
-			name: /^Operating systems.*Owner$/,
+			name: /^Operating systems.*Owner Private$/,
 		});
 		expect(within(card).getByRole("heading")).toHaveTextContent(
 			/^Operating systems$/,
 		);
 		expect(within(card).getByText("0 pages")).toBeInTheDocument();
 		expect(within(card).getByText("Only you · Owner")).toBeInTheDocument();
+		expect(within(card).getByText("Private")).toBeInTheDocument();
 		expect(card.getAttribute("href")).toMatch(/^\/workspace\/[^/]+$/);
 		expect(
 			screen.queryByRole("heading", { name: "No additional workspaces yet" }),
