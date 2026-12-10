@@ -2,6 +2,8 @@ import type { Workspace } from "./types";
 
 export interface WorkspaceCapabilities {
 	canEditPages: boolean;
+	/** Archive, restore and delete pages: Owner or Co-owner, never a Member. */
+	canManagePages: boolean;
 	canManageMembers: boolean;
 	canManageCoOwners: boolean;
 	canArchive: boolean;
@@ -21,6 +23,7 @@ export function getWorkspaceCapabilities(
 
 	return {
 		canEditPages: active,
+		canManagePages: active && (owner || coOwner),
 		canManageMembers: active && collaborative && (owner || coOwner),
 		canManageCoOwners: active && collaborative && owner,
 		canArchive: collaborative && owner,
