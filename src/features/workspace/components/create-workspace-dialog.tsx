@@ -32,7 +32,7 @@ export function CreateWorkspaceDialog({
 			open={open}
 			onClose={close}
 			title="Create a workspace"
-			description="Your new workspace starts with just you. Add collaborators when you are ready."
+			description="New workspaces start private: only you can see them. Add members whenever you need them."
 		>
 			<form onSubmit={submit} className="space-y-5">
 				<div>
