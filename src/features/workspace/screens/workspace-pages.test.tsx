@@ -251,6 +251,44 @@ describe("Workspace pages", () => {
 		expect(screen.queryByRole("button", { name: "New page" })).toBeNull();
 	});
 
+	it("lets a Member edit pages but not archive or restore them", async () => {
+		const { user } = renderAt(
+			"/workspace/ws-systems-study-group/pages/page-group-plan",
+			mockUsers.bao.id,
+		);
+
+		await user.click(
+			await screen.findByRole("button", { name: "More page actions" }),
+		);
+		expect(screen.getByRole("menuitem", { name: "Rename" })).toBeVisible();
+		expect(screen.getByRole("menuitem", { name: "Move" })).toBeVisible();
+		expect(screen.queryByRole("menuitem", { name: "Archive" })).toBeNull();
+	});
+
+	it("shows a Member archived pages without restore controls", async () => {
+		pageRecord("page-group-plan").archivedAt = "2026-10-10T00:00:00.000Z";
+		renderAt(
+			"/workspace/ws-systems-study-group/pages/page-group-plan",
+			mockUsers.bao.id,
+		);
+
+		expect(await screen.findByText("Page archived")).toBeInTheDocument();
+		expect(screen.queryByRole("button", { name: "Restore page" })).toBeNull();
+		signOut();
+
+		renderAt(
+			"/workspace/ws-systems-study-group/archived-pages",
+			mockUsers.bao.id,
+		);
+		const archive = await screen.findByRole("region", {
+			name: "Archived pages",
+		});
+		expect(await within(archive).findByText("Study plan")).toBeInTheDocument();
+		expect(
+			within(archive).queryByRole("button", { name: /^Restore/ }),
+		).toBeNull();
+	});
+
 	it("archives a page with its subpages and restores it from the archive", async () => {
 		const { user } = renderAt(personalPage("page-os-notes"));
 

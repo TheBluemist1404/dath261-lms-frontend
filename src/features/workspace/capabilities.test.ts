@@ -9,6 +9,7 @@ describe("getWorkspaceCapabilities", () => {
 			getWorkspaceCapabilities({ ...collaborative, currentUserRole: "OWNER" }),
 		).toEqual({
 			canEditPages: true,
+			canManagePages: true,
 			canManageMembers: true,
 			canManageCoOwners: true,
 			canArchive: true,
@@ -19,6 +20,7 @@ describe("getWorkspaceCapabilities", () => {
 				currentUserRole: "CO_OWNER",
 			}),
 		).toMatchObject({
+			canManagePages: true,
 			canManageMembers: true,
 			canManageCoOwners: false,
 			canArchive: false,
@@ -27,6 +29,7 @@ describe("getWorkspaceCapabilities", () => {
 			getWorkspaceCapabilities({ ...collaborative, currentUserRole: "MEMBER" }),
 		).toMatchObject({
 			canEditPages: true,
+			canManagePages: false,
 			canManageMembers: false,
 			canArchive: false,
 		});
@@ -41,6 +44,7 @@ describe("getWorkspaceCapabilities", () => {
 			}),
 		).toEqual({
 			canEditPages: true,
+			canManagePages: true,
 			canManageMembers: false,
 			canManageCoOwners: false,
 			canArchive: false,
@@ -56,6 +60,7 @@ describe("getWorkspaceCapabilities", () => {
 			}),
 		).toEqual({
 			canEditPages: false,
+			canManagePages: false,
 			canManageMembers: false,
 			canManageCoOwners: false,
 			canArchive: true,

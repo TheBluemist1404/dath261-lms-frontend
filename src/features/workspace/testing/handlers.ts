@@ -538,6 +538,9 @@ export const workspaceHandlers = [
 	http.post(api("/pages/:pageId/archive"), ({ request, params }) => {
 		const access = resolvePage(request, String(params.pageId));
 		if (!access.ok) return access.response;
+		if (access.membership.role === "MEMBER") {
+			return error(403, "Only an Owner or Co-owner can archive pages");
+		}
 		if (access.workspace.archivedAt) {
 			return error(409, "Restore the workspace before editing it");
 		}
@@ -557,6 +560,9 @@ export const workspaceHandlers = [
 	http.post(api("/pages/:pageId/restore"), ({ request, params }) => {
 		const access = resolvePage(request, String(params.pageId));
 		if (!access.ok) return access.response;
+		if (access.membership.role === "MEMBER") {
+			return error(403, "Only an Owner or Co-owner can restore pages");
+		}
 		if (access.workspace.archivedAt) {
 			return error(409, "Restore the workspace before editing it");
 		}

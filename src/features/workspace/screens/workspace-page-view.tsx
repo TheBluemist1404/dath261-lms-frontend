@@ -11,6 +11,7 @@ import {
 	workspaceKeys,
 	workspaceMembersQuery,
 } from "../api/workspace.queries";
+import { getWorkspaceCapabilities } from "../capabilities";
 import { useCollaboration } from "../collaboration/collaboration";
 import {
 	AccessEnded,
@@ -123,8 +124,9 @@ function PageEditor({
 }) {
 	const autosave = usePageAutosave(page.id, autosaveDelayMs);
 	const archived = page.archivedAt !== null;
-	// Archived pages are read-only; workspace editors can still restore them.
+	// Archived pages are read-only; an Owner or Co-owner can still restore them.
 	const canEditPage = canEdit && !archived;
+	const { canManagePages } = getWorkspaceCapabilities(workspace);
 	const [dialog, setDialog] = useState<OpenDialog>(null);
 	const ancestors = getAncestors(pages, page.id);
 	// The tree list carries renames immediately; the page body may be cached.
@@ -228,11 +230,15 @@ function PageEditor({
 									items={[
 										{ label: "Rename", onSelect: () => setDialog("rename") },
 										{ label: "Move", onSelect: () => setDialog("move") },
-										{
-											label: "Archive",
-											tone: "danger",
-											onSelect: () => setDialog("archive"),
-										},
+										...(canManagePages
+											? [
+													{
+														label: "Archive",
+														tone: "danger" as const,
+														onSelect: () => setDialog("archive"),
+													},
+												]
+											: []),
 									]}
 								/>
 							</>
@@ -250,7 +256,7 @@ function PageEditor({
 							restored.
 						</p>
 					</div>
-					{canEdit && (
+					{canManagePages && (
 						<Button variant="secondary" onClick={() => setDialog("restore")}>
 							Restore page
 						</Button>

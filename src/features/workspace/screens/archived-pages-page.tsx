@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { archivedPagesQuery } from "../api/workspace.queries";
+import { getWorkspaceCapabilities } from "../capabilities";
 import { PageArchiveDialog } from "../components/page-dialogs";
 import { ErrorState, LoadingState } from "../components/query-state";
 import { WorkspaceShell } from "../components/workspace-shell";
@@ -13,12 +14,15 @@ const dateFormat = new Intl.DateTimeFormat(undefined, {
 	timeStyle: "short",
 });
 
-/** Archived pages of a workspace, with restore for those who can edit pages. */
+/** Archived pages of a workspace, with restore for an Owner or Co-owner. */
 export function ArchivedPagesPage({ workspaceId }: { workspaceId: string }) {
 	return (
 		<WorkspaceShell workspaceId={workspaceId}>
-			{({ workspace, canEdit }) => (
-				<ArchivedPagesList workspaceId={workspace.id} canRestore={canEdit} />
+			{({ workspace }) => (
+				<ArchivedPagesList
+					workspaceId={workspace.id}
+					canRestore={getWorkspaceCapabilities(workspace).canManagePages}
+				/>
 			)}
 		</WorkspaceShell>
 	);
